@@ -23,7 +23,6 @@ POS_MAP = {
     "C": "Conjunction",
     "D": "Demonstrative Pronoun",
     "I": "Interrogative Pronoun",
-    "R": "Relative Pronoun",
 }
 
 # Find the index of the column to split, either by name or by number
@@ -73,6 +72,11 @@ def part_of_speech(value):
             return "Personal Pronoun"
         if second == "r":
             return "Preposition"
+    elif first == "R":
+        if third == "l":
+            return "Relative Pronoun"
+        elif third == "c":
+            return "Reciprocal Pronoun"
     elif first == "" or first == " ":
         return ""
     return "Undefined Part of Speech in speech function"  # fallback if no part of speech is determined
@@ -114,10 +118,12 @@ def case(value):
     # "N-": "Noun", yes case
     # "DPro-": "Demonstrative Pronoun", yes case
     # "RelPro-": "Relative Pronoun", yes case
+    # "RecPro-": "Reciprocal Pronoun", yes case
     # "Art-": "Article", yes case
     # "Adj-": "Adjective", yes case
     # "PPro-": "PersonalPronoun", yes case
     # "IPro-": "Interrogative Pronoun", yes case
+    
 
     # Extract necessary characters from the parse value to determine part of speech and case
     try:
