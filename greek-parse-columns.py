@@ -111,20 +111,25 @@ def case(value):
     - "V": Vocative
     """
     # "V-": "Verb", no case
+    # TODO Infinitive, no case
+    # TODO Participle, yes case 
+    
     # "Adv": "Adverb", no case
     # "Conj": "Conjunction" no case
     # "Prep": "Preposition", no case
+    # TODO Look and see if Particle has its own code
             
     # "N-": "Noun", yes case
-    # "DPro-": "Demonstrative Pronoun", yes case
+    # "Art-": "Article", yes case
+    # "Adj-": "Adjective", yes case# "DPro-": "Demonstrative Pronoun", yes case
+    # "PPro-": "PersonalPronoun", yes case
     # "RelPro-": "Relative Pronoun", yes case
     # "RecPro-": "Reciprocal Pronoun", yes case
-    # "Art-": "Article", yes case
-    # "Adj-": "Adjective", yes case
-    # "PPro-": "PersonalPronoun", yes case
     # "IPro-": "Interrogative Pronoun", yes case
-    
-
+    # "DPro-": "Demonstrative Pronoun", yes case
+    # "TODO" "Reflexive Pronoun", yes case 
+    # "TODO" "Numerals", yes case
+   
     # Extract necessary characters from the parse value to determine part of speech and case
     try:
         firstTwo = value[0:2]
