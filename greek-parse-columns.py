@@ -111,8 +111,8 @@ def case(value):
     - "V": Vocative
     """
     # "V-": "Verb", no case
-    # TODO Infinitive, no case
-    # TODO Participle, yes case 
+    # "V-*N*": "Infinitive", no case
+    # "V-*P*-" or "V-*P*/*-": "Participle", yes case 
     
     # "Adv": "Adverb", no case
     # "Conj": "Conjunction" no case
@@ -152,13 +152,30 @@ def case(value):
     except IndexError:
         sixth = ""
     try:
+        seventh = value[6]
+    except IndexError:
+        seventh = ""
+    try:
         eighth = value[7]
     except IndexError:
         eighth = ""
+    try:
+        ninth = value[8]
+    except IndexError:
+        ninth = ""
     
     # if word is a verb, conjunction, or preposition, return empty string (no case)
-    if firstTwo == "V-" or firstTwo == "Co" or firstTwo == "Pr":
+    if firstTwo == "Co" or firstTwo == "Pr":
         return ""
+    # if word is a verb, check if it is a participle that has case and return the case
+    elif firstTwo == "V-":
+        if forth == "P":
+            if sixth == "-":
+                return choose_case(seventh)
+            else:
+                return choose_case(ninth)
+        else:
+            return ""
     # if word is an adverb, return empty string (no case)
     elif firstTwo == "Ad":
         if third == "v":

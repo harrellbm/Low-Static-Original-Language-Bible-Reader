@@ -114,7 +114,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199283	736230	30545	Greek	χαρὰ	χαρὰ	chara	N-NFS	Noun	Nominative	Noun - Nominative Feminine Singular	5479					 joy 								joy		Noun	Nominative
 199284	736228	30545	Greek	ἡμῶν	ἡμῶν	hēmōn	PPro-G1P	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive 1st Person Plural	1473					 our 			BYZ and TR <i>your</i>					of us		Personal Pronoun	Genitive
 199285	736231	30545	Greek	ᾖ	ᾖ	ē	V-PSA-3S	Verb		Verb - Present Subjunctive Active - 3rd Person Singular	1510					 may be 								might be		Verb	
-199286	736232	30545	Greek	πεπληρωμένη	πεπληρωμένη	peplērōmenē	V-RPM/P-NFS	Verb		Verb - Perfect Participle Middle or Passive - Nominative Feminine Singular	4137					 complete 	.							complete	.	Verb	
+199286	736232	30545	Greek	πεπληρωμένη	πεπληρωμένη	peplērōmenē	V-RPM/P-NFS	Verb		Verb - Perfect Participle Middle or Passive - Nominative Feminine Singular	4137					 complete 	.							complete	.	Verb	Nominative
 199287	736233	30545	Greek																								
 199288	736234	30545	Greek																								
 199289	736235	30545	Greek																								
@@ -389,7 +389,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199558	736504	30554	Greek																								
 199559	736505	30554	Greek																								
 199560	736506	30555	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588	1 John 2:4				 If anyone 								The one		Article	Nominative
-199561	736507	30555	Greek	λέγων	λέγων	legōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3004					 says 	,							saying		Verb	
+199561	736507	30555	Greek	λέγων	λέγων	legōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3004					 says 	,							saying		Verb	Nominative
 199562	736508	30555	Greek	ὅτι	ὅτι	hoti	Conj	Conjunction		Conjunction	3754					 - 								‑	,	Conjunction	
 199563	736509	30555	Greek	Ἔγνωκα	Ἔγνωκα	Egnōka	V-RIA-1S	Verb		Verb - Perfect Indicative Active - 1st Person Singular	1097				“	 I know 								I have known		Verb	
 199564	736510	30555	Greek	αὐτόν	αὐτόν	auton	PPro-AM3S	Pronoun	Accusative	Personal / Possessive Pronoun - Accusative Masculine 3rd Person Singular	846					 Him 	,			”				Him	,”	Personal Pronoun	Accusative
@@ -398,7 +398,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199567	736516	30555	Greek	ἐντολὰς	ἐντολὰς	entolas	N-AFP	Noun	Accusative	Noun - Accusative Feminine Plural	1785					 commandments 	,							commandments		Noun	Accusative
 199568	736514	30555	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 His 								of Him		Personal Pronoun	Genitive
 199569	736512	30555	Greek	μὴ	μὴ	mē	Adv	Adverb		Adverb	3361					 vvv 								not		Adverb	
-199570	736513	30555	Greek	τηρῶν	τηρῶν	tērōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	5083					 does not keep 								keeping	,	Verb	
+199570	736513	30555	Greek	τηρῶν	τηρῶν	tērōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	5083					 does not keep 								keeping	,	Verb	Nominative
 199571	736518	30555	Greek	ψεύστης	ψεύστης	pseustēs	N-NMS	Noun	Nominative	Noun - Nominative Masculine Singular	5583					 a liar 	,							a liar		Noun	Nominative
 199572	736517	30555	Greek	ἐστίν	ἐστίν	estin	V-PIA-3S	Verb		Verb - Present Indicative Active - 3rd Person Singular	1510					 he is 								he is	,	Verb	
 199573	736519	30555	Greek	καὶ	καὶ	kai	Conj	Conjunction		Conjunction	2532					 and 								and		Conjunction	
@@ -451,7 +451,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199620	736566	30556	Greek																								
 199621	736567	30556	Greek																								
 199622	736568	30557	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588	1 John 2:6				 Whoever 								The one		Article	Nominative
-199623	736569	30557	Greek	λέγων	λέγων	legōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3004					 claims 								claiming		Verb	
+199623	736569	30557	Greek	λέγων	λέγων	legōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3004					 claims 								claiming		Verb	Nominative
 199624	736571	30557	Greek	ἐν	ἐν	en	Prep	Preposition		Preposition	1722					 in 								in		Preposition	
 199625	736572	30557	Greek	αὐτῷ	αὐτῷ	autō	PPro-DM3S	Pronoun	Dative	Personal / Possessive Pronoun - Dative Masculine 3rd Person Singular	846					 Him 								Him		Personal Pronoun	Dative
 199626	736570	30557	Greek	μένειν	μένειν	menein	V-PNA	Verb		Verb - Present Infinitive Active	3306					 to abide 								to abide	,	Verb	
@@ -540,7 +540,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199709	736655	30559	Greek																								
 199710	736656	30559	Greek																								
 199711	736657	30560	Greek	Ὁ	Ὁ	Ho	Art-NMS	Article 	Nominative	Article - Nominative Masculine Singular	3588	1 John 2:9				 If anyone 								The one		Article	Nominative
-199712	736658	30560	Greek	λέγων	λέγων	legōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3004					 claims 								claiming		Verb	
+199712	736658	30560	Greek	λέγων	λέγων	legōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3004					 claims 								claiming		Verb	Nominative
 199713	736660	30560	Greek	ἐν	ἐν	en	Prep	Preposition		Preposition	1722					 in 								in		Preposition	
 199714	736661	30560	Greek	τῷ	τῷ	tō	Art-DNS	Article	Dative	Article - Dative Neuter Singular	3588					 the 								the		Article	Dative
 199715	736662	30560	Greek	φωτὶ	φωτὶ	phōti	N-DNS	Noun	Dative	Noun - Dative Neuter Singular	5457					 light 								light		Noun	Dative
@@ -549,7 +549,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199718	736666	30560	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 199719	736667	30560	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	80					 brother 	,							brother		Noun	Accusative
 199720	736665	30560	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him		Personal Pronoun	Genitive
-199721	736664	30560	Greek	μισῶν	μισῶν	misōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3404					 hates 								hating	,	Verb	
+199721	736664	30560	Greek	μισῶν	μισῶν	misōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3404					 hates 								hating	,	Verb	Nominative
 199722	736671	30560	Greek	ἐν	ἐν	en	Prep	Preposition		Preposition	1722					 in 								in		Preposition	
 199723	736672	30560	Greek	τῇ	τῇ	tē	Art-DFS	Article	Dative	Article - Dative Feminine Singular	3588					 the 								the		Article	Dative
 199724	736673	30560	Greek	σκοτίᾳ	σκοτίᾳ	skotia	N-DFS	Noun	Dative	Noun - Dative Feminine Singular	4653					 darkness 	.							darkness		Noun	Dative
@@ -567,7 +567,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199736	736682	30560	Greek																								
 199737	736683	30560	Greek																								
 199738	736684	30561	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588	1 John 2:10				 Whoever 								The one		Article	Nominative
-199739	736685	30561	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving		Verb	
+199739	736685	30561	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving		Verb	Nominative
 199740	736687	30561	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 199741	736688	30561	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	80					 brother 								brother		Noun	Accusative
 199742	736686	30561	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him	,	Personal Pronoun	Genitive
@@ -593,7 +593,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199762	736708	30561	Greek																								
 199763	736710	30562	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 whoever 								The one		Article	Nominative
 199764	736709	30562	Greek	δὲ	δὲ	de	Conj	Conjunction		Conjunction	1161	1 John 2:11				 But 								however		Conjunction	
-199765	736711	30562	Greek	μισῶν	μισῶν	misōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3404					 hates 								hating		Verb	
+199765	736711	30562	Greek	μισῶν	μισῶν	misōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3404					 hates 								hating		Verb	Nominative
 199766	736713	30562	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 199767	736714	30562	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	80					 brother 								brother		Noun	Accusative
 199768	736712	30562	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Pronoun		Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him	,	Personal Pronoun	Genitive
@@ -800,7 +800,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199969	736913	30568	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 its 								of it	;	Personal Pronoun	Genitive
 199970	736917	30568	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 whoever 								the one		Article	Nominative
 199971	736916	30568	Greek	δὲ	δὲ	de	Conj	Conjunction		Conjunction	1161					 but 								however		Conjunction	
-199972	736918	30568	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS	Verb	Nominative	Verb - Present Participle Active - Nominative Masculine Singular	4160					 does 								doing		Verb	
+199972	736918	30568	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS	Verb	Nominative	Verb - Present Participle Active - Nominative Masculine Singular	4160					 does 								doing		Verb	Nominative
 199973	736919	30568	Greek	τὸ	τὸ	to	Art-ANS	Article	Accusative	Article - Accusative Neuter Singular	3588					 the 								the		Article	Accusative
 199974	736920	30568	Greek	θέλημα	θέλημα	thelēma	N-ANS	Noun	Accusative	Noun - Accusative Neuter Singular	2307					 will 								will		Noun	Accusative
 199975	736921	30568	Greek	τοῦ	τοῦ	tou	Art-GMS	Article	Genitive	Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
@@ -944,7 +944,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200113	737059	30573	Greek	εἰ	εἰ	ei	Conj	Conjunction		Conjunction	1487					 if 								if		Conjunction	
 200114	737060	30573	Greek	μὴ	μὴ	mē	Adv	Adverb		Adverb	3361					 [it is] not 								not		Adverb	
 200115	737062	30573	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 the [one who] 								the one		Article	Nominative
-200116	737063	30573	Greek	ἀρνούμενος	ἀρνούμενος	arnoumenos	V-PPM/P-NMS	Verb		Verb - Present Participle Middle or Passive - Nominative Masculine Singular	720					 denies 								denying		Verb	
+200116	737063	30573	Greek	ἀρνούμενος	ἀρνούμενος	arnoumenos	V-PPM/P-NMS	Verb		Verb - Present Participle Middle or Passive - Nominative Masculine Singular	720					 denies 								denying		Verb	Nominative
 200117	737064	30573	Greek	ὅτι	ὅτι	hoti	Conj	Conjunction		Conjunction	3754					 that 								that		Conjunction	
 200118	737065	30573	Greek	Ἰησοῦς	Ἰησοῦς	Iēsous	N-NMS	Noun	Nominative	Noun - Nominative Masculine Singular	2424					 Jesus 								Jesus		Noun	Nominative
 200119	737061	30573	Greek	οὐκ	οὐκ	ouk	Adv	Adverb		Adverb	3756					 . . . 								not		Adverb	
@@ -956,7 +956,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200125	737071	30573	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 the 								the		Article	Nominative
 200126	737072	30573	Greek	ἀντίχριστος	ἀντίχριστος	antichristos	N-NMS	Noun	Nominative	Noun - Nominative Masculine Singular	500					 antichrist 	,							antichrist	,	Noun	Nominative
 200127	737073	30573	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 who 								the one		Article	Nominative
-200128	737074	30573	Greek	ἀρνούμενος	ἀρνούμενος	arnoumenos	V-PPM/P-NMS	Verb		Verb - Present Participle Middle or Passive - Nominative Masculine Singular	720					 denies 								denying		Verb	
+200128	737074	30573	Greek	ἀρνούμενος	ἀρνούμενος	arnoumenos	V-PPM/P-NMS	Verb		Verb - Present Participle Middle or Passive - Nominative Masculine Singular	720					 denies 								denying		Verb	Nominative
 200129	737075	30573	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 200130	737076	30573	Greek	Πατέρα	Πατέρα	Patera	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	3962					 Father 								Father		Noun	Accusative
 200131	737077	30573	Greek	καὶ	καὶ	kai	Conj	Conjunction		Conjunction	2532					 and 								and		Conjunction	
@@ -974,7 +974,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200143	737089	30573	Greek																								
 200144	737090	30574	Greek	πᾶς	πᾶς	pas	Adj-NMS	Adjective	Nominative	Adjective - Nominative Masculine Singular	3956	1 John 2:23				 Whoever 								Everyone		Adjective	Nominative
 200145	737091	30574	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 . . . 								‑		Article	Nominative
-200146	737092	30574	Greek	ἀρνούμενος	ἀρνούμενος	arnoumenos	V-PPM/P-NMS	Verb		Verb - Present Participle Middle or Passive - Nominative Masculine Singular	720					 denies 								denying		Verb	
+200146	737092	30574	Greek	ἀρνούμενος	ἀρνούμενος	arnoumenos	V-PPM/P-NMS	Verb		Verb - Present Participle Middle or Passive - Nominative Masculine Singular	720					 denies 								denying		Verb	Nominative
 200147	737093	30574	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 200148	737094	30574	Greek	Υἱὸν	Υἱὸν	Huion	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	5207					 Son 								Son	,	Noun	Accusative
 200149	737095	30574	Greek	οὐδὲ	οὐδὲ	oude	Adv	Adverb		Adverb	3761					 vvv 								neither		Adverb	
@@ -982,7 +982,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200151	737098	30574	Greek	Πατέρα	Πατέρα	Patera	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	3962					 Father 	,							Father		Noun	Accusative
 200152	737096	30574	Greek	ἔχει	ἔχει	echei	V-PIA-3S	Verb		Verb - Present Indicative Active - 3rd Person Singular	2192					 does not have 								has he	.	Verb	
 200153	737099	30574	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 [but] whoever 								The one		Article	Nominative
-200154	737100	30574	Greek	ὁμολογῶν	ὁμολογῶν	homologōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3670					 confesses 								confessing		Verb	
+200154	737100	30574	Greek	ὁμολογῶν	ὁμολογῶν	homologōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	3670					 confesses 								confessing		Verb	Nominative
 200155	737101	30574	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 200156	737102	30574	Greek	Υἱὸν	Υἱὸν	Huion	N-AMS	Noun	Accusative	Noun - Accusative Masculine Singular	5207					 Son 								Son	,	Noun	Accusative
 200157	737106	30574	Greek	καὶ	καὶ	kai	Conj	Conjunction		Conjunction	2532					 as well 	.							also		Conjunction	
@@ -1063,7 +1063,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200232	737178	30577	Greek	ὑμῖν	ὑμῖν	hymin	PPro-D2P	Pronoun	Dative	Personal / Possessive Pronoun - Dative 2nd Person Plural	4771					 to you 								to you		Personal Pronoun	Dative
 200233	737179	30577	Greek	περὶ	περὶ	peri	Prep	Preposition		Preposition	4012					 about 								concerning		Preposition	
 200234	737180	30577	Greek	τῶν	τῶν	tōn	Art-GMP	Article	Genitive	Article - Genitive Masculine Plural	3588					 those who are 								those		Article	Genitive
-200235	737181	30577	Greek	πλανώντων	πλανώντων	planōntōn	V-PPA-GMP	Verb		Verb - Present Participle Active - Genitive Masculine Plural	4105					 trying to deceive 								leading astray		Verb	
+200235	737181	30577	Greek	πλανώντων	πλανώντων	planōntōn	V-PPA-GMP	Verb		Verb - Present Participle Active - Genitive Masculine Plural	4105					 trying to deceive 								leading astray		Verb	Genitive
 200236	737182	30577	Greek	ὑμᾶς	ὑμᾶς	hymas	PPro-A2P	Pronoun	Accusative	Personal / Possessive Pronoun - Accusative 2nd Person Plural	4771					 you 	.							you	.	Personal Pronoun	Accusative
 200237	737183	30577	Greek																								
 200238	737184	30577	Greek																								
@@ -1167,7 +1167,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200336	737281	30580	Greek	καὶ	καὶ	kai	Conj	Conjunction		Conjunction	2532					 . . . 								also		Conjunction	
 200337	737283	30580	Greek	πᾶς	πᾶς	pas	Adj-NMS	Adjective	Nominative	Adjective - Nominative Masculine Singular	3956					 everyone 								everyone		Adjective	Nominative
 200338	737284	30580	Greek	ὁ	ὁ	ho	Art-NMS	Article	Nominative	Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-200339	737285	30580	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								practicing		Verb	
+200339	737285	30580	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS	Verb		Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								practicing		Verb	Nominative
 200340	737286	30580	Greek	τὴν	τὴν	tēn	Art-AFS	Article	Accusative	Article - Accusative Feminine Singular	3588					 - 								‑		Article	Accusative
 200341	737287	30580	Greek	δικαιοσύνην	δικαιοσύνην	dikaiosynēn	N-AFS	Noun	Accusative	Noun - Accusative Feminine Singular	1343					 righteousness 								righteousness	,	Noun	Accusative
 200342	737289	30580	Greek	ἐξ	ἐξ	ex	Prep	Preposition		Preposition	1537					 of 								of		Preposition	
@@ -1252,7 +1252,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200421	737367	30583	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532	1 John 3:3				 And 								And		Conjunction	
 200422	737368	30583	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956					 everyone 								everyone		Adjective	Nominative
 200423	737369	30583	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-200424	737370	30583	Greek	ἔχων	ἔχων	echōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	2192					 has 								having		Verb	
+200424	737370	30583	Greek	ἔχων	ἔχων	echōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	2192					 has 								having		Verb	Nominative
 200425	737372	30583	Greek	τὴν	τὴν	tēn	Art-AFS			Article - Accusative Feminine Singular	3588					 - 								the		Article	Accusative
 200426	737373	30583	Greek	ἐλπίδα	ἐλπίδα	elpida	N-AFS			Noun - Accusative Feminine Singular	1680					 hope 								hope		Noun	Accusative
 200427	737371	30583	Greek	ταύτην	ταύτην	tautēn	DPro-AFS			Demonstrative Pronoun - Accusative Feminine Singular	3778					 this 								this		Demonstrative Pronoun	Accusative
@@ -1276,7 +1276,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200445	737391	30583	Greek																								
 200446	737392	30584	Greek	Πᾶς	Πᾶς	Pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956	1 John 3:4				 Everyone 								Everyone		Adjective	Nominative
 200447	737393	30584	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-200448	737394	30584	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								committing		Verb	
+200448	737394	30584	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								committing		Verb	Nominative
 200449	737395	30584	Greek	τὴν	τὴν	tēn	Art-AFS			Article - Accusative Feminine Singular	3588					 - 								‑		Article	Accusative
 200450	737396	30584	Greek	ἁμαρτίαν	ἁμαρτίαν	hamartian	N-AFS			Noun - Accusative Feminine Singular	266					 sin 								sin	,	Noun	Accusative
 200451	737400	30584	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 as well 	.							also		Conjunction	
@@ -1328,12 +1328,12 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200497	737444	30586	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
 200498	737446	30586	Greek	ἐν	ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
 200499	737447	30586	Greek	αὐτῷ	αὐτῷ	autō	PPro-DM3S			Personal / Possessive Pronoun - Dative Masculine 3rd Person Singular	846					 Him 								Him		Personal Pronoun	Dative
-200500	737445	30586	Greek	μένων	μένων	menōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3306					 remains 								abiding	,	Verb	
+200500	737445	30586	Greek	μένων	μένων	menōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3306					 remains 								abiding	,	Verb	Nominative
 200501	737443	30586	Greek	οὐχ	οὐχ	ouch	Adv			Adverb	3756					 . . . 								not		Adverb	
 200502	737448	30586	Greek	ἁμαρτάνει	ἁμαρτάνει	hamartanei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	264					 keeps on sinning 	.							sins	;	Verb	
 200503	737449	30586	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956					 No one 								anyone		Adjective	Nominative
 200504	737451	30586	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-200505	737452	30586	Greek	ἁμαρτάνων	ἁμαρτάνων	hamartanōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	264					 continues to sin 								sinning	,	Verb	
+200505	737452	30586	Greek	ἁμαρτάνων	ἁμαρτάνων	hamartanōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	264					 continues to sin 								sinning	,	Verb	Nominative
 200506	737450	30586	Greek	οὐχ	οὐχ	ouch	Adv			Adverb	3756					 . . . 								not		Adverb	
 200507	737453	30586	Greek	ἑώρακεν	ἑώρακεν	heōraken	V-RIA-3S			Verb - Perfect Indicative Active - 3rd Person Singular	3708					 has seen 								has seen		Verb	
 200508	737454	30586	Greek	αὐτὸν	αὐτὸν	auton	PPro-AM3S			Personal / Possessive Pronoun - Accusative Masculine 3rd Person Singular	846					 Him 								Him	,	Personal Pronoun	Accusative
@@ -1355,7 +1355,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200524	737470	30587	Greek	πλανάτω	πλανάτω	planatō	V-PMA-3S			Verb - Present Imperative Active - 3rd Person Singular	4105					 deceive 								let lead astray		Verb	
 200525	737471	30587	Greek	ὑμᾶς	ὑμᾶς	hymas	PPro-A2P			Personal / Possessive Pronoun - Accusative 2nd Person Plural	4771					 you 	:							you	;	Personal Pronoun	Accusative
 200526	737472	30587	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 The [one who] 								the one		Article	Nominative
-200527	737473	30587	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								practicing		Verb	
+200527	737473	30587	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								practicing		Verb	Nominative
 200528	737474	30587	Greek	τὴν	τὴν	tēn	Art-AFS			Article - Accusative Feminine Singular	3588					 - 								‑		Article	Accusative
 200529	737475	30587	Greek	δικαιοσύνην	δικαιοσύνην	dikaiosynēn	N-AFS			Noun - Accusative Feminine Singular	1343					 righteousness 								righteousness	,	Noun	Accusative
 200530	737477	30587	Greek	δίκαιός	δίκαιός	dikaios	Adj-NMS			Adjective - Nominative Masculine Singular	1342					 righteous 	,							righteous		Adjective	Nominative
@@ -1375,7 +1375,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200544	737490	30587	Greek																								
 200545	737491	30587	Greek																								
 200546	737492	30588	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588	1 John 3:8				 The [one who] 								The one		Article	Nominative
-200547	737493	30588	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								practicing		Verb	
+200547	737493	30588	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 practices 								practicing		Verb	Nominative
 200548	737494	30588	Greek	τὴν	τὴν	tēn	Art-AFS			Article - Accusative Feminine Singular	3588					 - 								‑		Article	Accusative
 200549	737495	30588	Greek	ἁμαρτίαν	ἁμαρτίαν	hamartian	N-AFS			Noun - Accusative Feminine Singular	266					 sin 								sin	,	Noun	Accusative
 200550	737497	30588	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 of 								of		Preposition	
@@ -1413,7 +1413,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200582	737528	30588	Greek																								
 200583	737529	30589	Greek	Πᾶς	Πᾶς	Pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956	1 John 3:9				 Anyone 								Anyone		Adjective	Nominative
 200584	737530	30589	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 - 								‑		Article	Nominative
-200585	737531	30589	Greek	γεγεννημένος	γεγεννημένος	gegennēmenos	V-RPM/P-NMS			Verb - Perfect Participle Middle or Passive - Nominative Masculine Singular	1080					 born 								having been born		Verb	
+200585	737531	30589	Greek	γεγεννημένος	γεγεννημένος	gegennēmenos	V-RPM/P-NMS			Verb - Perfect Participle Middle or Passive - Nominative Masculine Singular	1080					 born 								having been born		Verb	Nominative
 200586	737532	30589	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 of 								of		Preposition	
 200587	737533	30589	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
 200588	737534	30589	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 								God	,	Noun	Genitive
@@ -1461,7 +1461,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200630	737576	30590	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956					 Anyone 								Anyone		Adjective	Nominative
 200631	737577	30590	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
 200632	737578	30590	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-200633	737579	30590	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 does not practice 								practicing		Verb	
+200633	737579	30590	Greek	ποιῶν	ποιῶν	poiōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4160					 does not practice 								practicing		Verb	Nominative
 200634	737580	30590	Greek	δικαιοσύνην	δικαιοσύνην	dikaiosynēn	N-AFS			Noun - Accusative Feminine Singular	1343					 righteousness 								righteousness		Noun	Accusative
 200635	737582	30590	Greek	οὐκ	οὐκ	ouk	Adv			Adverb	3756					 not 								not		Adverb	
 200636	737581	30590	Greek	ἔστιν	ἔστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 is 								is		Verb	
@@ -1471,7 +1471,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200640	737586	30590	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 [nor is] 								and also		Conjunction	
 200641	737587	30590	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 anyone who 								the one		Article	Nominative
 200642	737588	30590	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-200643	737589	30590	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving		Verb	
+200643	737589	30590	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving		Verb	Nominative
 200644	737591	30590	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 200645	737592	30590	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS			Noun - Accusative Masculine Singular	80					 brother 	.							brother		Noun	Accusative
 200646	737590	30590	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him	.	Personal Pronoun	Genitive
@@ -1581,7 +1581,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200750	737696	30594	Greek	ἀδελφούς	ἀδελφούς	adelphous	N-AMP			Noun - Accusative Masculine Plural	80					 brothers 	.							brothers	.	Noun	Accusative
 200751	737697	30594	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 The [one who] 								The one		Article	Nominative
 200752	737698	30594	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-200753	737699	30594	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving		Verb	
+200753	737699	30594	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving		Verb	Nominative
 200754	737700	30594	Greek	μένει	μένει	menei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	3306					 remains 								abides		Verb	
 200755	737701	30594	Greek	ἐν	ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
 200756	737702	30594	Greek	τῷ	τῷ	tō	Art-DMS			Article - Dative Masculine Singular	3588					 - 								‑		Article	Dative
@@ -1598,7 +1598,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200767	737713	30594	Greek																								
 200768	737714	30595	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956	1 John 3:15				 Everyone 								Everyone		Adjective	Nominative
 200769	737715	30595	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-200770	737716	30595	Greek	μισῶν	μισῶν	misōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3404					 hates 								hating		Verb	
+200770	737716	30595	Greek	μισῶν	μισῶν	misōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3404					 hates 								hating		Verb	Nominative
 200771	737718	30595	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 200772	737719	30595	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS			Noun - Accusative Masculine Singular	80					 brother 								brother		Noun	Accusative
 200773	737717	30595	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him		Personal Pronoun	Genitive
@@ -1615,7 +1615,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200784	737725	30595	Greek	αἰώνιον	αἰώνιον	aiōnion	Adj-AFS			Adjective - Accusative Feminine Singular	166					 eternal 								eternal		Adjective	Accusative
 200785	737730	30595	Greek	ἐν	ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
 200786	737731	30595	Greek	αὐτῷ	αὐτῷ	autō	PPro-DM3S			Personal / Possessive Pronoun - Dative Masculine 3rd Person Singular	846					 - 								him		Personal Pronoun	Dative
-200787	737729	30595	Greek	μένουσαν	μένουσαν	menousan	V-PPA-AFS			Verb - Present Participle Active - Accusative Feminine Singular	3306					 reside 								abiding	.	Verb	
+200787	737729	30595	Greek	μένουσαν	μένουσαν	menousan	V-PPA-AFS			Verb - Present Participle Active - Accusative Feminine Singular	3306					 reside 								abiding	.	Verb	Accusative
 200788	737734	30595	Greek																								
 200789	737735	30595	Greek																								
 200790	737736	30595	Greek																								
@@ -1672,7 +1672,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200841	737788	30597	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS			Noun - Accusative Masculine Singular	80					 brother 								brother		Noun	Accusative
 200842	737786	30597	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him		Personal Pronoun	Genitive
 200843	737790	30597	Greek	χρείαν	χρείαν	chreian	N-AFS			Noun - Accusative Feminine Singular	5532					 need 	,							need		Noun	Accusative
-200844	737789	30597	Greek	ἔχοντα	ἔχοντα	echonta	V-PPA-AMS			Verb - Present Participle Active - Accusative Masculine Singular	2192					 [in] 								having	,	Verb	
+200844	737789	30597	Greek	ἔχοντα	ἔχοντα	echonta	V-PPA-AMS			Verb - Present Participle Active - Accusative Masculine Singular	2192					 [in] 								having	,	Verb	Accusative
 200845	737791	30597	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 [but] 								and		Conjunction	
 200846	737792	30597	Greek	κλείσῃ	κλείσῃ	kleisē	V-ASA-3S			Verb - Aorist Subjunctive Active - 3rd Person Singular	2808					 withholds 								might close up		Verb	
 200847	737794	30597	Greek	τὰ	τὰ	ta	Art-ANP			Article - Accusative Neuter Plural	3588					 - 								the		Article	Accusative
@@ -1857,7 +1857,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201026	737972	30603	Greek																								
 201027	737973	30604	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532	1 John 3:24				 - 								And		Conjunction	
 201028	737974	30604	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 Whoever 								the one		Article	Nominative
-201029	737975	30604	Greek	τηρῶν	τηρῶν	tērōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	5083					 keeps 								keeping		Verb	
+201029	737975	30604	Greek	τηρῶν	τηρῶν	tērōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	5083					 keeps 								keeping		Verb	Nominative
 201030	737977	30604	Greek	τὰς	τὰς	tas	Art-AFP			Article - Accusative Feminine Plural	3588					 - 								the		Article	Accusative
 201031	737978	30604	Greek	ἐντολὰς	ἐντολὰς	entolas	N-AFP			Noun - Accusative Feminine Plural	1785					 commandments 								commandments		Noun	Accusative
 201032	737976	30604	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 His 								of Him	,	Personal Pronoun	Genitive
@@ -1938,7 +1938,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201107	738053	30606	Greek	Χριστὸν	Χριστὸν	Christon	N-AMS			Noun - Accusative Masculine Singular	5547					 Christ 								Christ		Noun	Accusative
 201108	738055	30606	Greek	ἐν	ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
 201109	738056	30606	Greek	σαρκὶ	σαρκὶ	sarki	N-DFS			Noun - Dative Feminine Singular	4561					 [the] flesh 								the flesh		Noun	Dative
-201110	738054	30606	Greek	ἐληλυθότα	ἐληλυθότα	elēlythota	V-RPA-AMS			Verb - Perfect Participle Active - Accusative Masculine Singular	2064					 has come 								having come	,	Verb	
+201110	738054	30606	Greek	ἐληλυθότα	ἐληλυθότα	elēlythota	V-RPA-AMS			Verb - Perfect Participle Active - Accusative Masculine Singular	2064					 has come 								having come	,	Verb	Accusative
 201111	738058	30606	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 from 								of		Preposition	
 201112	738059	30606	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
 201113	738060	30606	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 	,							God		Noun	Genitive
@@ -2055,7 +2055,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201224	738171	30610	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 	.							God		Noun	Genitive
 201225	738168	30610	Greek	ἐσμεν	ἐσμεν	esmen	V-PIA-1P			Verb - Present Indicative Active - 1st Person Plural	1510					 are 								are	.	Verb	
 201226	738172	30610	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 Whoever 								The one		Article	Nominative
-201227	738173	30610	Greek	γινώσκων	γινώσκων	ginōskōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	1097					 knows 								knowing		Verb	
+201227	738173	30610	Greek	γινώσκων	γινώσκων	ginōskōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	1097					 knows 								knowing		Verb	Nominative
 201228	738174	30610	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								‑		Article	Accusative
 201229	738175	30610	Greek	Θεὸν	Θεὸν	Theon	N-AMS			Noun - Accusative Masculine Singular	2316					 God 								God		Noun	Accusative
 201230	738176	30610	Greek	ἀκούει	ἀκούει	akouei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	191					 listens to 								listens to		Verb	
@@ -2104,7 +2104,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201273	738219	30611	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 - 								and		Conjunction	
 201274	738220	30611	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956					 Everyone 								everyone		Adjective	Nominative
 201275	738221	30611	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-201276	738222	30611	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving	,	Verb	
+201276	738222	30611	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving	,	Verb	Nominative
 201277	738224	30611	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 of 								from		Preposition	
 201278	738225	30611	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
 201279	738226	30611	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 								God		Noun	Genitive
@@ -2125,7 +2125,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201294	738240	30611	Greek																								
 201295	738241	30612	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588	1 John 4:8				 Whoever 								The one		Article	Nominative
 201296	738242	30612	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-201297	738243	30612	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving	,	Verb	
+201297	738243	30612	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving	,	Verb	Nominative
 201298	738244	30612	Greek	οὐκ	οὐκ	ouk	Adv			Adverb	3756					 vvv 								not		Adverb	
 201299	738245	30612	Greek	ἔγνω	ἔγνω	egnō	V-AIA-3S			Verb - Aorist Indicative Active - 3rd Person Singular	1097					 does not know 								has known		Verb	
 201300	738246	30612	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								‑		Article	Accusative
@@ -2254,7 +2254,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201423	738370	30616	Greek	ἡ	ἡ	hē	Art-NFS			Article - Nominative Feminine Singular	3588					 - 								the		Article	Nominative
 201424	738371	30616	Greek	ἀγάπη	ἀγάπη	agapē	N-NFS			Noun - Nominative Feminine Singular	26					 love 								love		Noun	Nominative
 201425	738369	30616	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 His 								of Him		Personal Pronoun	Genitive
-201426	738373	30616	Greek	τετελειωμένη	τετελειωμένη	teteleiōmenē	V-RPM/P-NFS			Verb - Perfect Participle Middle or Passive - Nominative Feminine Singular	5048					 perfected 								having been perfected		Verb	
+201426	738373	30616	Greek	τετελειωμένη	τετελειωμένη	teteleiōmenē	V-RPM/P-NFS			Verb - Perfect Participle Middle or Passive - Nominative Feminine Singular	5048					 perfected 								having been perfected		Verb	Nominative
 201427	738374	30616	Greek	ἐν	«ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
 201428	738375	30616	Greek	ἡμῖν	ἡμῖν»	hēmin	PPro-D1P			Personal / Possessive Pronoun - Dative 1st Person Plural	1473					 us 	.							us		Personal Pronoun	Dative
 201429	738372	30616	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 is 								is	.	Verb	
@@ -2369,7 +2369,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201538	738483	30620	Greek	ἐστίν	ἐστίν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 is 								is	,	Verb	
 201539	738485	30620	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 - 								and		Conjunction	
 201540	738486	30620	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 whoever 								the one		Article	Nominative
-201541	738487	30620	Greek	μένων	μένων	menōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3306					 abides 								abiding		Verb	
+201541	738487	30620	Greek	μένων	μένων	menōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3306					 abides 								abiding		Verb	Nominative
 201542	738488	30620	Greek	ἐν	ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
 201543	738489	30620	Greek	τῇ	τῇ	tē	Art-DFS			Article - Dative Feminine Singular	3588					 - 								‑		Article	Dative
 201544	738490	30620	Greek	ἀγάπῃ	ἀγάπῃ	agapē	N-DFS			Noun - Dative Feminine Singular	26					 love 								love	,	Noun	Dative
@@ -2450,7 +2450,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201619	738564	30622	Greek	ἔχει	ἔχει	echei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	2192					 involves 								has	;	Verb	
 201620	738567	30622	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 The [one who] 								the one		Article	Nominative
 201621	738566	30622	Greek	δὲ	δὲ	de	Conj			Conjunction	1161					 - 								now		Conjunction	
-201622	738568	30622	Greek	φοβούμενος	φοβούμενος	phoboumenos	V-PPM/P-NMS			Verb - Present Participle Middle or Passive - Nominative Masculine Singular	5399					 fears 								fearing	,	Verb	
+201622	738568	30622	Greek	φοβούμενος	φοβούμενος	phoboumenos	V-PPM/P-NMS			Verb - Present Participle Middle or Passive - Nominative Masculine Singular	5399					 fears 								fearing	,	Verb	Nominative
 201623	738569	30622	Greek	οὐ	οὐ	ou	Adv			Adverb	3756					 vvv 								not		Adverb	
 201624	738570	30622	Greek	τετελείωται	τετελείωται	teteleiōtai	V-RIM/P-3S			Verb - Perfect Indicative Middle or Passive - 3rd Person Singular	5048					 has not been perfected 								has been perfected		Verb	
 201625	738571	30622	Greek	ἐν	ἐν	en	Prep			Preposition	1722					 in 								in		Preposition	
@@ -2500,7 +2500,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201669	738616	30624	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 anyone who 								The one		Article	Nominative
 201670	738615	30624	Greek	γὰρ	γὰρ	gar	Conj			Conjunction	1063					 For 								for		Conjunction	
 201671	738617	30624	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-201672	738618	30624	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving		Verb	
+201672	738618	30624	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 does not love 								loving		Verb	Nominative
 201673	738620	30624	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 201674	738621	30624	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS			Noun - Accusative Masculine Singular	80					 brother 	,							brother		Noun	Accusative
 201675	738619	30624	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him	,	Personal Pronoun	Genitive
@@ -2533,7 +2533,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201702	738648	30625	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 Him 								Him	,	Personal Pronoun	Genitive
 201703	738649	30625	Greek	ἵνα	ἵνα	hina	Conj			Conjunction	2443					 - 	:							that		Conjunction	
 201704	738650	30625	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 Whoever 								the one		Article	Nominative
-201705	738651	30625	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving		Verb	
+201705	738651	30625	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving		Verb	Nominative
 201706	738652	30625	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								‑		Article	Accusative
 201707	738653	30625	Greek	Θεὸν	Θεὸν	Theon	N-AMS			Noun - Accusative Masculine Singular	2316					 God 								God		Noun	Accusative
 201708	738654	30625	Greek	ἀγαπᾷ	ἀγαπᾷ	agapa	V-PSA-3S			Verb - Present Subjunctive Active - 3rd Person Singular	25					 must love 								should love		Verb	
@@ -2553,7 +2553,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201722	738668	30625	Greek																								
 201723	738669	30626	Greek	Πᾶς	Πᾶς	Pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956	1 John 5:1				 Everyone 								Everyone		Adjective	Nominative
 201724	738670	30626	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-201725	738671	30626	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 believes 								believing		Verb	
+201725	738671	30626	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 believes 								believing		Verb	Nominative
 201726	738672	30626	Greek	ὅτι	ὅτι	hoti	Conj			Conjunction	3754					 that 								that		Conjunction	
 201727	738673	30626	Greek	Ἰησοῦς	Ἰησοῦς	Iēsous	N-NMS			Noun - Nominative Masculine Singular	2424					 Jesus 								Jesus		Noun	Nominative
 201728	738674	30626	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 is 								is		Verb	
@@ -2566,13 +2566,13 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201735	738681	30626	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 and 								and		Conjunction	
 201736	738682	30626	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956					 everyone 								everyone		Adjective	Nominative
 201737	738683	30626	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 who 								‑		Article	Nominative
-201738	738684	30626	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving		Verb	
+201738	738684	30626	Greek	ἀγαπῶν	ἀγαπῶν	agapōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	25					 loves 								loving		Verb	Nominative
 201739	738685	30626	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 the 								the One		Article	Accusative
-201740	738686	30626	Greek	γεννήσαντα	γεννήσαντα	gennēsanta	V-APA-AMS			Verb - Aorist Participle Active - Accusative Masculine Singular	1080					 [Father] 								having begotten Him	,	Verb	
+201740	738686	30626	Greek	γεννήσαντα	γεννήσαντα	gennēsanta	V-APA-AMS			Verb - Aorist Participle Active - Accusative Masculine Singular	1080					 [Father] 								having begotten Him	,	Verb	Accusative
 201741	738688	30626	Greek	ἀγαπᾷ	ἀγαπᾷ	agapa	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	25					 loves 								loves		Verb	
 201742	738687	30626	Greek	καὶ	‹καὶ›	kai	Conj			Conjunction	2532					 also 								also		Conjunction	
 201743	738689	30626	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 those 								the one		Article	Accusative
-201744	738690	30626	Greek	γεγεννημένον	γεγεννημένον	gegennēmenon	V-RPM/P-AMS			Verb - Perfect Participle Middle or Passive - Accusative Masculine Singular	1080					 born 								having been begotten		Verb	
+201744	738690	30626	Greek	γεγεννημένον	γεγεννημένον	gegennēmenon	V-RPM/P-AMS			Verb - Perfect Participle Middle or Passive - Accusative Masculine Singular	1080					 born 								having been begotten		Verb	Accusative
 201745	738691	30626	Greek	ἐξ	ἐξ	ex	Prep			Preposition	1537					 of 								from		Preposition	
 201746	738692	30626	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 Him 	.		Literally <i>and everyone loving the One having begotten also loves the one having been begotten from Him.</i>					Him	.	Personal Pronoun	Genitive
 201747	738693	30626	Greek																								
@@ -2645,7 +2645,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201814	738760	30629	Greek	ὅτι	ὅτι	hoti	Conj			Conjunction	3754	1 John 5:4				 because 								For		Conjunction	
 201815	738761	30629	Greek	πᾶν	πᾶν	pan	Adj-NNS			Adjective - Nominative Neuter Singular	3956					 everyone 								everyone		Adjective	Nominative
 201816	738762	30629	Greek	τὸ	τὸ	to	Art-NNS			Article - Nominative Neuter Singular	3588					 - 								‑		Article	Nominative
-201817	738763	30629	Greek	γεγεννημένον	γεγεννημένον	gegennēmenon	V-RPM/P-NNS			Verb - Perfect Participle Middle or Passive - Nominative Neuter Singular	1080					 born 								having been born		Verb	
+201817	738763	30629	Greek	γεγεννημένον	γεγεννημένον	gegennēmenon	V-RPM/P-NNS			Verb - Perfect Participle Middle or Passive - Nominative Neuter Singular	1080					 born 								having been born		Verb	Nominative
 201818	738764	30629	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 of 								of		Preposition	
 201819	738765	30629	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
 201820	738766	30629	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 								God		Noun	Genitive
@@ -2658,7 +2658,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201827	738773	30629	Greek	ἡ	ἡ	hē	Art-NFS			Article - Nominative Feminine Singular	3588					 the 								the		Article	Nominative
 201828	738774	30629	Greek	νίκη	νίκη	nikē	N-NFS			Noun - Nominative Feminine Singular	3529					 victory 								victory		Noun	Nominative
 201829	738775	30629	Greek	ἡ	ἡ	hē	Art-NFS			Article - Nominative Feminine Singular	3588					 that 								‑		Article	Nominative
-201830	738776	30629	Greek	νικήσασα	νικήσασα	nikēsasa	V-APA-NFS			Verb - Aorist Participle Active - Nominative Feminine Singular	3528					 has overcome 								having overcome		Verb	
+201830	738776	30629	Greek	νικήσασα	νικήσασα	nikēsasa	V-APA-NFS			Verb - Aorist Participle Active - Nominative Feminine Singular	3528					 has overcome 								having overcome		Verb	Nominative
 201831	738777	30629	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 201832	738778	30629	Greek	κόσμον	κόσμον	kosmon	N-AMS			Noun - Accusative Masculine Singular	2889					 world 	:							world	:	Noun	Accusative
 201833	738780	30629	Greek	ἡ	ἡ	hē	Art-NFS			Article - Nominative Feminine Singular	3588					 - 								the		Article	Nominative
@@ -2678,13 +2678,13 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201847	738793	30630	Greek	δέ	‹δέ›	de	Conj			Conjunction	1161					 then 								now		Conjunction	
 201848	738794	30630	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 - 								is		Verb	
 201849	738795	30630	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 - 								the one		Article	Nominative
-201850	738796	30630	Greek	νικῶν	νικῶν	nikōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3528					 overcomes 								overcoming		Verb	
+201850	738796	30630	Greek	νικῶν	νικῶν	nikōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	3528					 overcomes 								overcoming		Verb	Nominative
 201851	738797	30630	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 201852	738798	30630	Greek	κόσμον	κόσμον	kosmon	N-AMS			Noun - Accusative Masculine Singular	2889					 world 	?							world	,	Noun	Accusative
 201853	738799	30630	Greek	εἰ	εἰ	ei	Conj			Conjunction	1487					 Only 								if		Conjunction	
 201854	738800	30630	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 . . . 								not		Adverb	
 201855	738801	30630	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 he who 								the one		Article	Nominative
-201856	738802	30630	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 believes 								believing		Verb	
+201856	738802	30630	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 believes 								believing		Verb	Nominative
 201857	738803	30630	Greek	ὅτι	ὅτι	hoti	Conj			Conjunction	3754					 that 								that		Conjunction	
 201858	738804	30630	Greek	Ἰησοῦς	Ἰησοῦς	Iēsous	N-NMS			Noun - Nominative Masculine Singular	2424					 Jesus 								Jesus		Noun	Nominative
 201859	738805	30630	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 is 								is		Verb	
@@ -2705,7 +2705,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201874	738820	30631	Greek	οὗτός	οὗτός	houtos	DPro-NMS			Demonstrative Pronoun - Nominative Masculine Singular	3778	1 John 5:6				 This 								This		Demonstrative Pronoun	Nominative
 201875	738821	30631	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 is 								is		Verb	
 201876	738822	30631	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 the [One who] 								the One		Article	Nominative
-201877	738823	30631	Greek	ἐλθὼν	ἐλθὼν	elthōn	V-APA-NMS			Verb - Aorist Participle Active - Nominative Masculine Singular	2064					 came 								having come		Verb	
+201877	738823	30631	Greek	ἐλθὼν	ἐλθὼν	elthōn	V-APA-NMS			Verb - Aorist Participle Active - Nominative Masculine Singular	2064					 came 								having come		Verb	Nominative
 201878	738824	30631	Greek	δι’	δι’	di’	Prep			Preposition	1223					 by 								by		Preposition	
 201879	738825	30631	Greek	ὕδατος	ὕδατος	hydatos	N-GNS			Noun - Genitive Neuter Singular	5204					 water 								water		Noun	Genitive
 201880	738826	30631	Greek	καὶ	καὶ	kai	Conj			Conjunction	2532					 and 								and		Conjunction	
@@ -2730,7 +2730,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201899	738846	30631	Greek	Πνεῦμά	Πνεῦμά	Pneuma	N-NNS			Noun - Nominative Neuter Singular	4151					 Spirit 								Spirit		Noun	Nominative
 201900	738844	30631	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	1510					 it is 								is		Verb	
 201901	738847	30631	Greek	τὸ	τὸ	to	Art-NNS			Article - Nominative Neuter Singular	3588					 who 								the One		Article	Nominative
-201902	738848	30631	Greek	μαρτυροῦν	μαρτυροῦν	martyroun	V-PPA-NNS			Verb - Present Participle Active - Nominative Neuter Singular	3140					 testifies [to this] 	,							testifying	,	Verb	
+201902	738848	30631	Greek	μαρτυροῦν	μαρτυροῦν	martyroun	V-PPA-NNS			Verb - Present Participle Active - Nominative Neuter Singular	3140					 testifies [to this] 	,							testifying	,	Verb	Nominative
 201903	738849	30631	Greek	ὅτι	ὅτι	hoti	Conj			Conjunction	3754					 because 								because		Conjunction	
 201904	738850	30631	Greek	τὸ	τὸ	to	Art-NNS			Article - Nominative Neuter Singular	3588					 the 								the		Article	Nominative
 201905	738851	30631	Greek	Πνεῦμά	Πνεῦμά	Pneuma	N-NNS			Noun - Nominative Neuter Singular	4151					 Spirit 								Spirit		Noun	Nominative
@@ -2751,7 +2751,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201920	738867	30632	Greek	τρεῖς	τρεῖς	treis	Adj-NMP			Adjective - Nominative Masculine Plural	5140					 three 								three		Adjective	Nominative
 201921	738866	30632	Greek	εἰσιν	εἰσιν	eisin	V-PIA-3P			Verb - Present Indicative Active - 3rd Person Plural	1510					 there are 								there are		Verb	
 201922	738868	30632	Greek	οἱ	οἱ	hoi	Art-NMP			Article - Nominative Masculine Plural	3588					 - 								‑		Article	Nominative
-201923	738869	30632	Greek	μαρτυροῦντες	μαρτυροῦντες	martyrountes	V-PPA-NMP			Verb - Present Participle Active - Nominative Masculine Plural	3140					 that testify 	:		TR and PT <i>three that testify in heaven: The Father, the Word, and the Holy Spirit; and these three are one. <span class=|fnv|>8</span>And there are three that testify on earth:</i>					bearing testimony	:	Verb	
+201923	738869	30632	Greek	μαρτυροῦντες	μαρτυροῦντες	martyrountes	V-PPA-NMP			Verb - Present Participle Active - Nominative Masculine Plural	3140					 that testify 	:		TR and PT <i>three that testify in heaven: The Father, the Word, and the Holy Spirit; and these three are one. <span class=|fnv|>8</span>And there are three that testify on earth:</i>					bearing testimony	:	Verb	Nominative
 201924	738870	30632	Greek																								
 201925	738871	30632	Greek																								
 201926	738872	30632	Greek																								
@@ -2823,7 +2823,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 201992	738938	30634	Greek																								
 201993	738939	30634	Greek																								
 201994	738940	30635	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588	1 John 5:10				 Whoever 								The one		Article	Nominative
-201995	738941	30635	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 believes 								believing		Verb	
+201995	738941	30635	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 believes 								believing		Verb	Nominative
 201996	738942	30635	Greek	εἰς	εἰς	eis	Prep			Preposition	1519					 in 								in		Preposition	
 201997	738943	30635	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 201998	738944	30635	Greek	Υἱὸν	Υἱὸν	Huion	N-AMS			Noun - Accusative Masculine Singular	5207					 Son 								Son		Noun	Accusative
@@ -2836,7 +2836,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202005	738951	30635	Greek	αὑτῷ	αὑτῷ	hautō	PPro-DM3S			Personal / Possessive Pronoun - Dative Masculine 3rd Person Singular	848					 him 	;							himself	.	Personal Pronoun	Dative
 202006	738952	30635	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 whoever 								The one		Article	Nominative
 202007	738953	30635	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-202008	738954	30635	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 does not believe 								believing		Verb	
+202008	738954	30635	Greek	πιστεύων	πιστεύων	pisteuōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	4100					 does not believe 								believing		Verb	Nominative
 202009	738955	30635	Greek	τῷ	τῷ	tō	Art-DMS			Article - Dative Masculine Singular	3588					 - 								‑		Article	Dative
 202010	738956	30635	Greek	Θεῷ	Θεῷ	Theō	N-DMS			Noun - Dative Masculine Singular	2316					 God 								God	,	Noun	Dative
 202011	738959	30635	Greek	ψεύστην	ψεύστην	pseustēn	N-AMS			Noun - Accusative Masculine Singular	5583					 a liar 	,							a liar		Noun	Accusative
@@ -2898,7 +2898,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202067	739013	30636	Greek																								
 202068	739014	30636	Greek																								
 202069	739015	30637	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588	1 John 5:12				 Whoever 								The one		Article	Nominative
-202070	739016	30637	Greek	ἔχων	ἔχων	echōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	2192					 has 								having		Verb	
+202070	739016	30637	Greek	ἔχων	ἔχων	echōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	2192					 has 								having		Verb	Nominative
 202071	739017	30637	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 202072	739018	30637	Greek	Υἱὸν	Υἱὸν	Huion	N-AMS			Noun - Accusative Masculine Singular	5207					 Son 								Son		Noun	Accusative
 202073	739019	30637	Greek	ἔχει	ἔχει	echei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	2192					 has 								has		Verb	
@@ -2906,7 +2906,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202075	739021	30637	Greek	ζωήν	ζωήν	zōēn	N-AFS			Noun - Accusative Feminine Singular	2222					 life 	;							life	;	Noun	Accusative
 202076	739022	30637	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 whoever 								the one		Article	Nominative
 202077	739023	30637	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 vvv 								not		Adverb	
-202078	739024	30637	Greek	ἔχων	ἔχων	echōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	2192					 does not have 								having		Verb	
+202078	739024	30637	Greek	ἔχων	ἔχων	echōn	V-PPA-NMS			Verb - Present Participle Active - Nominative Masculine Singular	2192					 does not have 								having		Verb	Nominative
 202079	739025	30637	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 the 								the		Article	Accusative
 202080	739026	30637	Greek	Υἱὸν	Υἱὸν	Huion	N-AMS			Noun - Accusative Masculine Singular	5207					 Son 								Son		Noun	Accusative
 202081	739027	30637	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
@@ -2935,7 +2935,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202104	739058	30638	Greek	ἔχετε	ἔχετε	echete	V-PIA-2P			Verb - Present Indicative Active - 2nd Person Plural	2192					 you have 								you have		Verb	
 202105	739059	30638	Greek	αἰώνιον	αἰώνιον	aiōnion	Adj-AFS			Adjective - Accusative Feminine Singular	166					 eternal 								eternal	,	Adjective	Accusative
 202106	739046	30638	Greek	τοῖς	τοῖς	tois	Art-DMP			Article - Dative Masculine Plural	3588					 who 								to those		Article	Dative
-202107	739047	30638	Greek	πιστεύουσιν	πιστεύουσιν	pisteuousin	V-PPA-DMP			Verb - Present Participle Active - Dative Masculine Plural	4100					 believe 								believing		Verb	
+202107	739047	30638	Greek	πιστεύουσιν	πιστεύουσιν	pisteuousin	V-PPA-DMP			Verb - Present Participle Active - Dative Masculine Plural	4100					 believe 								believing		Verb	Dative
 202108	739048	30638	Greek	εἰς	εἰς	eis	Prep			Preposition	1519					 in 								in		Preposition	
 202109	739049	30638	Greek	τὸ	τὸ	to	Art-ANS			Article - Accusative Neuter Singular	3588					 the 								the		Article	Accusative
 202110	739050	30638	Greek	ὄνομα	ὄνομα	onoma	N-ANS			Noun - Accusative Neuter Singular	3686					 name 								name		Noun	Accusative
@@ -3016,7 +3016,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202185	739132	30641	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 202186	739133	30641	Greek	ἀδελφὸν	ἀδελφὸν	adelphon	N-AMS			Noun - Accusative Masculine Singular	80					 brother 								brother		Noun	Accusative
 202187	739131	30641	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S			Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 his 								of him		Personal Pronoun	Genitive
-202188	739134	30641	Greek	ἁμαρτάνοντα	ἁμαρτάνοντα	hamartanonta	V-PPA-AMS			Verb - Present Participle Active - Accusative Masculine Singular	264					 committing 								sinning		Verb	
+202188	739134	30641	Greek	ἁμαρτάνοντα	ἁμαρτάνοντα	hamartanonta	V-PPA-AMS			Verb - Present Participle Active - Accusative Masculine Singular	264					 committing 								sinning		Verb	Accusative
 202189	739135	30641	Greek	ἁμαρτίαν	ἁμαρτίαν	hamartian	N-AFS			Noun - Accusative Feminine Singular	266					 a sin 								a sin		Noun	Accusative
 202190	739136	30641	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 not 								not		Adverb	
 202191	739137	30641	Greek	πρὸς	πρὸς	pros	Prep			Preposition	4314					 leading to 								unto		Preposition	
@@ -3027,7 +3027,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202196	739142	30641	Greek	αὐτῷ	αὐτῷ	autō	PPro-DM3S			Personal / Possessive Pronoun - Dative Masculine 3rd Person Singular	846					 - 								him		Personal Pronoun	Dative
 202197	739143	30641	Greek	ζωήν	ζωήν	zōēn	N-AFS			Noun - Accusative Feminine Singular	2222					 life 								life	,	Noun	Accusative
 202198	739144	30641	Greek	τοῖς	τοῖς	tois	Art-DMP			Article - Dative Masculine Plural	3588					 to those who 								to those		Article	Dative
-202199	739145	30641	Greek	ἁμαρτάνουσιν	ἁμαρτάνουσιν	hamartanousin	V-PPA-DMP			Verb - Present Participle Active - Dative Masculine Plural	264					 commit [this kind of] sin 								sinning		Verb	
+202199	739145	30641	Greek	ἁμαρτάνουσιν	ἁμαρτάνουσιν	hamartanousin	V-PPA-DMP			Verb - Present Participle Active - Dative Masculine Plural	264					 commit [this kind of] sin 								sinning		Verb	Dative
 202200	739146	30641	Greek	μὴ	μὴ	mē	Adv			Adverb	3361					 . . . 								not		Adverb	
 202201	739147	30641	Greek	πρὸς	πρὸς	pros	Prep			Preposition	4314					 . . . 								unto		Preposition	
 202202	739148	30641	Greek	θάνατον	θάνατον	thanaton	N-AMS			Noun - Accusative Masculine Singular	2288					 . . . 	.							death	.	Noun	Accusative
@@ -3075,7 +3075,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202244	739190	30643	Greek	ὅτι	ὅτι	hoti	Conj			Conjunction	3754					 that 								that		Conjunction	
 202245	739191	30643	Greek	πᾶς	πᾶς	pas	Adj-NMS			Adjective - Nominative Masculine Singular	3956					 anyone 								everyone		Adjective	Nominative
 202246	739192	30643	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 - 								‑		Article	Nominative
-202247	739193	30643	Greek	γεγεννημένος	γεγεννημένος	gegennēmenos	V-RPM/P-NMS			Verb - Perfect Participle Middle or Passive - Nominative Masculine Singular	1080					 born 								having been born		Verb	
+202247	739193	30643	Greek	γεγεννημένος	γεγεννημένος	gegennēmenos	V-RPM/P-NMS			Verb - Perfect Participle Middle or Passive - Nominative Masculine Singular	1080					 born 								having been born		Verb	Nominative
 202248	739194	30643	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 of 								of		Preposition	
 202249	739195	30643	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
 202250	739196	30643	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 								God		Noun	Genitive
@@ -3083,7 +3083,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202252	739198	30643	Greek	ἁμαρτάνει	ἁμαρτάνει	hamartanei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	264					 does not keep on sinning 	;							continues to sin	,	Verb	
 202253	739199	30643	Greek	ἀλλ’	ἀλλ’	all’	Conj			Conjunction	235					 - 								but		Conjunction	
 202254	739200	30643	Greek	ὁ	ὁ	ho	Art-NMS			Article - Nominative Masculine Singular	3588					 the [One who] 								the One		Article	Nominative
-202255	739201	30643	Greek	γεννηθεὶς	γεννηθεὶς	gennētheis	V-APP-NMS			Verb - Aorist Participle Passive - Nominative Masculine Singular	1080					 was born 								having been begotten		Verb	
+202255	739201	30643	Greek	γεννηθεὶς	γεννηθεὶς	gennētheis	V-APP-NMS			Verb - Aorist Participle Passive - Nominative Masculine Singular	1080					 was born 								having been begotten		Verb	Nominative
 202256	739202	30643	Greek	ἐκ	ἐκ	ek	Prep			Preposition	1537					 of 								of		Preposition	
 202257	739203	30643	Greek	τοῦ	τοῦ	tou	Art-GMS			Article - Genitive Masculine Singular	3588					 - 								‑		Article	Genitive
 202258	739204	30643	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS			Noun - Genitive Masculine Singular	2316					 God 								God		Noun	Genitive
