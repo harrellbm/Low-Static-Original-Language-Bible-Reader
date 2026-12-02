@@ -77,6 +77,8 @@ def part_of_speech(value):
             return "Relative Pronoun"
         elif third == "c":
             return "Reciprocal Pronoun"
+        elif third == "f":
+            return "Reflexive Pronoun"
     elif first == "" or first == " ":
         return ""
     return "Undefined Part of Speech in speech function"  # fallback if no part of speech is determined
@@ -125,9 +127,9 @@ def case(value):
     # "PPro-": "PersonalPronoun", yes case
     # "RelPro-": "Relative Pronoun", yes case
     # "RecPro-": "Reciprocal Pronoun", yes case
+    # "RefPro-": "Reflexive Pronoun", yes case 
     # "IPro-": "Interrogative Pronoun", yes case
     # "DPro-": "Demonstrative Pronoun", yes case
-    # "TODO" "Reflexive Pronoun", yes case 
     # "TODO" "Numerals", yes case
    
     # Extract necessary characters from the parse value to determine part of speech and case

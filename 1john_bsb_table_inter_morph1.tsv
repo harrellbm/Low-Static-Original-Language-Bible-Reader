@@ -231,7 +231,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199400	736348	30549	Greek	ἁμαρτίαν	ἁμαρτίαν	hamartian	N-AFS	Noun	Accusative	Noun - Accusative Feminine Singular	266					 sin 	,							sin		Noun	Accusative
 199401	736347	30549	Greek	οὐκ	οὐκ	ouk	Adv	Adverb		Adverb	3756					 no 								not		Adverb	
 199402	736346	30549	Greek	ἔχομεν	ἔχομεν	echomen	V-PIA-1P	Verb		Verb - Present Indicative Active - 1st Person Plural	2192					 we have 								we have	,	Verb	
-199403	736350	30549	Greek	ἑαυτοὺς	ἑαυτοὺς	heautous	RefPro-AM3P	Pronoun	Accusative	Reflexive Pronoun - Accusative Masculine 3rd Person Plural	1438					 ourselves 	,							ourselves		Undefined Part of Speech in speech function	Accusative
+199403	736350	30549	Greek	ἑαυτοὺς	ἑαυτοὺς	heautous	RefPro-AM3P	Pronoun	Accusative	Reflexive Pronoun - Accusative Masculine 3rd Person Plural	1438					 ourselves 	,							ourselves		Reflexive Pronoun	Accusative
 199404	736349	30549	Greek	πλανῶμεν	πλανῶμεν	planōmen	V-PIA-1P	Verb		Verb - Present Indicative Active - 1st Person Plural	4105					 we deceive 								we deceive	,	Verb	
 199405	736351	30549	Greek	καὶ	καὶ	kai	Conj	Conjunction		Conjunction	2532					 and 								and		Conjunction	
 199406	736352	30549	Greek	ἡ	ἡ	hē	Art-NFS	Article	Nominative	Article - Nominative Feminine Singular	3588					 the 								the		Article	Nominative
@@ -1259,7 +1259,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200428	737374	30583	Greek	ἐπ’	ἐπ’	ep’	Prep			Preposition	1909					 in 								in		Preposition	
 200429	737375	30583	Greek	αὐτῷ	αὐτῷ	autō	PPro-DM3S			Personal / Possessive Pronoun - Dative Masculine 3rd Person Singular	846					 Him 								Him	,	Personal Pronoun	Dative
 200430	737376	30583	Greek	ἁγνίζει	ἁγνίζει	hagnizei	V-PIA-3S			Verb - Present Indicative Active - 3rd Person Singular	48					 purifies 								purifies		Verb	
-200431	737377	30583	Greek	ἑαυτὸν	ἑαυτὸν	heauton	RefPro-AM3S			Reflexive Pronoun - Accusative Masculine 3rd Person Singular	1438					 himself 	,							himself	,	Undefined Part of Speech in speech function	Accusative
+200431	737377	30583	Greek	ἑαυτὸν	ἑαυτὸν	heauton	RefPro-AM3S			Reflexive Pronoun - Accusative Masculine 3rd Person Singular	1438					 himself 	,							himself	,	Reflexive Pronoun	Accusative
 200432	737378	30583	Greek	καθὼς	καθὼς	kathōs	Adv			Adverb	2531					 just as 								just as		Adverb	
 200433	737379	30583	Greek	ἐκεῖνος	ἐκεῖνος	ekeinos	DPro-NMS			Demonstrative Pronoun - Nominative Masculine Singular	1565					 [ Christ ] 								He		Demonstrative Pronoun	Nominative
 200434	737381	30583	Greek	ἁγνός	ἁγνός	hagnos	Adj-NMS			Adjective - Nominative Masculine Singular	53					 pure 	.		Literally <i>just as He is pure</i>					pure		Adjective	Nominative
@@ -3176,7 +3176,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202345	739291	30645	Greek																								
 202346	739292	30646	Greek	Τεκνία	Τεκνία	Teknia	N-VNP			Noun - Vocative Neuter Plural	5040	1 John 5:21				 Little children 	,							Little children	,	Noun	Vocative
 202347	739293	30646	Greek	φυλάξατε	φυλάξατε	phylaxate	V-AMA-2P			Verb - Aorist Imperative Active - 2nd Person Plural	5442					 keep 								keep		Verb	
-202348	739294	30646	Greek	ἑαυτὰ	ἑαυτὰ	heauta	RefPro-AN3P			Reflexive Pronoun - Accusative Neuter 3rd Person Plural	1438					 yourselves 								yourselves		Undefined Part of Speech in speech function	Accusative
+202348	739294	30646	Greek	ἑαυτὰ	ἑαυτὰ	heauta	RefPro-AN3P			Reflexive Pronoun - Accusative Neuter 3rd Person Plural	1438					 yourselves 								yourselves		Reflexive Pronoun	Accusative
 202349	739295	30646	Greek	ἀπὸ	ἀπὸ	apo	Prep			Preposition	575					 from 								from		Preposition	
 202350	739296	30646	Greek	τῶν	τῶν	tōn	Art-GNP			Article - Genitive Neuter Plural	3588					 - 								‑		Article	Genitive
 202351	739297	30646	Greek	εἰδώλων	εἰδώλων	eidōlōn	N-GNP			Noun - Genitive Neuter Plural	1497					 idols 	.		BYZ and TR include <i>Amen.</i>					idols	.	Noun	Genitive
