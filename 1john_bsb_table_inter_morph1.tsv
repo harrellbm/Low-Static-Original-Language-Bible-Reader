@@ -420,7 +420,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 199589	736535	30555	Greek																								
 199590	736537	30556	Greek	ὃς	ὃς	hos	RelPro-NMS	Pronoun	Nominative	Personal / Relative Pronoun - Nominative Masculine Singular	3739					 if anyone 								Whoever		Relative Pronoun	Nominative
 199591	736536	30556	Greek	δ’	δ’	d’	Conj	Conjunction		Conjunction	1161	1 John 2:5				 But 								however		Conjunction	
-199592	736538	30556	Greek	ἂν	ἂν	an	Prtcl	Particle		Particle	302					 . . . 								‑		Preposition	
+199592	736538	30556	Greek	ἂν	ἂν	an	Prtcl	Particle		Particle	302					 . . . 								‑		Particle	
 199593	736539	30556	Greek	τηρῇ	τηρῇ	tērē	V-PSA-3S	Verb		Verb - Present Subjunctive Active - 3rd Person Singular	5083					 keeps 								may keep		Verb	
 199594	736540	30556	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846					 His 								His		Personal Pronoun	Genitive
 199595	736541	30556	Greek	τὸν	τὸν	ton	Art-AMS	Article	Accusative	Article - Accusative Masculine Singular	3588					 - 								‑		Article	Accusative
@@ -864,7 +864,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200033	736980	30570	Greek	ἡμῶν	ἡμῶν	hēmōn	PPro-G1P	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive 1st Person Plural	1473					 us 	,							us		Personal Pronoun	Genitive
 200034	736978	30570	Greek	ἦσαν	ἦσαν	ēsan	V-IIA-3P	Verb		Verb - Imperfect Indicative Active - 3rd Person Plural	1510					 they had belonged 								they had been	,	Verb	
 200035	736982	30570	Greek	μεμενήκεισαν	μεμενήκεισαν	memenēkeisan	V-LIA-3P	Verb		Verb - Pluperfect Indicative Active - 3rd Person Plural	3306					 they would have remained 								they would have remained		Verb	
-200036	736981	30570	Greek	ἂν	ἂν	an	Prtcl	Particle		Particle	302					 vvv 								‑		Preposition	
+200036	736981	30570	Greek	ἂν	ἂν	an	Prtcl	Particle		Particle	302					 vvv 								‑		Particle	
 200037	736983	30570	Greek	μεθ’	μεθ’	meth’	Prep	Preposition		Preposition	3326					 with 								with		Preposition	
 200038	736984	30570	Greek	ἡμῶν	ἡμῶν	hēmōn	PPro-G1P	Pronoun	Genitive	Personal / Possessive Pronoun - Genitive 1st Person Plural	1473					 us 	.							us	.	Personal Pronoun	Genitive
 200039	736985	30570	Greek	ἀλλ’	ἀλλ’	all’	Conj	Conjunction		Conjunction	235					 But 								But		Conjunction	
@@ -1660,7 +1660,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 200829	737775	30596	Greek																								
 200830	737778	30597	Greek	ὃς	ὃς	hos	RelPro-NMS			Personal / Relative Pronoun - Nominative Masculine Singular	3739					 anyone 								Whoever		Relative Pronoun	Nominative
 200831	737776	30597	Greek	δ’	δ’	d’	Conj			Conjunction	1161	1 John 3:17				 - 								now		Conjunction	
-200832	737777	30597	Greek	ἂν	ἂν	an	Prtcl			Particle	302					 If 								‑		Preposition	
+200832	737777	30597	Greek	ἂν	ἂν	an	Prtcl			Particle	302					 If 								‑		Particle	
 200833	737779	30597	Greek	ἔχῃ	ἔχῃ	echē	V-PSA-3S			Verb - Present Subjunctive Active - 3rd Person Singular	2192					 with 								might have		Verb	
 200834	737782	30597	Greek	τὸν	τὸν	ton	Art-AMS			Article - Accusative Masculine Singular	3588					 - 								the		Article	Accusative
 200835	737783	30597	Greek	βίον	βίον	bion	N-AMS			Noun - Accusative Masculine Singular	979					 possessions 								goods		Noun	Accusative

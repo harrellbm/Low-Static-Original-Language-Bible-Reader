@@ -71,7 +71,10 @@ def part_of_speech(value):
         if second == "P":
             return "Personal Pronoun"
         if second == "r":
-            return "Preposition"
+            if third == "e":
+                return "Preposition"
+            elif third == "t":
+                return "Particle"
     elif first == "R":
         if third == "l":
             return "Relative Pronoun"
@@ -119,7 +122,7 @@ def case(value):
     # "Adv": "Adverb", no case
     # "Conj": "Conjunction" no case
     # "Prep": "Preposition", no case
-    # TODO Look and see if Particle has its own code
+    # "Prtcl": "Particle", no case
             
     # "N-": "Noun", yes case
     # "Art-": "Article", yes case
@@ -130,7 +133,9 @@ def case(value):
     # "RefPro-": "Reflexive Pronoun", yes case 
     # "IPro-": "Interrogative Pronoun", yes case
     # "DPro-": "Demonstrative Pronoun", yes case
-    # "TODO" "Numerals", yes case
+    # "TODO" "I": "Interjection", yes case - Note none in 1john
+    # "TODO" "Heb": "Hebrew Word", yes case - Note none in 1john
+    # "TODO" "Aram": "Aramaic Word", yes case - Note none in 1john
    
     # Extract necessary characters from the parse value to determine part of speech and case
     try:
@@ -166,7 +171,7 @@ def case(value):
     except IndexError:
         ninth = ""
     
-    # if word is a verb, conjunction, or preposition, return empty string (no case)
+    # if word is a verb, conjunction, preposition, or particle, return empty string (no case)
     if firstTwo == "Co" or firstTwo == "Pr":
         return ""
     # if word is a verb, check if it is a participle that has case and return the case
