@@ -22,7 +22,6 @@ POS_MAP = {
     "N": "Noun",
     "C": "Conjunction",
     "D": "Demonstrative Pronoun",
-    "I": "Interrogative Pronoun",
 }
 
 # Find the index of the column to split, either by name or by number
@@ -82,6 +81,11 @@ def part_of_speech(value):
             return "Reciprocal Pronoun"
         elif third == "f":
             return "Reflexive Pronoun"
+    elif first == "I":
+        if second == "P":
+            return "Interrogative Pronoun"
+        elif second == "" or second == " ":
+            return "Interjection"
     elif first == "" or first == " ":
         return ""
     return "Undefined Part of Speech in speech function"  # fallback if no part of speech is determined
@@ -133,7 +137,7 @@ def case(value):
     # "RefPro-": "Reflexive Pronoun", yes case 
     # "IPro-": "Interrogative Pronoun", yes case
     # "DPro-": "Demonstrative Pronoun", yes case
-    # "TODO" "I": "Interjection", yes case - Note none in 1john
+    # "I": "Interjection", no case - Note none in 1john
     # "TODO" "Heb": "Hebrew Word", yes case - Note none in 1john
     # "TODO" "Aram": "Aramaic Word", yes case - Note none in 1john
    
@@ -171,7 +175,8 @@ def case(value):
     except IndexError:
         ninth = ""
     
-    # if word is a verb, conjunction, preposition, or particle, return empty string (no case)
+    # Note: Interjection has no case and will not be processed by first two since morph tag is a single "I"
+    # if word is a conjunction, preposition, or particle, return empty string (no case)
     if firstTwo == "Co" or firstTwo == "Pr":
         return ""
     # if word is a verb, check if it is a participle that has case and return the case
@@ -183,8 +188,8 @@ def case(value):
                 return choose_case(ninth)
         else:
             return ""
-    # if word is an adverb, return empty string (no case)
     elif firstTwo == "Ad":
+        # if word is an adverb, return empty string (no case)
         if third == "v":
             return "" 
         # if word is an adjective, return the case (yes case)  
