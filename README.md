@@ -4,9 +4,9 @@ So much of second language learning has you reading all kinds of rules and lists
 
 The core principles of these readers are:
 
-Using what you know (English) to learn what you want to know (Greek).
-Only work with enough complexity that you can hold it in your working memory. Once you are comfortable and have "acquired" familiarity with a set of grammar or vocabulary those elements will be living in your long term memory freeing up space to take on new complexity without being overwhelmed.
-Use what you are learning to help reinforce what you have learned before. Rather than treating things as isolated ideas or rules. Think of the progression as a tree growing upwards. Each new thing should be rooted and help solidify what was learned previously. Reading allows you to do that by eventually seeing everything together in its real context.
+- Using what you know (English) to learn what you want to know (Greek).
+- Only work with enough complexity that you can hold it in your working memory. Once you are comfortable and have "acquired" familiarity with a set of grammar or vocabulary those elements will be living in your long term memory freeing up space to take on new complexity without being overwhelmed.
+- Use what you are learning to help reinforce what you have learned before. Rather than treating things as isolated ideas or rules. Think of the progression as a tree growing upwards. Each new thing should be rooted and help solidify what was learned previously. Reading allows you to do that by eventually seeing everything together in its real context.
 
 # Data Preparation Steps
 
