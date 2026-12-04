@@ -10,28 +10,25 @@ Use what you are learning to help reinforce what you have learned before. Rather
 
 # Data Preparation Steps
 
-Soure: **BSB_Translation Table**
+Soure: **BSB_Translation Table** - Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
 
 * Download in TSV Format
 * Split Table by Book - *Script Needed*
 * Reorder by Original Language - *Script Needed*
   * Reposition Verse Id to begining of verse with new order
-* Result: *Individual Book_BSB_Translation Table _Original Language Order*
+* Result: *Individual Book_BSB_Translation Table _Original Language Order.tsv*
 
-
-Source: **BSB_Interlinear**
+Source: **BSB_Interlinear** - Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
 
 * Dowload as .DOCX file
 * Save to .odt format - *Used Editor* - *Script Needed*
 * Split by Book - *Used Editor* - *Script Needed*
-* Result: *Individual Book_BSB_Interlinear*
-
+* Result: *Individual Book_BSB_Interlinear.odt*
 
 Source: **Individual Book_BSB_Interlinear**
 
 * Remove headings, footnotes, and all other nontextual elements - *Used Editor* - *Script Needed*
-* Result: *Individual Book_BSB_Interlinear_Cleaned*
-
+* Result: *Individual Book_BSB_Interlinear_Cleaned.odt*
 
 Source: **Individual Book_BSB_Translation Table _Original Language Order**
 
@@ -40,4 +37,18 @@ Source: **Individual Book_BSB_Translation Table _Original Language Order**
   * *Script: **bsb-interlinear-columns.py*** (input: Translation Table, and Interlinear) (output: New Translation Table)
 * Split Morphology Codes into Individual Columns
   * *Script: **greek-pasre-columns.py*** (input: Translation Table) (output: New Translation Table)
-* Result: *Individual Book_BSB_Translation Table _Original Language Order_Interlinear_Morphology*
+* Result: *Individual Book_BSB_Translation Table _Original Language Order_Interlinear_Morphology.tsv*
+
+Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - Site:[github.com/STEPBible/STEPBible-Data/tree/master](https://github.com/STEPBible/STEPBible-Data/tree/master)
+
+- Dowloaded in txt format
+- Convert from text file to TSV file
+  - Script: **TBESG-convert-tsv.py** (input: hardcoded)
+- Result: *TBESG_Greek_Lexicon.tsv*
+
+Source: **greek_core_list** - Site: [dcc.dickinson.edu/greek-core-list](https://dcc.dickinson.edu/greek-core-list)
+
+- Dowloaded in CSV format
+- Used *TBESG_Greek_Lexicon.tsv* to add strongs codes for all top 500 greek words by most frequent
+  - Script: **core-list-strongs-column.py** (input: hardcoded)
+- Result: *greek_core_list_strongs.csv*
