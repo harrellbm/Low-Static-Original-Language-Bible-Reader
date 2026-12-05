@@ -1,14 +1,14 @@
 Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Nestle Base {TR} ⧼RP⧽ (WH) 〈NE〉 [NA] ‹SBL› [[ECM]]	Translit	Parsing	Parsing	Str Grk	VerseId	Hdg	Crossref	Par	Space	begQ	 BSB version 	pnc	endQ	footnotes	End text
-202737	739683	30660	Greek	Ὁ	Ὁ	Ho	Art-NMS	Article - Nominative Masculine Singular	3588	3 John 1:1	<p class=|hdg|>A Greeting from the Elder	<br /><span class=|cross|>(<a href =|../2_john/1.htm|>2 John 1:1–3</a>)</span>	<p class=|reg|>			 The 				
-202738	739684	30660	Greek	πρεσβύτερος	πρεσβύτερος	presbyteros	Adj-NMS	Adjective - Nominative Masculine Singular	4245							 elder 	,			
-202739	739687	30660	Greek	Γαΐῳ	Γαΐῳ	Gaiō	N-DMS	Noun - Dative Masculine Singular	1050							 Gaius 	,			
-202740	739685	30660	Greek	τῷ	τῷ	tō	Art-DMS	Article - Dative Masculine Singular	3588				<p class=|reg|>			 To the 				
-202741	739686	30660	Greek	ἀγαπητῷ	ἀγαπητῷ	agapētō	Adj-DMS	Adjective - Dative Masculine Singular	27							 beloved 				
-202742	739688	30660	Greek	ὃν	ὃν	hon	RelPro-AMS	Personal / Relative Pronoun - Accusative Masculine Singular	3739							 whom 				
-202743	739689	30660	Greek	ἐγὼ	ἐγὼ	egō	PPro-N1S	Personal / Possessive Pronoun - Nominative 1st Person Singular	1473							 I 				
-202744	739690	30660	Greek	ἀγαπῶ	ἀγαπῶ	agapō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	25							 love 				
-202745	739691	30660	Greek	ἐν	ἐν	en	Prep	Preposition	1722							 in 				
-202746	739692	30660	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	225							 [the] truth 	:			
+202737	739683	30660	Greek	Ὁ	Ὁ	Ho	Art-NMS	Article - Nominative Masculine Singular	G3588	3 John 1:1	<p class=|hdg|>A Greeting from the Elder	<br /><span class=|cross|>(<a href =|../2_john/1.htm|>2 John 1:1–3</a>)</span>	<p class=|reg|>			 The 				
+202738	739684	30660	Greek	πρεσβύτερος	πρεσβύτερος	presbyteros	Adj-NMS	Adjective - Nominative Masculine Singular	G4245							 elder 	,			
+202739	739687	30660	Greek	Γαΐῳ	Γαΐῳ	Gaiō	N-DMS	Noun - Dative Masculine Singular	G1050							 Gaius 	,			
+202740	739685	30660	Greek	τῷ	τῷ	tō	Art-DMS	Article - Dative Masculine Singular	G3588				<p class=|reg|>			 To the 				
+202741	739686	30660	Greek	ἀγαπητῷ	ἀγαπητῷ	agapētō	Adj-DMS	Adjective - Dative Masculine Singular	G0027							 beloved 				
+202742	739688	30660	Greek	ὃν	ὃν	hon	RelPro-AMS	Personal / Relative Pronoun - Accusative Masculine Singular	G3739							 whom 				
+202743	739689	30660	Greek	ἐγὼ	ἐγὼ	egō	PPro-N1S	Personal / Possessive Pronoun - Nominative 1st Person Singular	G1473							 I 				
+202744	739690	30660	Greek	ἀγαπῶ	ἀγαπῶ	agapō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	G0025							 love 				
+202745	739691	30660	Greek	ἐν	ἐν	en	Prep	Preposition	G1722							 in 				
+202746	739692	30660	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	G0225							 [the] truth 	:			
 202747	739693	30660	Greek																	
 202748	739694	30660	Greek																	
 202749	739695	30660	Greek																	
@@ -19,19 +19,19 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202754	739700	30660	Greek																	
 202755	739701	30660	Greek																	
 202756	739702	30660	Greek																	
-202757	739703	30661	Greek	Ἀγαπητέ	Ἀγαπητέ	Agapēte	Adj-VMS	Adjective - Vocative Masculine Singular	27	3 John 1:2			<p class=|reg|>			 Beloved 	,			
-202758	739705	30661	Greek	περὶ	περὶ	peri	Prep	Preposition	4012							 in 				
-202759	739706	30661	Greek	πάντων	πάντων	pantōn	Adj-GNP	Adjective - Genitive Neuter Plural	3956							 every way 				
-202760	739704	30661	Greek	εὔχομαί	εὔχομαί	euchomai	V-PIM/P-1S	Verb - Present Indicative Middle or Passive - 1st Person Singular	2172							 I pray that 				
-202761	739707	30661	Greek	σε	σε	se	PPro-A2S	Personal / Possessive Pronoun - Accusative 2nd Person Singular	4771							 you 				
-202762	739708	30661	Greek	εὐοδοῦσθαι	εὐοδοῦσθαι	euodousthai	V-PNM/P	Verb - Present Infinitive Middle or Passive	2137							 may prosper 				
-202763	739709	30661	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-202764	739710	30661	Greek	ὑγιαίνειν	ὑγιαίνειν	hygiainein	V-PNA	Verb - Present Infinitive Active	5198							 enjoy good health 	,			
-202765	739711	30661	Greek	καθὼς	καθὼς	kathōs	Adv	Adverb	2531							 as 				
-202766	739715	30661	Greek	εὐοδοῦταί	εὐοδοῦταί	euodoutai	V-PIM/P-3S	Verb - Present Indicative Middle or Passive - 3rd Person Singular	2137							 prospers 	.			
-202767	739712	30661	Greek	σου	σου	sou	PPro-G2S	Personal / Possessive Pronoun - Genitive 2nd Person Singular	4771							 your 				
-202768	739713	30661	Greek	ἡ	ἡ	hē	Art-NFS	Article - Nominative Feminine Singular	3588							 - 				
-202769	739714	30661	Greek	ψυχή	ψυχή	psychē	N-NFS	Noun - Nominative Feminine Singular	5590							 soul {also} 				
+202757	739703	30661	Greek	Ἀγαπητέ	Ἀγαπητέ	Agapēte	Adj-VMS	Adjective - Vocative Masculine Singular	G0027	3 John 1:2			<p class=|reg|>			 Beloved 	,			
+202758	739705	30661	Greek	περὶ	περὶ	peri	Prep	Preposition	G4012							 in 				
+202759	739706	30661	Greek	πάντων	πάντων	pantōn	Adj-GNP	Adjective - Genitive Neuter Plural	G3956							 every way 				
+202760	739704	30661	Greek	εὔχομαί	εὔχομαί	euchomai	V-PIM/P-1S	Verb - Present Indicative Middle or Passive - 1st Person Singular	G2172							 I pray that 				
+202761	739707	30661	Greek	σε	σε	se	PPro-A2S	Personal / Possessive Pronoun - Accusative 2nd Person Singular	G4771							 you 				
+202762	739708	30661	Greek	εὐοδοῦσθαι	εὐοδοῦσθαι	euodousthai	V-PNM/P	Verb - Present Infinitive Middle or Passive	G2137							 may prosper 				
+202763	739709	30661	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+202764	739710	30661	Greek	ὑγιαίνειν	ὑγιαίνειν	hygiainein	V-PNA	Verb - Present Infinitive Active	G5198							 enjoy good health 	,			
+202765	739711	30661	Greek	καθὼς	καθὼς	kathōs	Adv	Adverb	G2531							 as 				
+202766	739715	30661	Greek	εὐοδοῦταί	εὐοδοῦταί	euodoutai	V-PIM/P-3S	Verb - Present Indicative Middle or Passive - 3rd Person Singular	G2137							 prospers 	.			
+202767	739712	30661	Greek	σου	σου	sou	PPro-G2S	Personal / Possessive Pronoun - Genitive 2nd Person Singular	G4771							 your 				
+202768	739713	30661	Greek	ἡ	ἡ	hē	Art-NFS	Article - Nominative Feminine Singular	G3588							 - 				
+202769	739714	30661	Greek	ψυχή	ψυχή	psychē	N-NFS	Noun - Nominative Feminine Singular	G5590							 soul {also} 				
 202770	739716	30661	Greek																	
 202771	739717	30661	Greek																	
 202772	739718	30661	Greek																	
@@ -42,21 +42,21 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202777	739723	30661	Greek																	
 202778	739724	30661	Greek																	
 202779	739725	30661	Greek																	
-202780	739727	30662	Greek	ἐχάρην	ἐχάρην	echarēn	V-AIP-1S	Verb - Aorist Indicative Passive - 1st Person Singular	5463	3 John 1:3						 I was overjoyed 				
-202781	739726	30662	Greek	γὰρ	γὰρ	gar	Conj	Conjunction	1063							 For 				
-202782	739728	30662	Greek	λίαν	λίαν	lian	Adv	Adverb	3029							 . . . 				
-202783	739730	30662	Greek	ἐρχομένων	ἐρχομένων	erchomenōn	V-PPM/P-GMP	Verb - Present Participle Middle or Passive - Genitive Masculine Plural	2064							 came 				
-202784	739729	30662	Greek	ἀδελφῶν	ἀδελφῶν	adelphōn	N-GMP	Noun - Genitive Masculine Plural	80							 [when the] brothers 				
-202785	739731	30662	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-202786	739732	30662	Greek	μαρτυρούντων	μαρτυρούντων	martyrountōn	V-PPA-GMP	Verb - Present Participle Active - Genitive Masculine Plural	3140							 testified 				
-202787	739733	30662	Greek	σου	σου	sou	PPro-G2S	Personal / Possessive Pronoun - Genitive 2nd Person Singular	4771							 about your 				
-202788	739734	30662	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	3588							 - 				
-202789	739735	30662	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	225							 devotion to the truth 	,			
-202790	739738	30662	Greek	καθὼς	καθὼς	kathōs	Adv	Adverb	2531							 . . . 				
-202791	739739	30662	Greek	σὺ	σὺ	sy	PPro-N2S	Personal / Possessive Pronoun - Nominative 2nd Person Singular	4771							 you 				
-202792	739736	30662	Greek	ἐν	ἐν	en	Prep	Preposition	1722							 in 				
-202793	739737	30662	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	225							 [which] 				
-202794	739740	30662	Greek	περιπατεῖς	περιπατεῖς	peripateis	V-PIA-2S	Verb - Present Indicative Active - 2nd Person Singular	4043							 continue to walk 	.			
+202780	739727	30662	Greek	ἐχάρην	ἐχάρην	echarēn	V-AIP-1S	Verb - Aorist Indicative Passive - 1st Person Singular	G5463	3 John 1:3						 I was overjoyed 				
+202781	739726	30662	Greek	γὰρ	γὰρ	gar	Conj	Conjunction	G1063							 For 				
+202782	739728	30662	Greek	λίαν	λίαν	lian	Adv	Adverb	G3029							 . . . 				
+202783	739730	30662	Greek	ἐρχομένων	ἐρχομένων	erchomenōn	V-PPM/P-GMP	Verb - Present Participle Middle or Passive - Genitive Masculine Plural	G2064							 came 				
+202784	739729	30662	Greek	ἀδελφῶν	ἀδελφῶν	adelphōn	N-GMP	Noun - Genitive Masculine Plural	G0080							 [when the] brothers 				
+202785	739731	30662	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+202786	739732	30662	Greek	μαρτυρούντων	μαρτυρούντων	martyrountōn	V-PPA-GMP	Verb - Present Participle Active - Genitive Masculine Plural	G3140							 testified 				
+202787	739733	30662	Greek	σου	σου	sou	PPro-G2S	Personal / Possessive Pronoun - Genitive 2nd Person Singular	G4771							 about your 				
+202788	739734	30662	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	G3588							 - 				
+202789	739735	30662	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	G0225							 devotion to the truth 	,			
+202790	739738	30662	Greek	καθὼς	καθὼς	kathōs	Adv	Adverb	G2531							 . . . 				
+202791	739739	30662	Greek	σὺ	σὺ	sy	PPro-N2S	Personal / Possessive Pronoun - Nominative 2nd Person Singular	G4771							 you 				
+202792	739736	30662	Greek	ἐν	ἐν	en	Prep	Preposition	G1722							 in 				
+202793	739737	30662	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	G0225							 [which] 				
+202794	739740	30662	Greek	περιπατεῖς	περιπατεῖς	peripateis	V-PIA-2S	Verb - Present Indicative Active - 2nd Person Singular	G4043							 continue to walk 	.			
 202795	739741	30662	Greek																	
 202796	739742	30662	Greek																	
 202797	739743	30662	Greek																	
@@ -67,20 +67,20 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202802	739748	30662	Greek																	
 202803	739749	30662	Greek																	
 202804	739750	30662	Greek																	
-202805	739753	30663	Greek	μειζοτέραν	μειζοτέραν	meizoteran	Adj-AFS-C	Adjective - Accusative Feminine Singular - Comparative	3173	3 John 1:4						 greater 				
-202806	739755	30663	Greek	τούτων	τούτων	toutōn	DPro-GNP	Demonstrative Pronoun - Genitive Neuter Plural	3778							 than 				
-202807	739752	30663	Greek	οὐκ	οὐκ	ouk	Adv	Adverb	3756							 no 				
-202808	739751	30663	Greek	ἔχω	ἔχω	echō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	2192							 I have 				
-202809	739754	30663	Greek	χαράν	χαράν	charan	N-AFS	Noun - Accusative Feminine Singular	5479							 joy 				
-202810	739756	30663	Greek	ἵνα	ἵνα	hina	Conj	Conjunction	2443							 to 				
-202811	739757	30663	Greek	ἀκούω	ἀκούω	akouō	V-PSA-1S	Verb - Present Subjunctive Active - 1st Person Singular	191							 hear [that] 				
-202812	739759	30663	Greek	τὰ	τὰ	ta	Art-ANP	Article - Accusative Neuter Plural	3588							 - 				
-202813	739758	30663	Greek	ἐμὰ	ἐμὰ	ema	PPro-AN1P	Personal / Possessive Pronoun - Accusative Neuter 1st Person Plural	1699							 my 				
-202814	739760	30663	Greek	τέκνα	τέκνα	tekna	N-ANP	Noun - Accusative Neuter Plural	5043							 children 				
-202815	739762	30663	Greek	ἐν	ἐν	en	Prep	Preposition	1722							 in 				
-202816	739763	30663	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	3588							 the 				
-202817	739764	30663	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	225							 truth 	.			
-202818	739761	30663	Greek	περιπατοῦντα	περιπατοῦντα	peripatounta	V-PPA-ANP	Verb - Present Participle Active - Accusative Neuter Plural	4043							 are walking 				
+202805	739753	30663	Greek	μειζοτέραν	μειζοτέραν	meizoteran	Adj-AFS-C	Adjective - Accusative Feminine Singular - Comparative	G3173	3 John 1:4						 greater 				
+202806	739755	30663	Greek	τούτων	τούτων	toutōn	DPro-GNP	Demonstrative Pronoun - Genitive Neuter Plural	G3778							 than 				
+202807	739752	30663	Greek	οὐκ	οὐκ	ouk	Adv	Adverb	G3756							 no 				
+202808	739751	30663	Greek	ἔχω	ἔχω	echō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	G2192							 I have 				
+202809	739754	30663	Greek	χαράν	χαράν	charan	N-AFS	Noun - Accusative Feminine Singular	G5479							 joy 				
+202810	739756	30663	Greek	ἵνα	ἵνα	hina	Conj	Conjunction	G2443							 to 				
+202811	739757	30663	Greek	ἀκούω	ἀκούω	akouō	V-PSA-1S	Verb - Present Subjunctive Active - 1st Person Singular	G0191							 hear [that] 				
+202812	739759	30663	Greek	τὰ	τὰ	ta	Art-ANP	Article - Accusative Neuter Plural	G3588							 - 				
+202813	739758	30663	Greek	ἐμὰ	ἐμὰ	ema	PPro-AN1P	Personal / Possessive Pronoun - Accusative Neuter 1st Person Plural	G1699							 my 				
+202814	739760	30663	Greek	τέκνα	τέκνα	tekna	N-ANP	Noun - Accusative Neuter Plural	G5043							 children 				
+202815	739762	30663	Greek	ἐν	ἐν	en	Prep	Preposition	G1722							 in 				
+202816	739763	30663	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	G3588							 the 				
+202817	739764	30663	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	G0225							 truth 	.			
+202818	739761	30663	Greek	περιπατοῦντα	περιπατοῦντα	peripatounta	V-PPA-ANP	Verb - Present Participle Active - Accusative Neuter Plural	G4043							 are walking 				
 202819	739765	30663	Greek																	
 202820	739766	30663	Greek																	
 202821	739767	30663	Greek																	
@@ -91,18 +91,18 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202826	739772	30663	Greek																	
 202827	739773	30663	Greek																	
 202828	739774	30663	Greek																	
-202829	739775	30664	Greek	Ἀγαπητέ	Ἀγαπητέ	Agapēte	Adj-VMS	Adjective - Vocative Masculine Singular	27	3 John 1:5	<p class=|hdg|>Gaius Commended for Hospitality		<p class=|reg|>			 Beloved 	,			
-202830	739777	30664	Greek	πιστὸν	πιστὸν	piston	Adj-ANS	Adjective - Accusative Neuter Singular	4103							 faithful 				
-202831	739776	30664	Greek	ποιεῖς	ποιεῖς	poieis	V-PIA-2S	Verb - Present Indicative Active - 2nd Person Singular	4160							 you are 				
-202832	739778	30664	Greek	ὃ	ὃ	ho	RelPro-ANS	Personal / Relative Pronoun - Accusative Neuter Singular	3739							 in what 				
-202833	739779	30664	Greek	ἐὰν	ἐὰν	ean	Conj	Conjunction	1437							 . . . 				
-202834	739780	30664	Greek	ἐργάσῃ	ἐργάσῃ	ergasē	V-ASM-2S	Verb - Aorist Subjunctive Middle - 2nd Person Singular	2038							 you are doing 				
-202835	739781	30664	Greek	εἰς	εἰς	eis	Prep	Preposition	1519							 for 				
-202836	739782	30664	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	3588							 the 				
-202837	739783	30664	Greek	ἀδελφοὺς	ἀδελφοὺς	adelphous	N-AMP	Noun - Accusative Masculine Plural	80							 brothers 	,			
-202838	739784	30664	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and [especially since] 				
-202839	739785	30664	Greek	τοῦτο	τοῦτο	touto	DPro-ANS	Demonstrative Pronoun - Accusative Neuter Singular	3778							 they are 				
-202840	739786	30664	Greek	ξένους	ξένους	xenous	Adj-AMP	Adjective - Accusative Masculine Plural	3581							 strangers [to you] 	.			
+202829	739775	30664	Greek	Ἀγαπητέ	Ἀγαπητέ	Agapēte	Adj-VMS	Adjective - Vocative Masculine Singular	G0027	3 John 1:5	<p class=|hdg|>Gaius Commended for Hospitality		<p class=|reg|>			 Beloved 	,			
+202830	739777	30664	Greek	πιστὸν	πιστὸν	piston	Adj-ANS	Adjective - Accusative Neuter Singular	G4103							 faithful 				
+202831	739776	30664	Greek	ποιεῖς	ποιεῖς	poieis	V-PIA-2S	Verb - Present Indicative Active - 2nd Person Singular	G4160							 you are 				
+202832	739778	30664	Greek	ὃ	ὃ	ho	RelPro-ANS	Personal / Relative Pronoun - Accusative Neuter Singular	G3739							 in what 				
+202833	739779	30664	Greek	ἐὰν	ἐὰν	ean	Conj	Conjunction	G1437							 . . . 				
+202834	739780	30664	Greek	ἐργάσῃ	ἐργάσῃ	ergasē	V-ASM-2S	Verb - Aorist Subjunctive Middle - 2nd Person Singular	G2038							 you are doing 				
+202835	739781	30664	Greek	εἰς	εἰς	eis	Prep	Preposition	G1519							 for 				
+202836	739782	30664	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	G3588							 the 				
+202837	739783	30664	Greek	ἀδελφοὺς	ἀδελφοὺς	adelphous	N-AMP	Noun - Accusative Masculine Plural	G0080							 brothers 	,			
+202838	739784	30664	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and [especially since] 				
+202839	739785	30664	Greek	τοῦτο	τοῦτο	touto	DPro-ANS	Demonstrative Pronoun - Accusative Neuter Singular	G3778							 they are 				
+202840	739786	30664	Greek	ξένους	ξένους	xenous	Adj-AMP	Adjective - Accusative Masculine Plural	G3581							 strangers [to you] 	.			
 202841	739787	30664	Greek																	
 202842	739788	30664	Greek																	
 202843	739789	30664	Greek																	
@@ -113,20 +113,20 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202848	739794	30664	Greek																	
 202849	739795	30664	Greek																	
 202850	739796	30664	Greek																	
-202851	739797	30665	Greek	οἳ	οἳ	hoi	RelPro-NMP	Personal / Relative Pronoun - Nominative Masculine Plural	3739	3 John 1:6						 [They] 				
-202852	739798	30665	Greek	ἐμαρτύρησάν	ἐμαρτύρησάν	emartyrēsan	V-AIA-3P	Verb - Aorist Indicative Active - 3rd Person Plural	3140							 have testified 				
-202853	739801	30665	Greek	σου	σου	sou	PPro-G2S	Personal / Possessive Pronoun - Genitive 2nd Person Singular	4771							 about your 				
-202854	739802	30665	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	3588							 - 				
-202855	739803	30665	Greek	ἀγάπῃ	ἀγάπῃ	agapē	N-DFS	Noun - Dative Feminine Singular	26							 love 	.			
-202856	739799	30665	Greek	ἐνώπιον	ἐνώπιον	enōpion	Prep	Preposition	1799							 to 				
-202857	739800	30665	Greek	ἐκκλησίας	ἐκκλησίας	ekklēsias	N-GFS	Noun - Genitive Feminine Singular	1577							 [the] church 				
-202858	739807	30665	Greek	οὓς	οὓς	hous	RelPro-AMP	Personal / Relative Pronoun - Accusative Masculine Plural	3739							 . . . 				
-202859	739805	30665	Greek	καλῶς	καλῶς	kalōs	Adv	Adverb	2573							 well 				
-202860	739804	30665	Greek	ποιήσεις	ποιήσεις	poiēseis	V-FIA-2S	Verb - Future Indicative Active - 2nd Person Singular	4160							 You will do 				
-202861	739806	30665	Greek	προπέμψας	προπέμψας	propempsas	V-APA-NMS	Verb - Aorist Participle Active - Nominative Masculine Singular	4311							 to send them on their way 				
-202862	739808	30665	Greek	ἀξίως	ἀξίως	axiōs	Adv	Adverb	516							 in a manner worthy 				
-202863	739809	30665	Greek	τοῦ	τοῦ	tou	Art-GMS	Article - Genitive Masculine Singular	3588							 - 				
-202864	739810	30665	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS	Noun - Genitive Masculine Singular	2316							 of God 	.			
+202851	739797	30665	Greek	οἳ	οἳ	hoi	RelPro-NMP	Personal / Relative Pronoun - Nominative Masculine Plural	G3739	3 John 1:6						 [They] 				
+202852	739798	30665	Greek	ἐμαρτύρησάν	ἐμαρτύρησάν	emartyrēsan	V-AIA-3P	Verb - Aorist Indicative Active - 3rd Person Plural	G3140							 have testified 				
+202853	739801	30665	Greek	σου	σου	sou	PPro-G2S	Personal / Possessive Pronoun - Genitive 2nd Person Singular	G4771							 about your 				
+202854	739802	30665	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	G3588							 - 				
+202855	739803	30665	Greek	ἀγάπῃ	ἀγάπῃ	agapē	N-DFS	Noun - Dative Feminine Singular	G0026							 love 	.			
+202856	739799	30665	Greek	ἐνώπιον	ἐνώπιον	enōpion	Prep	Preposition	G1799							 to 				
+202857	739800	30665	Greek	ἐκκλησίας	ἐκκλησίας	ekklēsias	N-GFS	Noun - Genitive Feminine Singular	G1577							 [the] church 				
+202858	739807	30665	Greek	οὓς	οὓς	hous	RelPro-AMP	Personal / Relative Pronoun - Accusative Masculine Plural	G3739							 . . . 				
+202859	739805	30665	Greek	καλῶς	καλῶς	kalōs	Adv	Adverb	G2573							 well 				
+202860	739804	30665	Greek	ποιήσεις	ποιήσεις	poiēseis	V-FIA-2S	Verb - Future Indicative Active - 2nd Person Singular	G4160							 You will do 				
+202861	739806	30665	Greek	προπέμψας	προπέμψας	propempsas	V-APA-NMS	Verb - Aorist Participle Active - Nominative Masculine Singular	G4311							 to send them on their way 				
+202862	739808	30665	Greek	ἀξίως	ἀξίως	axiōs	Adv	Adverb	G0516							 in a manner worthy 				
+202863	739809	30665	Greek	τοῦ	τοῦ	tou	Art-GMS	Article - Genitive Masculine Singular	G3588							 - 				
+202864	739810	30665	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS	Noun - Genitive Masculine Singular	G2316							 of God 	.			
 202865	739811	30665	Greek																	
 202866	739812	30665	Greek																	
 202867	739813	30665	Greek																	
@@ -137,16 +137,16 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202872	739818	30665	Greek																	
 202873	739819	30665	Greek																	
 202874	739820	30665	Greek																	
-202875	739823	30666	Greek	ὑπὲρ	ὑπὲρ	hyper	Prep	Preposition	5228	3 John 1:7						 on behalf 				
-202876	739821	30666	Greek	γὰρ	γὰρ	gar	Conj	Conjunction	1063							 For 				
-202877	739824	30666	Greek	τοῦ	τοῦ	tou	Art-GNS	Article - Genitive Neuter Singular	3588							 of the 				
-202878	739825	30666	Greek	Ὀνόματος	Ὀνόματος	Onomatos	N-GNS	Noun - Genitive Neuter Singular	3686							 Name 	,			
-202879	739822	30666	Greek	ἐξῆλθον	ἐξῆλθον*	exēlthon	V-AIA-3P	Verb - Aorist Indicative Active - 3rd Person Plural	1831							 they went out 				
-202880	739827	30666	Greek	μηδὲν	μηδὲν	mēden	Adj-ANS	Adjective - Accusative Neuter Singular	3367							 nothing 				
-202881	739826	30666	Greek	λαμβάνοντες	λαμβάνοντες	lambanontes	V-PPA-NMP	Verb - Present Participle Active - Nominative Masculine Plural	2983							 accepting 				
-202882	739828	30666	Greek	ἀπὸ	ἀπὸ	apo	Prep	Preposition	575							 from 				
-202883	739829	30666	Greek	τῶν	τῶν	tōn	Art-GMP	Article - Genitive Masculine Plural	3588							 the 				
-202884	739830	30666	Greek	ἐθνικῶν	ἐθνικῶν	ethnikōn	Adj-GMP	Adjective - Genitive Masculine Plural	1482							 Gentiles 	.			
+202875	739823	30666	Greek	ὑπὲρ	ὑπὲρ	hyper	Prep	Preposition	G5228	3 John 1:7						 on behalf 				
+202876	739821	30666	Greek	γὰρ	γὰρ	gar	Conj	Conjunction	G1063							 For 				
+202877	739824	30666	Greek	τοῦ	τοῦ	tou	Art-GNS	Article - Genitive Neuter Singular	G3588							 of the 				
+202878	739825	30666	Greek	Ὀνόματος	Ὀνόματος	Onomatos	N-GNS	Noun - Genitive Neuter Singular	G3686							 Name 	,			
+202879	739822	30666	Greek	ἐξῆλθον	ἐξῆλθον*	exēlthon	V-AIA-3P	Verb - Aorist Indicative Active - 3rd Person Plural	G1831							 they went out 				
+202880	739827	30666	Greek	μηδὲν	μηδὲν	mēden	Adj-ANS	Adjective - Accusative Neuter Singular	G3367							 nothing 				
+202881	739826	30666	Greek	λαμβάνοντες	λαμβάνοντες	lambanontes	V-PPA-NMP	Verb - Present Participle Active - Nominative Masculine Plural	G2983							 accepting 				
+202882	739828	30666	Greek	ἀπὸ	ἀπὸ	apo	Prep	Preposition	G0575							 from 				
+202883	739829	30666	Greek	τῶν	τῶν	tōn	Art-GMP	Article - Genitive Masculine Plural	G3588							 the 				
+202884	739830	30666	Greek	ἐθνικῶν	ἐθνικῶν	ethnikōn	Adj-GMP	Adjective - Genitive Masculine Plural	G1482							 Gentiles 	.			
 202885	739831	30666	Greek																	
 202886	739832	30666	Greek																	
 202887	739833	30666	Greek																	
@@ -157,17 +157,17 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202892	739838	30666	Greek																	
 202893	739839	30666	Greek																	
 202894	739840	30666	Greek																	
-202895	739842	30667	Greek	ἡμεῖς	ἡμεῖς	hēmeis	PPro-N1P	Personal / Possessive Pronoun - Nominative 1st Person Plural	1473	3 John 1:8						 we 				
-202896	739841	30667	Greek	οὖν	οὖν	oun	Conj	Conjunction	3767							 Therefore 				
-202897	739843	30667	Greek	ὀφείλομεν	ὀφείλομεν	opheilomen	V-PIA-1P	Verb - Present Indicative Active - 1st Person Plural	3784							 ought 				
-202898	739844	30667	Greek	ὑπολαμβάνειν	ὑπολαμβάνειν	hypolambanein	V-PNA	Verb - Present Infinitive Active	5274							 to support 				
-202899	739845	30667	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	3588							 - 				
-202900	739846	30667	Greek	τοιούτους	τοιούτους	toioutous	DPro-AMP	Demonstrative Pronoun - Accusative Masculine Plural	5108							 such [men] 	,			
-202901	739847	30667	Greek	ἵνα	ἵνα	hina	Conj	Conjunction	2443							 so that 				
-202902	739849	30667	Greek	συνεργοὶ	συνεργοὶ	synergoi	Adj-NMP	Adjective - Nominative Masculine Plural	4904							 fellow workers 				
-202903	739848	30667	Greek	γινώμεθα	γινώμεθα	ginōmetha	V-PSM/P-1P	Verb - Present Subjunctive Middle or Passive - 1st Person Plural	1096							 we may be 				
-202904	739850	30667	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	3588							 for the 				
-202905	739851	30667	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	225							 truth 	.			
+202895	739842	30667	Greek	ἡμεῖς	ἡμεῖς	hēmeis	PPro-N1P	Personal / Possessive Pronoun - Nominative 1st Person Plural	G1473	3 John 1:8						 we 				
+202896	739841	30667	Greek	οὖν	οὖν	oun	Conj	Conjunction	G3767							 Therefore 				
+202897	739843	30667	Greek	ὀφείλομεν	ὀφείλομεν	opheilomen	V-PIA-1P	Verb - Present Indicative Active - 1st Person Plural	G3784							 ought 				
+202898	739844	30667	Greek	ὑπολαμβάνειν	ὑπολαμβάνειν	hypolambanein	V-PNA	Verb - Present Infinitive Active	G5274							 to support 				
+202899	739845	30667	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	G3588							 - 				
+202900	739846	30667	Greek	τοιούτους	τοιούτους	toioutous	DPro-AMP	Demonstrative Pronoun - Accusative Masculine Plural	G5108							 such [men] 	,			
+202901	739847	30667	Greek	ἵνα	ἵνα	hina	Conj	Conjunction	G2443							 so that 				
+202902	739849	30667	Greek	συνεργοὶ	συνεργοὶ	synergoi	Adj-NMP	Adjective - Nominative Masculine Plural	G4904							 fellow workers 				
+202903	739848	30667	Greek	γινώμεθα	γινώμεθα	ginōmetha	V-PSM/P-1P	Verb - Present Subjunctive Middle or Passive - 1st Person Plural	G1096							 we may be 				
+202904	739850	30667	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	G3588							 for the 				
+202905	739851	30667	Greek	ἀληθείᾳ	ἀληθείᾳ	alētheia	N-DFS	Noun - Dative Feminine Singular	G0225							 truth 	.			
 202906	739852	30667	Greek																	
 202907	739853	30667	Greek																	
 202908	739854	30667	Greek																	
@@ -178,18 +178,18 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202913	739859	30667	Greek																	
 202914	739860	30667	Greek																	
 202915	739861	30667	Greek																	
-202916	739862	30668	Greek	Ἔγραψά	Ἔγραψά	Egrapsa	V-AIA-1S	Verb - Aorist Indicative Active - 1st Person Singular	1125	3 John 1:9	<p class=|hdg|>Diotrephes and Demetrius		<p class=|reg|>			 I have written 				
-202917	739865	30668	Greek	τι	τι	ti	IPro-ANS	Interrogative / Indefinite Pronoun - Accusative Neuter Singular	5100							 [about this] 	,		Literally <i>I have written something to the church</i>	
-202918	739863	30668	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	3588							 to the 				
-202919	739864	30668	Greek	ἐκκλησίᾳ	ἐκκλησίᾳ	ekklēsia	N-DFS	Noun - Dative Feminine Singular	1577							 church 				
-202920	739866	30668	Greek	ἀλλ’	ἀλλ’	all’	Conj	Conjunction	235							 but 				
-202921	739868	30668	Greek	ὁ	ὁ	ho	Art-NMS	Article - Nominative Masculine Singular	3588							 who 				
-202922	739869	30668	Greek	φιλοπρωτεύων	φιλοπρωτεύων	philoprōteuōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	5383							 loves to be first 				
-202923	739870	30668	Greek	αὐτῶν	αὐτῶν	autōn	PPro-GM3P	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Plural	846							 . . . 	,			
-202924	739867	30668	Greek	Διοτρεφὴς	Διοτρεφὴς	Diotrephēs	N-NMS	Noun - Nominative Masculine Singular	1361							 Diotrephes 	,			
-202925	739871	30668	Greek	οὐκ	οὐκ	ouk	Adv	Adverb	3756							 vvv 				
-202926	739872	30668	Greek	ἐπιδέχεται	ἐπιδέχεται	epidechetai	V-PIM/P-3S	Verb - Present Indicative Middle or Passive - 3rd Person Singular	1926							 will not accept 				
-202927	739873	30668	Greek	ἡμᾶς	ἡμᾶς	hēmas	PPro-A1P	Personal / Possessive Pronoun - Accusative 1st Person Plural	1473							 our [instruction] 	.			
+202916	739862	30668	Greek	Ἔγραψά	Ἔγραψά	Egrapsa	V-AIA-1S	Verb - Aorist Indicative Active - 1st Person Singular	G1125	3 John 1:9	<p class=|hdg|>Diotrephes and Demetrius		<p class=|reg|>			 I have written 				
+202917	739865	30668	Greek	τι	τι	ti	IPro-ANS	Interrogative / Indefinite Pronoun - Accusative Neuter Singular	G5100							 [about this] 	,		Literally <i>I have written something to the church</i>	
+202918	739863	30668	Greek	τῇ	τῇ	tē	Art-DFS	Article - Dative Feminine Singular	G3588							 to the 				
+202919	739864	30668	Greek	ἐκκλησίᾳ	ἐκκλησίᾳ	ekklēsia	N-DFS	Noun - Dative Feminine Singular	G1577							 church 				
+202920	739866	30668	Greek	ἀλλ’	ἀλλ’	all’	Conj	Conjunction	G0235							 but 				
+202921	739868	30668	Greek	ὁ	ὁ	ho	Art-NMS	Article - Nominative Masculine Singular	G3588							 who 				
+202922	739869	30668	Greek	φιλοπρωτεύων	φιλοπρωτεύων	philoprōteuōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	G5383							 loves to be first 				
+202923	739870	30668	Greek	αὐτῶν	αὐτῶν	autōn	PPro-GM3P	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Plural	G0846							 . . . 	,			
+202924	739867	30668	Greek	Διοτρεφὴς	Διοτρεφὴς	Diotrephēs	N-NMS	Noun - Nominative Masculine Singular	G1361							 Diotrephes 	,			
+202925	739871	30668	Greek	οὐκ	οὐκ	ouk	Adv	Adverb	G3756							 vvv 				
+202926	739872	30668	Greek	ἐπιδέχεται	ἐπιδέχεται	epidechetai	V-PIM/P-3S	Verb - Present Indicative Middle or Passive - 3rd Person Singular	G1926							 will not accept 				
+202927	739873	30668	Greek	ἡμᾶς	ἡμᾶς	hēmas	PPro-A1P	Personal / Possessive Pronoun - Accusative 1st Person Plural	G1473							 our [instruction] 	.			
 202928	739874	30668	Greek																	
 202929	739875	30668	Greek																	
 202930	739876	30668	Greek																	
@@ -200,39 +200,39 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202935	739881	30668	Greek																	
 202936	739882	30668	Greek																	
 202937	739883	30668	Greek																	
-202938	739884	30669	Greek	διὰ	διὰ	dia	Prep	Preposition	1223	3 John 1:10						 So 				
-202939	739885	30669	Greek	τοῦτο	τοῦτο	touto	DPro-ANS	Demonstrative Pronoun - Accusative Neuter Singular	3778							 . . . 				
-202940	739886	30669	Greek	ἐὰν	ἐὰν	ean	Conj	Conjunction	1437							 if 				
-202941	739887	30669	Greek	ἔλθω	ἔλθω	elthō	V-ASA-1S	Verb - Aorist Subjunctive Active - 1st Person Singular	2064							 I come 	,			
-202942	739888	30669	Greek	ὑπομνήσω	ὑπομνήσω	hypomnēsō	V-FIA-1S	Verb - Future Indicative Active - 1st Person Singular	5279							 I will call attention to 				
-202943	739889	30669	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	846							 - 				
-202944	739890	30669	Greek	τὰ	τὰ	ta	Art-ANP	Article - Accusative Neuter Plural	3588							 - 				
-202945	739891	30669	Greek	ἔργα	ἔργα	erga	N-ANP	Noun - Accusative Neuter Plural	2041							 - 				
-202946	739892	30669	Greek	ἃ	ἃ	ha	RelPro-ANP	Personal / Relative Pronoun - Accusative Neuter Plural	3739							 [his] 				
-202947	739893	30669	Greek	ποιεῖ	ποιεῖ	poiei	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	4160							 - 				
-202948	739896	30669	Greek	λόγοις	λόγοις	logois	N-DMP	Noun - Dative Masculine Plural	3056							 . . . 				
-202949	739894	30669	Greek	πονηροῖς	πονηροῖς	ponērois	Adj-DMP	Adjective - Dative Masculine Plural	4190							 malicious 				
-202950	739895	30669	Greek	φλυαρῶν	φλυαρῶν	phlyarōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	5396							 slander 				
-202951	739897	30669	Greek	ἡμᾶς	ἡμᾶς	hēmas	PPro-A1P	Personal / Possessive Pronoun - Accusative 1st Person Plural	1473							 [against] us 	.			
-202952	739898	30669	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 And 				
-202953	739899	30669	Greek	μὴ	μὴ	mē	Adv	Adverb	3361							 vvv 				
-202954	739900	30669	Greek	ἀρκούμενος	ἀρκούμενος	arkoumenos	V-PPM/P-NMS	Verb - Present Participle Middle or Passive - Nominative Masculine Singular	714							 unsatisfied 				
-202955	739901	30669	Greek	ἐπὶ	ἐπὶ	epi	Prep	Preposition	1909							 with 				
-202956	739902	30669	Greek	τούτοις	τούτοις	toutois	DPro-DNP	Demonstrative Pronoun - Dative Neuter Plural	3778							 that 	,			
-202957	739903	30669	Greek	οὔτε	οὔτε	oute	Conj	Conjunction	3777							 vvv 				
-202958	739904	30669	Greek	αὐτὸς	αὐτὸς	autos	PPro-NM3S	Personal / Possessive Pronoun - Nominative Masculine 3rd Person Singular	846							 vvv 				
-202959	739905	30669	Greek	ἐπιδέχεται	ἐπιδέχεται	epidechetai	V-PIM/P-3S	Verb - Present Indicative Middle or Passive - 3rd Person Singular	1926							 he refuses to welcome 				
-202960	739906	30669	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	3588							 the 				
-202961	739907	30669	Greek	ἀδελφοὺς	ἀδελφοὺς	adelphous	N-AMP	Noun - Accusative Masculine Plural	80							 brothers 				
-202962	739908	30669	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-202963	739910	30669	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	3588							 those who 				
-202964	739911	30669	Greek	βουλομένους	βουλομένους	boulomenous	V-PPM/P-AMP	Verb - Present Participle Middle or Passive - Accusative Masculine Plural	1014							 want to do so 	,			
-202965	739909	30669	Greek	κωλύει	κωλύει	kōlyei	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	2967							 forbids 				
-202966	739912	30669	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 even 				
-202967	739914	30669	Greek	ἐκ	ἐκ	ek	Prep	Preposition	1537							 out of 				
-202968	739915	30669	Greek	τῆς	τῆς	tēs	Art-GFS	Article - Genitive Feminine Singular	3588							 the 				
-202969	739916	30669	Greek	ἐκκλησίας	ἐκκλησίας	ekklēsias	N-GFS	Noun - Genitive Feminine Singular	1577							 church 	.			
-202970	739913	30669	Greek	ἐκβάλλει	ἐκβάλλει	ekballei	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	1544							 putting [them] 				
+202938	739884	30669	Greek	διὰ	διὰ	dia	Prep	Preposition	G1223	3 John 1:10						 So 				
+202939	739885	30669	Greek	τοῦτο	τοῦτο	touto	DPro-ANS	Demonstrative Pronoun - Accusative Neuter Singular	G3778							 . . . 				
+202940	739886	30669	Greek	ἐὰν	ἐὰν	ean	Conj	Conjunction	G1437							 if 				
+202941	739887	30669	Greek	ἔλθω	ἔλθω	elthō	V-ASA-1S	Verb - Aorist Subjunctive Active - 1st Person Singular	G2064							 I come 	,			
+202942	739888	30669	Greek	ὑπομνήσω	ὑπομνήσω	hypomnēsō	V-FIA-1S	Verb - Future Indicative Active - 1st Person Singular	G5279							 I will call attention to 				
+202943	739889	30669	Greek	αὐτοῦ	αὐτοῦ	autou	PPro-GM3S	Personal / Possessive Pronoun - Genitive Masculine 3rd Person Singular	G0846							 - 				
+202944	739890	30669	Greek	τὰ	τὰ	ta	Art-ANP	Article - Accusative Neuter Plural	G3588							 - 				
+202945	739891	30669	Greek	ἔργα	ἔργα	erga	N-ANP	Noun - Accusative Neuter Plural	G2041							 - 				
+202946	739892	30669	Greek	ἃ	ἃ	ha	RelPro-ANP	Personal / Relative Pronoun - Accusative Neuter Plural	G3739							 [his] 				
+202947	739893	30669	Greek	ποιεῖ	ποιεῖ	poiei	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	G4160							 - 				
+202948	739896	30669	Greek	λόγοις	λόγοις	logois	N-DMP	Noun - Dative Masculine Plural	G3056							 . . . 				
+202949	739894	30669	Greek	πονηροῖς	πονηροῖς	ponērois	Adj-DMP	Adjective - Dative Masculine Plural	G4190							 malicious 				
+202950	739895	30669	Greek	φλυαρῶν	φλυαρῶν	phlyarōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	G5396							 slander 				
+202951	739897	30669	Greek	ἡμᾶς	ἡμᾶς	hēmas	PPro-A1P	Personal / Possessive Pronoun - Accusative 1st Person Plural	G1473							 [against] us 	.			
+202952	739898	30669	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 And 				
+202953	739899	30669	Greek	μὴ	μὴ	mē	Adv	Adverb	G3361							 vvv 				
+202954	739900	30669	Greek	ἀρκούμενος	ἀρκούμενος	arkoumenos	V-PPM/P-NMS	Verb - Present Participle Middle or Passive - Nominative Masculine Singular	G0714							 unsatisfied 				
+202955	739901	30669	Greek	ἐπὶ	ἐπὶ	epi	Prep	Preposition	G1909							 with 				
+202956	739902	30669	Greek	τούτοις	τούτοις	toutois	DPro-DNP	Demonstrative Pronoun - Dative Neuter Plural	G3778							 that 	,			
+202957	739903	30669	Greek	οὔτε	οὔτε	oute	Conj	Conjunction	G3777							 vvv 				
+202958	739904	30669	Greek	αὐτὸς	αὐτὸς	autos	PPro-NM3S	Personal / Possessive Pronoun - Nominative Masculine 3rd Person Singular	G0846							 vvv 				
+202959	739905	30669	Greek	ἐπιδέχεται	ἐπιδέχεται	epidechetai	V-PIM/P-3S	Verb - Present Indicative Middle or Passive - 3rd Person Singular	G1926							 he refuses to welcome 				
+202960	739906	30669	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	G3588							 the 				
+202961	739907	30669	Greek	ἀδελφοὺς	ἀδελφοὺς	adelphous	N-AMP	Noun - Accusative Masculine Plural	G0080							 brothers 				
+202962	739908	30669	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+202963	739910	30669	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	G3588							 those who 				
+202964	739911	30669	Greek	βουλομένους	βουλομένους	boulomenous	V-PPM/P-AMP	Verb - Present Participle Middle or Passive - Accusative Masculine Plural	G1014							 want to do so 	,			
+202965	739909	30669	Greek	κωλύει	κωλύει	kōlyei	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	G2967							 forbids 				
+202966	739912	30669	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 even 				
+202967	739914	30669	Greek	ἐκ	ἐκ	ek	Prep	Preposition	G1537							 out of 				
+202968	739915	30669	Greek	τῆς	τῆς	tēs	Art-GFS	Article - Genitive Feminine Singular	G3588							 the 				
+202969	739916	30669	Greek	ἐκκλησίας	ἐκκλησίας	ekklēsias	N-GFS	Noun - Genitive Feminine Singular	G1577							 church 	.			
+202970	739913	30669	Greek	ἐκβάλλει	ἐκβάλλει	ekballei	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	G1544							 putting [them] 				
 202971	739917	30669	Greek																	
 202972	739918	30669	Greek																	
 202973	739919	30669	Greek																	
@@ -243,26 +243,26 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 202978	739924	30669	Greek																	
 202979	739925	30669	Greek																	
 202980	739926	30669	Greek																	
-202981	739927	30670	Greek	Ἀγαπητέ	Ἀγαπητέ	Agapēte	Adj-VMS	Adjective - Vocative Masculine Singular	27	3 John 1:11			<p class=|reg|>			 Beloved 	,			
-202982	739928	30670	Greek	μὴ	μὴ	mē	Adv	Adverb	3361							 {do} not 				
-202983	739929	30670	Greek	μιμοῦ	μιμοῦ	mimou	V-PMM/P-2S	Verb - Present Imperative Middle or Passive - 2nd Person Singular	3401							 imitate 				
-202984	739930	30670	Greek	τὸ	τὸ	to	Art-ANS	Article - Accusative Neuter Singular	3588							 what [is] 				
-202985	739931	30670	Greek	κακὸν	κακὸν	kakon	Adj-ANS	Adjective - Accusative Neuter Singular	2556							 evil 	,			
-202986	739932	30670	Greek	ἀλλὰ	ἀλλὰ	alla	Conj	Conjunction	235							 but 				
-202987	739933	30670	Greek	τὸ	τὸ	to	Art-ANS	Article - Accusative Neuter Singular	3588							 what [is] 				
-202988	739934	30670	Greek	ἀγαθόν	ἀγαθόν	agathon	Adj-ANS	Adjective - Accusative Neuter Singular	18							 good 	.			
-202989	739935	30670	Greek	ὁ	ὁ	ho	Art-NMS	Article - Nominative Masculine Singular	3588							 The [one who] 				
-202990	739936	30670	Greek	ἀγαθοποιῶν	ἀγαθοποιῶν	agathopoiōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	15							 does good 				
-202991	739938	30670	Greek	ἐκ	ἐκ	ek	Prep	Preposition	1537							 of 				
-202992	739939	30670	Greek	τοῦ	τοῦ	tou	Art-GMS	Article - Genitive Masculine Singular	3588							 - 				
-202993	739940	30670	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS	Noun - Genitive Masculine Singular	2316							 God 	;			
-202994	739937	30670	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	1510							 is 				
-202995	739941	30670	Greek	ὁ	ὁ	ho	Art-NMS	Article - Nominative Masculine Singular	3588							 the [one who] 				
-202996	739942	30670	Greek	κακοποιῶν	κακοποιῶν	kakopoiōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	2554							 does evil 				
-202997	739943	30670	Greek	οὐχ	οὐχ	ouch	Adv	Adverb	3756							 vvv 				
-202998	739944	30670	Greek	ἑώρακεν	ἑώρακεν	heōraken	V-RIA-3S	Verb - Perfect Indicative Active - 3rd Person Singular	3708							 has not seen 				
-202999	739945	30670	Greek	τὸν	τὸν	ton	Art-AMS	Article - Accusative Masculine Singular	3588							 - 				
-203000	739946	30670	Greek	Θεόν	Θεόν	Theon	N-AMS	Noun - Accusative Masculine Singular	2316							 God 	.			
+202981	739927	30670	Greek	Ἀγαπητέ	Ἀγαπητέ	Agapēte	Adj-VMS	Adjective - Vocative Masculine Singular	G0027	3 John 1:11			<p class=|reg|>			 Beloved 	,			
+202982	739928	30670	Greek	μὴ	μὴ	mē	Adv	Adverb	G3361							 {do} not 				
+202983	739929	30670	Greek	μιμοῦ	μιμοῦ	mimou	V-PMM/P-2S	Verb - Present Imperative Middle or Passive - 2nd Person Singular	G3401							 imitate 				
+202984	739930	30670	Greek	τὸ	τὸ	to	Art-ANS	Article - Accusative Neuter Singular	G3588							 what [is] 				
+202985	739931	30670	Greek	κακὸν	κακὸν	kakon	Adj-ANS	Adjective - Accusative Neuter Singular	G2556							 evil 	,			
+202986	739932	30670	Greek	ἀλλὰ	ἀλλὰ	alla	Conj	Conjunction	G0235							 but 				
+202987	739933	30670	Greek	τὸ	τὸ	to	Art-ANS	Article - Accusative Neuter Singular	G3588							 what [is] 				
+202988	739934	30670	Greek	ἀγαθόν	ἀγαθόν	agathon	Adj-ANS	Adjective - Accusative Neuter Singular	G0018							 good 	.			
+202989	739935	30670	Greek	ὁ	ὁ	ho	Art-NMS	Article - Nominative Masculine Singular	G3588							 The [one who] 				
+202990	739936	30670	Greek	ἀγαθοποιῶν	ἀγαθοποιῶν	agathopoiōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	G0015							 does good 				
+202991	739938	30670	Greek	ἐκ	ἐκ	ek	Prep	Preposition	G1537							 of 				
+202992	739939	30670	Greek	τοῦ	τοῦ	tou	Art-GMS	Article - Genitive Masculine Singular	G3588							 - 				
+202993	739940	30670	Greek	Θεοῦ	Θεοῦ	Theou	N-GMS	Noun - Genitive Masculine Singular	G2316							 God 	;			
+202994	739937	30670	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	G1510							 is 				
+202995	739941	30670	Greek	ὁ	ὁ	ho	Art-NMS	Article - Nominative Masculine Singular	G3588							 the [one who] 				
+202996	739942	30670	Greek	κακοποιῶν	κακοποιῶν	kakopoiōn	V-PPA-NMS	Verb - Present Participle Active - Nominative Masculine Singular	G2554							 does evil 				
+202997	739943	30670	Greek	οὐχ	οὐχ	ouch	Adv	Adverb	G3756							 vvv 				
+202998	739944	30670	Greek	ἑώρακεν	ἑώρακεν	heōraken	V-RIA-3S	Verb - Perfect Indicative Active - 3rd Person Singular	G3708							 has not seen 				
+202999	739945	30670	Greek	τὸν	τὸν	ton	Art-AMS	Article - Accusative Masculine Singular	G3588							 - 				
+203000	739946	30670	Greek	Θεόν	Θεόν	Theon	N-AMS	Noun - Accusative Masculine Singular	G2316							 God 	.			
 203001	739947	30670	Greek																	
 203002	739948	30670	Greek																	
 203003	739949	30670	Greek																	
@@ -273,27 +273,27 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 203008	739954	30670	Greek																	
 203009	739955	30670	Greek																	
 203010	739956	30670	Greek																	
-203011	739957	30671	Greek	Δημητρίῳ	Δημητρίῳ	Dēmētriō	N-DMS	Noun - Dative Masculine Singular	1216	3 John 1:12			<p class=|reg|>			 Demetrius 				
-203012	739958	30671	Greek	μεμαρτύρηται	μεμαρτύρηται	memartyrētai	V-RIM/P-3S	Verb - Perfect Indicative Middle or Passive - 3rd Person Singular	3140							 has received a good testimony 				
-203013	739959	30671	Greek	ὑπὸ	ὑπὸ	hypo	Prep	Preposition	5259							 from 				
-203014	739960	30671	Greek	πάντων	πάντων	pantōn	Adj-GMP	Adjective - Genitive Masculine Plural	3956							 everyone 	,			
-203015	739961	30671	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-203016	739962	30671	Greek	ὑπὸ	ὑπὸ	hypo	Prep	Preposition	5259							 from 				
-203017	739965	30671	Greek	αὐτῆς	αὐτῆς	autēs	PPro-GF3S	Personal / Possessive Pronoun - Genitive Feminine 3rd Person Singular	846							 itself 	.			
-203018	739963	30671	Greek	τῆς	τῆς	tēs	Art-GFS	Article - Genitive Feminine Singular	3588							 the 				
-203019	739964	30671	Greek	ἀληθείας	ἀληθείας	alētheias	N-GFS	Noun - Genitive Feminine Singular	225							 truth 				
-203020	739966	30671	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 - 				
-203021	739967	30671	Greek	ἡμεῖς	ἡμεῖς	hēmeis	PPro-N1P	Personal / Possessive Pronoun - Nominative 1st Person Plural	1473							 We 				
-203022	739968	30671	Greek	δὲ	δὲ	de	Conj	Conjunction	1161							 also 				
-203023	739969	30671	Greek	μαρτυροῦμεν	μαρτυροῦμεν	martyroumen	V-PIA-1P	Verb - Present Indicative Active - 1st Person Plural	3140							 testify [for him] 	,			
-203024	739970	30671	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-203025	739971	30671	Greek	οἶδας	οἶδας	oidas	V-RIA-2S	Verb - Perfect Indicative Active - 2nd Person Singular	1492							 you know 				
-203026	739972	30671	Greek	ὅτι	ὅτι	hoti	Conj	Conjunction	3754							 that 				
-203027	739974	30671	Greek	ἡ	ἡ	hē	Art-NFS	Article - Nominative Feminine Singular	3588							 - 				
-203028	739975	30671	Greek	μαρτυρία	μαρτυρία	martyria	N-NFS	Noun - Nominative Feminine Singular	3141							 testimony 				
-203029	739973	30671	Greek	ἡμῶν	ἡμῶν	hēmōn	PPro-G1P	Personal / Possessive Pronoun - Genitive 1st Person Plural	1473							 our 				
-203030	739977	30671	Greek	ἀληθής	ἀληθής	alēthēs	Adj-NFS	Adjective - Nominative Feminine Singular	227							 true 	.			
-203031	739976	30671	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	1510							 is 				
+203011	739957	30671	Greek	Δημητρίῳ	Δημητρίῳ	Dēmētriō	N-DMS	Noun - Dative Masculine Singular	G1216	3 John 1:12			<p class=|reg|>			 Demetrius 				
+203012	739958	30671	Greek	μεμαρτύρηται	μεμαρτύρηται	memartyrētai	V-RIM/P-3S	Verb - Perfect Indicative Middle or Passive - 3rd Person Singular	G3140							 has received a good testimony 				
+203013	739959	30671	Greek	ὑπὸ	ὑπὸ	hypo	Prep	Preposition	G5259							 from 				
+203014	739960	30671	Greek	πάντων	πάντων	pantōn	Adj-GMP	Adjective - Genitive Masculine Plural	G3956							 everyone 	,			
+203015	739961	30671	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+203016	739962	30671	Greek	ὑπὸ	ὑπὸ	hypo	Prep	Preposition	G5259							 from 				
+203017	739965	30671	Greek	αὐτῆς	αὐτῆς	autēs	PPro-GF3S	Personal / Possessive Pronoun - Genitive Feminine 3rd Person Singular	G0846							 itself 	.			
+203018	739963	30671	Greek	τῆς	τῆς	tēs	Art-GFS	Article - Genitive Feminine Singular	G3588							 the 				
+203019	739964	30671	Greek	ἀληθείας	ἀληθείας	alētheias	N-GFS	Noun - Genitive Feminine Singular	G0225							 truth 				
+203020	739966	30671	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 - 				
+203021	739967	30671	Greek	ἡμεῖς	ἡμεῖς	hēmeis	PPro-N1P	Personal / Possessive Pronoun - Nominative 1st Person Plural	G1473							 We 				
+203022	739968	30671	Greek	δὲ	δὲ	de	Conj	Conjunction	G1161							 also 				
+203023	739969	30671	Greek	μαρτυροῦμεν	μαρτυροῦμεν	martyroumen	V-PIA-1P	Verb - Present Indicative Active - 1st Person Plural	G3140							 testify [for him] 	,			
+203024	739970	30671	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+203025	739971	30671	Greek	οἶδας	οἶδας	oidas	V-RIA-2S	Verb - Perfect Indicative Active - 2nd Person Singular	G1492							 you know 				
+203026	739972	30671	Greek	ὅτι	ὅτι	hoti	Conj	Conjunction	G3754							 that 				
+203027	739974	30671	Greek	ἡ	ἡ	hē	Art-NFS	Article - Nominative Feminine Singular	G3588							 - 				
+203028	739975	30671	Greek	μαρτυρία	μαρτυρία	martyria	N-NFS	Noun - Nominative Feminine Singular	G3141							 testimony 				
+203029	739973	30671	Greek	ἡμῶν	ἡμῶν	hēmōn	PPro-G1P	Personal / Possessive Pronoun - Genitive 1st Person Plural	G1473							 our 				
+203030	739977	30671	Greek	ἀληθής	ἀληθής	alēthēs	Adj-NFS	Adjective - Nominative Feminine Singular	G0227							 true 	.			
+203031	739976	30671	Greek	ἐστιν	ἐστιν	estin	V-PIA-3S	Verb - Present Indicative Active - 3rd Person Singular	G1510							 is 				
 203032	739978	30671	Greek																	
 203033	739979	30671	Greek																	
 203034	739980	30671	Greek																	
@@ -304,19 +304,19 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 203039	739985	30671	Greek																	
 203040	739986	30671	Greek																	
 203041	739987	30671	Greek																	
-203042	739989	30672	Greek	Πολλὰ	Πολλὰ	Polla	Adj-ANP	Adjective - Accusative Neuter Plural	4183	3 John 1:13						 many things 				
-203043	739988	30672	Greek	εἶχον	εἶχον	eichon	V-IIA-1S	Verb - Imperfect Indicative Active - 1st Person Singular	2192		<p class=|hdg|>Conclusion	<br /><span class=|cross|>(<a href =|../2_john/1.htm#12|>2 John 1:12–13</a>)</span>	<p class=|reg|>			 I have 				
-203044	739990	30672	Greek	γράψαι	γράψαι	grapsai	V-ANA	Verb - Aorist Infinitive Active	1125							 to write 				
-203045	739991	30672	Greek	σοι	σοι	soi	PPro-D2S	Personal / Possessive Pronoun - Dative 2nd Person Singular	4771							 to you 	,			
-203046	739992	30672	Greek	ἀλλ’	ἀλλ’	all’	Conj	Conjunction	235							 but 				
-203047	739994	30672	Greek	οὐ	οὐ	ou	Adv	Adverb	3756							 not 				
-203048	739993	30672	Greek	θέλω	θέλω	thelō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	2309							 I would prefer 				
-203049	739997	30672	Greek	διὰ	διὰ	dia	Prep	Preposition	1223							 with 				
-203050	740000	30672	Greek	μέλανος	μέλανος	melanos	N-GNS	Noun - Genitive Neuter Singular	3188							 ink 	.			
-203051	739999	30672	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-203052	739998	30672	Greek	καλάμου	καλάμου	kalamou	N-GMS	Noun - Genitive Masculine Singular	2563							 pen 				
-203053	739996	30672	Greek	σοι	σοι	soi	PPro-D2S	Personal / Possessive Pronoun - Dative 2nd Person Singular	4771							 . . . 				
-203054	739995	30672	Greek	γράφειν	γράφειν	graphein	V-PNA	Verb - Present Infinitive Active	1125							 [to do so] 				
+203042	739989	30672	Greek	Πολλὰ	Πολλὰ	Polla	Adj-ANP	Adjective - Accusative Neuter Plural	G4183	3 John 1:13						 many things 				
+203043	739988	30672	Greek	εἶχον	εἶχον	eichon	V-IIA-1S	Verb - Imperfect Indicative Active - 1st Person Singular	G2192		<p class=|hdg|>Conclusion	<br /><span class=|cross|>(<a href =|../2_john/1.htm#12|>2 John 1:12–13</a>)</span>	<p class=|reg|>			 I have 				
+203044	739990	30672	Greek	γράψαι	γράψαι	grapsai	V-ANA	Verb - Aorist Infinitive Active	G1125							 to write 				
+203045	739991	30672	Greek	σοι	σοι	soi	PPro-D2S	Personal / Possessive Pronoun - Dative 2nd Person Singular	G4771							 to you 	,			
+203046	739992	30672	Greek	ἀλλ’	ἀλλ’	all’	Conj	Conjunction	G0235							 but 				
+203047	739994	30672	Greek	οὐ	οὐ	ou	Adv	Adverb	G3756							 not 				
+203048	739993	30672	Greek	θέλω	θέλω	thelō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	G2309							 I would prefer 				
+203049	739997	30672	Greek	διὰ	διὰ	dia	Prep	Preposition	G1223							 with 				
+203050	740000	30672	Greek	μέλανος	μέλανος	melanos	N-GNS	Noun - Genitive Neuter Singular	G3188							 ink 	.			
+203051	739999	30672	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+203052	739998	30672	Greek	καλάμου	καλάμου	kalamou	N-GMS	Noun - Genitive Masculine Singular	G2563							 pen 				
+203053	739996	30672	Greek	σοι	σοι	soi	PPro-D2S	Personal / Possessive Pronoun - Dative 2nd Person Singular	G4771							 . . . 				
+203054	739995	30672	Greek	γράφειν	γράφειν	graphein	V-PNA	Verb - Present Infinitive Active	G1125							 [to do so] 				
 203055	740001	30672	Greek																	
 203056	740002	30672	Greek																	
 203057	740003	30672	Greek																	
@@ -327,27 +327,27 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 203062	740008	30672	Greek																	
 203063	740009	30672	Greek																	
 203064	740010	30672	Greek																	
-203065	740012	30673	Greek	ἐλπίζω	ἐλπίζω	elpizō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	1679	3 John 1:14						 I hope 				
-203066	740011	30673	Greek	δὲ	δὲ	de	Conj	Conjunction	1161							 Instead 	,			
-203067	740015	30673	Greek	εὐθέως	εὐθέως	eutheōs	Adv	Adverb	2112							 soon 				
-203068	740014	30673	Greek	σε	σε	se	PPro-A2S	Personal / Possessive Pronoun - Accusative 2nd Person Singular	4771							 you 				
-203069	740013	30673	Greek	ἰδεῖν	ἰδεῖν	idein	V-ANA	Verb - Aorist Infinitive Active	3708							 to see 				
-203070	740016	30673	Greek	καὶ	καὶ	kai	Conj	Conjunction	2532							 and 				
-203071	740018	30673	Greek	στόμα	στόμα	stoma	N-ANS	Noun - Accusative Neuter Singular	4750							 [face] 				
-203072	740019	30673	Greek	πρὸς	πρὸς	pros	Prep	Preposition	4314							 to 				
-203073	740020	30673	Greek	στόμα	στόμα	stoma	N-ANS	Noun - Accusative Neuter Singular	4750							 [face] 	.		Literally <i>and we will speak mouth to mouth</i>; some translators begin a new verse (15) after <i>face to face.</i>	
-203074	740017	30673	Greek	λαλήσομεν	λαλήσομεν	lalēsomen	V-FIA-1P	Verb - Future Indicative Active - 1st Person Plural	2980							 speak [with you] 				
-203075	740021	30673	Greek	Εἰρήνη	Εἰρήνη	Eirēnē	N-NFS	Noun - Nominative Feminine Singular	1515				<p class=|reg|>			 Peace 				
-203076	740022	30673	Greek	σοι	σοι	soi	PPro-D2S	Personal / Possessive Pronoun - Dative 2nd Person Singular	4771							 to you 	.			
-203077	740025	30673	Greek	Ἀσπάζονταί	Ἀσπάζονταί	Aspazontai	V-PIM/P-3P	Verb - Present Indicative Middle or Passive - 3rd Person Plural	782							 send you greetings 				
-203078	740026	30673	Greek	σε	σε	se	PPro-A2S	Personal / Possessive Pronoun - Accusative 2nd Person Singular	4771							 . . . 	.			
-203079	740023	30673	Greek	οἱ	οἱ	hoi	Art-NMP	Article - Nominative Masculine Plural	3588				<p class=|reg|>			 The 				
-203080	740024	30673	Greek	φίλοι	φίλοι	philoi	Adj-NMP	Adjective - Nominative Masculine Plural	5384							 friends [ here ] 				
-203081	740027	30673	Greek	Ἀσπάζου	Ἀσπάζου	Aspazou	V-PMM/P-2S	Verb - Present Imperative Middle or Passive - 2nd Person Singular	782				<p class=|reg|>			 Greet 				
-203082	740028	30673	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	3588							 [each of our] 				
-203083	740029	30673	Greek	φίλους	φίλους	philous	Adj-AMP	Adjective - Accusative Masculine Plural	5384							 friends [there] 				
-203084	740030	30673	Greek	κατ’	κατ’	kat’	Prep	Preposition	2596							 by 				
-203085	740031	30673	Greek	ὄνομα	ὄνομα	onoma	N-ANS	Noun - Accusative Neuter Singular	3686							 name 	.			
+203065	740012	30673	Greek	ἐλπίζω	ἐλπίζω	elpizō	V-PIA-1S	Verb - Present Indicative Active - 1st Person Singular	G1679	3 John 1:14						 I hope 				
+203066	740011	30673	Greek	δὲ	δὲ	de	Conj	Conjunction	G1161							 Instead 	,			
+203067	740015	30673	Greek	εὐθέως	εὐθέως	eutheōs	Adv	Adverb	G2112							 soon 				
+203068	740014	30673	Greek	σε	σε	se	PPro-A2S	Personal / Possessive Pronoun - Accusative 2nd Person Singular	G4771							 you 				
+203069	740013	30673	Greek	ἰδεῖν	ἰδεῖν	idein	V-ANA	Verb - Aorist Infinitive Active	G3708							 to see 				
+203070	740016	30673	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 				
+203071	740018	30673	Greek	στόμα	στόμα	stoma	N-ANS	Noun - Accusative Neuter Singular	G4750							 [face] 				
+203072	740019	30673	Greek	πρὸς	πρὸς	pros	Prep	Preposition	G4314							 to 				
+203073	740020	30673	Greek	στόμα	στόμα	stoma	N-ANS	Noun - Accusative Neuter Singular	G4750							 [face] 	.		Literally <i>and we will speak mouth to mouth</i>; some translators begin a new verse (15) after <i>face to face.</i>	
+203074	740017	30673	Greek	λαλήσομεν	λαλήσομεν	lalēsomen	V-FIA-1P	Verb - Future Indicative Active - 1st Person Plural	G2980							 speak [with you] 				
+203075	740021	30673	Greek	Εἰρήνη	Εἰρήνη	Eirēnē	N-NFS	Noun - Nominative Feminine Singular	G1515				<p class=|reg|>			 Peace 				
+203076	740022	30673	Greek	σοι	σοι	soi	PPro-D2S	Personal / Possessive Pronoun - Dative 2nd Person Singular	G4771							 to you 	.			
+203077	740025	30673	Greek	Ἀσπάζονταί	Ἀσπάζονταί	Aspazontai	V-PIM/P-3P	Verb - Present Indicative Middle or Passive - 3rd Person Plural	G0782							 send you greetings 				
+203078	740026	30673	Greek	σε	σε	se	PPro-A2S	Personal / Possessive Pronoun - Accusative 2nd Person Singular	G4771							 . . . 	.			
+203079	740023	30673	Greek	οἱ	οἱ	hoi	Art-NMP	Article - Nominative Masculine Plural	G3588				<p class=|reg|>			 The 				
+203080	740024	30673	Greek	φίλοι	φίλοι	philoi	Adj-NMP	Adjective - Nominative Masculine Plural	G5384							 friends [ here ] 				
+203081	740027	30673	Greek	Ἀσπάζου	Ἀσπάζου	Aspazou	V-PMM/P-2S	Verb - Present Imperative Middle or Passive - 2nd Person Singular	G0782				<p class=|reg|>			 Greet 				
+203082	740028	30673	Greek	τοὺς	τοὺς	tous	Art-AMP	Article - Accusative Masculine Plural	G3588							 [each of our] 				
+203083	740029	30673	Greek	φίλους	φίλους	philous	Adj-AMP	Adjective - Accusative Masculine Plural	G5384							 friends [there] 				
+203084	740030	30673	Greek	κατ’	κατ’	kat’	Prep	Preposition	G2596							 by 				
+203085	740031	30673	Greek	ὄνομα	ὄνομα	onoma	N-ANS	Noun - Accusative Neuter Singular	G3686							 name 	.			
 203086	740032	30673	Greek																	
 203087	740033	30673	Greek																	
 203088	740034	30673	Greek																	

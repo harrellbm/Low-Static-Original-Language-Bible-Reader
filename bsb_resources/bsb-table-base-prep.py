@@ -3,9 +3,11 @@ import os
 
 def process_and_split_bsb_bible(input_filepath):
     """
-    Splits the BSB table into Old/New Testaments, removes the 'Heb Sort' column,
-    reorders the New Testament by Greek word order, repositions VerseIds, saves 
-    the complete files, and splits the New Testament into individual files per book.
+    Splits the BSB table into Old/New Testaments.
+    For the New Testament, removes the 'Heb Sort' column,
+    regularizes 'Str Grk' numbers to the lexicon format (e.g., G0976),
+    reorders the New Testament by Greek word order, repositions VerseIds, 
+    saves complete files, and splits the New Testament into individual files per books.
     """
     print(f"Loading data from {input_filepath}...")
     
@@ -17,8 +19,8 @@ def process_and_split_bsb_bible(input_filepath):
         # 1. Identify necessary column indices from original header
         heb_sort_idx = header.index('Heb Sort')
         greek_sort_idx = header.index('Greek Sort')
-        heb_strong_idx = header.index('Str Heb')
-        greek_strong_idx = header.index('Str Grk')
+        str_heb_idx = header.index('Str Heb')
+        str_grk_idx = header.index('Str Grk')
         lang_idx = header.index('Language')
         verse_idx = header.index('Verse')
         verse_id_idx = header.index('VerseId')
@@ -38,12 +40,25 @@ def process_and_split_bsb_bible(input_filepath):
     print(f"Old Testament rows (Hebrew): {len(ot_rows)}")
     print(f"New Testament rows (Greek): {len(nt_rows)}")
     
-    # 2. Reorder New Testament by the Greek word order column ('Greek Sort')
+    # 2. Regularize 'Str Grk' numbers in New Testament rows to lexicon format (e.g., G0976)
+    print("Regularizing 'Str Grk' numbers to match lexicon format...")
+    for row in nt_rows:
+        val = row[str_grk_idx].strip()
+        if val and val.lower() != 'nan':
+            try:
+                # Convert float representation (e.g., "976.0") to integer and format as "G0976"
+                num = int(float(val))
+                row[str_grk_idx] = f"G{num:04d}"
+            except ValueError:
+                # Keep original string if conversion fails
+                pass
+
+    # 3. Reorder New Testament by the Greek word order column ('Greek Sort')
     print("Sorting New Testament rows by Greek word order...")
     # Sort the NT rows based on the Greek Sort column, treating empty values as 0.0
     nt_rows.sort(key=lambda r: float(r[greek_sort_idx]) if r[greek_sort_idx].strip() else 0.0)
     
-    # 3. Reposition VerseIds to the start of each verse's rows
+    # 4. Reposition VerseIds to the start of each verse's rows
     verse_id_map = {}
     for row in nt_rows:
         v_num = row[verse_idx]
@@ -64,19 +79,19 @@ def process_and_split_bsb_bible(input_filepath):
             
     # 4. Remove the 'Heb Sort' and 'Str Heb' columns from both header and all rows
     # Create a new header without the 'Heb Sort' column
-    new_header = [col for idx, col in enumerate(header) if idx != heb_sort_idx and idx != heb_strong_idx]
+    new_header = [col for idx, col in enumerate(header) if idx != heb_sort_idx and idx != str_heb_idx]
     
     def strip_heb_sort(rows_list):
         cleaned_rows = []
         for r in rows_list:
             # Remove the 'Heb Sort' and 'Str Heb' columns from each row
-            cleaned_row = [val for idx, val in enumerate(r) if idx != heb_sort_idx and idx != heb_strong_idx]
+            cleaned_row = [val for idx, val in enumerate(r) if idx != heb_sort_idx and idx != str_heb_idx]
             cleaned_rows.append(cleaned_row)
         return cleaned_rows
 
     nt_rows_clean = strip_heb_sort(nt_rows)
     
-    # Recalculate verse id index to use later because of the new header structure (since column indices shifted left by 2)
+    # Recalculate index for 'VerseId' in the new stripped header structure
     new_verse_id_idx = new_header.index('VerseId')
     
     # Save complete Old and New Testament files
@@ -94,9 +109,9 @@ def process_and_split_bsb_bible(input_filepath):
         writer.writerows(nt_rows_clean)
         
     print(f"\n[Saved] Old Testament -> {ot_output}")
-    print(f"[Saved] Complete New Testament (Heb Sort removed) -> {nt_output}")
+    print(f"[Saved] Complete New Testament (Str Grk regularized & Heb columns removed) -> {nt_output}")
     
-    # 5. Split the New Testament by book
+    # 6. Split the New Testament by book
     books_dir = 'nt_books_greek_sorted'
     os.makedirs(books_dir, exist_ok=True)
     
@@ -128,7 +143,7 @@ def process_and_split_bsb_bible(input_filepath):
             writer.writerows(rows)
         print(f"  -> Exported book: {book_name} ({len(rows)} rows) to {book_filename}")
 
-    print(f"\nAll New Testament books successfully processed, reordered, stripped of 'Heb Sort', and saved in: '{books_dir}/'")
+    print(f"\nAll New Testament books successfully processed and saved in: '{books_dir}/'")
 
 if __name__ == '__main__':
     input_file = 'bsb_tables_Unaltered.tsv'
