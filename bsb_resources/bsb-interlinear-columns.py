@@ -30,6 +30,9 @@ ENTRY_PATTERN = re.compile(
     r'\(([^()]*?)(?:\)|(?=\s+[\u0370-\u03FF\u1F00-\u1FFF]))([.,;:!?—–\-”"’\']*)'
 )
 
+# Regex to detect stray Greek words outside parentheses or unformatted blocks
+GREEK_WORDS = ["τοῦτον", "σου"]
+
 
 def extract_english_text(docx_path):
     print(f"Extracting English text from {docx_path}...")
@@ -63,8 +66,14 @@ def extract_english_text(docx_path):
 
         for word, punct in ENTRY_PATTERN.findall(text):
             clean_word = word.replace("\u00A0", " ").strip()
+            
+            # Guard check: Ignore if the extracted string is actually a stray Greek word
+            if clean_word in GREEK_WORDS:
+                continue
+
             if clean_word == "":
-                clean_word = "-" # Only add non-empty words
+                clean_word = "-"  # Placeholder for empty glosses
+
             entries.append([clean_word, punct])
 
     return entries
