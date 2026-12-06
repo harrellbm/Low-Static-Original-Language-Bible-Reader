@@ -1,5 +1,15 @@
+"""Script to process the BSB translation table and split it into Old and New Testaments. 
+  For the new testament, it removes the 'Heb Sort' column, regularizes the 'Str Grk' numbers to match the lexicon format (e.g., G0976), 
+  reorders the New Testament by Greek word order, repositions VerseIds to the start of each verse's rows, 
+  saves a complete NT file, as well as save individual book files."""
 import csv
 import os
+
+# --- HARDCODED FILE PATHS ---
+input_file = 'bsb_tables_Unaltered.tsv'
+ot_output = 'bsb_old_testament.tsv'
+nt_output = 'bsb_new_testament_greek_sorted.tsv'
+books_dir = 'nt_books_greek_sorted'
 
 def process_and_split_bsb_bible(input_filepath):
     """
@@ -94,10 +104,6 @@ def process_and_split_bsb_bible(input_filepath):
     # Recalculate index for 'VerseId' in the new stripped header structure
     new_verse_id_idx = new_header.index('VerseId')
     
-    # Save complete Old and New Testament files
-    ot_output = 'bsb_old_testament.tsv'
-    nt_output = 'bsb_new_testament_greek_sorted.tsv'
-    
     with open(ot_output, mode='w', encoding='utf-8', newline='') as f:
         writer = csv.writer(f, delimiter='\t')
         writer.writerow(header)
@@ -112,7 +118,6 @@ def process_and_split_bsb_bible(input_filepath):
     print(f"[Saved] Complete New Testament (Str Grk regularized & Heb columns removed) -> {nt_output}")
     
     # 6. Split the New Testament by book
-    books_dir = 'nt_books_greek_sorted'
     os.makedirs(books_dir, exist_ok=True)
     
     books_data = {}
@@ -146,5 +151,4 @@ def process_and_split_bsb_bible(input_filepath):
     print(f"\nAll New Testament books successfully processed and saved in: '{books_dir}/'")
 
 if __name__ == '__main__':
-    input_file = 'bsb_tables_Unaltered.tsv'
     process_and_split_bsb_bible(input_file)

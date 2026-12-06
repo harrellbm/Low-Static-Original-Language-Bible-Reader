@@ -1,91 +1,134 @@
 """Add BSB interlinear English + punctuation columns to a Greek word-table TSV.
-
-The .odt holds one "(English word)punctuation" entry per GREEK word.
-The TSV also contains spacer rows (no Greek text) after each verse.
-Those spacer rows must be skipped, otherwise the English words drift
-out of sync with the Greek rows.
+The .docx holds one "(English word)punctuation" entry per GREEK word in the
+body text. The TSV also contains spacer rows (no Greek text) after each verse.
+Those spacer rows must be skipped, otherwise the English words drift out of
+sync with the Greek rows.
 """
+import csv
 import re
+import sys
 import zipfile
 import xml.etree.ElementTree as ET
-import argparse
-import csv
-import sys
+
+# --- HARDCODED FILE PATHS ---
+INPUT_TSV = "bsb_new_testament_greek_sorted.tsv"
+DOCX_PATH = "bsb_interlinear_unaltered.docx"
+OUTPUT_TSV = "bsb_nt_greek_sorted_interlinear.tsv"
+
+# --- SETTINGS ---
+GREEK_COL = 4       # 0-based index of the column holding the Greek word
+HAS_HEADER = True   # True if the TSV has a header row
 
 NEW_COLS = ["BSB Interlinear", "Inter PNC"]
+W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+# Paragraph styles to exclude (section headings with cross-references & footnotes)
+SKIP_STYLES = {"hdg", "foot"}
+
+# Matches innermost (...) and any punctuation directly following ')'
+# Also gracefully stops before the next Greek word if a ')' is missing (e.g., Matt 22:10)
+ENTRY_PATTERN = re.compile(
+    r'\(([^()]*?)(?:\)|(?=\s+[\u0370-\u03FF\u1F00-\u1FFF]))([.,;:!?–—\-”"’\']*)'
+)
 
 
-def extract_english_text(odt_path):
-    """Return a list of [word, punctuation] pairs, in document order."""
-    with zipfile.ZipFile(odt_path, "r") as z:
-        xml_content = z.read("content.xml")
+def extract_english_text(docx_path):
+    print(f"Extracting English text from {docx_path}...")
+    """Return a list of [word, punctuation] pairs from body text, in document order."""
+    with zipfile.ZipFile(docx_path, "r") as z:
+        xml_content = z.read("word/document.xml")
 
+    # Parse the XML and extract text from <w:p> elements, skipping titles, headings, and footnotes.
     root = ET.fromstring(xml_content)
-    raw_text = "".join(root.itertext())
+    in_body = False
+    entries = []
+    # Iterate through paragraphs in document order
+    for p in root.iter(f"{W_NS}p"):
+        text = "".join(p.itertext())
+        stripped = text.strip()
+        if not stripped:
+            continue
 
-    pattern = r'\(([^)]+)\)(?:[\s\u00A0]?([.,;:!?—–\-”"’\']+))?'
-    matches = re.findall(pattern, raw_text)
+        # Skip title page, copyright, and preface until the New Testament text begins
+        if not in_body:
+            if stripped == "Matthew":
+                in_body = True
+            continue
 
-    return [[w.replace("\u00A0", " ").strip(), p] for w, p in matches]
+        p_style = p.find(f".//{W_NS}pStyle")
+        style = p_style.attrib.get(f"{W_NS}val", "") if p_style is not None else ""
+
+        # Skip section headings (which hold the reference parentheses) and footnotes
+        if style in SKIP_STYLES:
+            continue
+
+        for word, punct in ENTRY_PATTERN.findall(text):
+            clean_word = word.replace("\u00A0", " ").strip()
+            if clean_word == "":
+                clean_word = "-" # Only add non-empty words
+            entries.append([clean_word, punct])
+
+    return entries
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("input", help="Path to input TSV file")
-    parser.add_argument("odt", help="Path to the interlinear .odt file")
-    parser.add_argument("-o", "--output", help="Output path (default: <input>_new.tsv)")
-    parser.add_argument("--no-header", action="store_true",
-                        help="Input file has no header row")
-    parser.add_argument("--greek-col", type=int, default=4,
-                        help="0-based column holding the Greek word; rows where it is "
-                             "empty are spacer rows (default: 4)")
-    args = parser.parse_args()
+    try:
+        with open(INPUT_TSV, newline="", encoding="utf-8") as f:
+            rows = list(csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+    except FileNotFoundError:
+        sys.exit(f"Error: Could not find input file '{INPUT_TSV}'.")
 
-    output = args.output or args.input.rsplit(".", 1)[0] + "_new.tsv"
-    has_header = not args.no_header
-
-    with open(args.input, newline="", encoding="utf-8") as f:
-        rows = list(csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
     if not rows:
         sys.exit("Input file is empty.")
 
-    header = rows[0] if has_header else None
-    data = rows[1:] if has_header else rows
+    header = rows[0] if HAS_HEADER else None
+    data = rows[1:] if HAS_HEADER else rows
 
     # If the file already has the new columns from an earlier run, drop them
     if header and header[-2:] == NEW_COLS:
         header = header[:-2]
         data = [r[:-2] for r in data]
 
-    wordlist = extract_english_text(args.odt)
+    wordlist = extract_english_text(DOCX_PATH)
 
     # Walk the rows in order. Only rows that contain Greek consume the next
     # English entry; spacer rows get empty cells.
-    greek_rows = sum(1 for r in data if len(r) > args.greek_col and r[args.greek_col].strip())
+    greek_rows = sum(
+        1 for r in data if len(r) > GREEK_COL and r[GREEK_COL].strip()
+    )
     if greek_rows != len(wordlist):
-        print(f"WARNING: {greek_rows} Greek rows but {len(wordlist)} English entries "
-              f"in the .odt - alignment may be off.", file=sys.stderr)
+        print(
+            f"WARNING: {greek_rows} Greek rows but {len(wordlist)} English entries "
+            f"in the .docx - alignment may be off.",
+            file=sys.stderr,
+        )
 
     out_rows = []
     pos = 0
     for row in data:
-        has_greek = len(row) > args.greek_col and row[args.greek_col].strip()
+        has_greek = len(row) > GREEK_COL and row[GREEK_COL].strip()
         if has_greek and pos < len(wordlist):
             out_rows.append(row + wordlist[pos])
             pos += 1
         else:
             out_rows.append(row + ["", ""])
 
-    with open(output, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f, delimiter="\t", quoting=csv.QUOTE_NONE,
-                            quotechar=None, lineterminator="\n")
+    with open(OUTPUT_TSV, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(
+            f,
+            delimiter="\t",
+            quoting=csv.QUOTE_NONE,
+            quotechar=None,
+            lineterminator="\n",
+        )
         if header:
             writer.writerow(header + NEW_COLS)
         writer.writerows(out_rows)
 
-    print(f"Wrote {len(out_rows)} rows to {output} "
-          f"({pos} English entries placed, {len(wordlist) - pos} unused)")
+    print(
+        f"Successfully wrote {len(out_rows)} rows to {OUTPUT_TSV} "
+        f"({pos} English entries placed, {len(wordlist) - pos} unused)"
+    )
 
 
 if __name__ == "__main__":
