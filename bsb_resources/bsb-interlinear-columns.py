@@ -16,7 +16,7 @@ DOCX_PATH = "bsb_interlinear_unaltered.docx"
 OUTPUT_TSV = "bsb_nt_greek_sorted_interlinear.tsv"
 
 # --- SETTINGS ---
-GREEK_COL = 4       # 0-based index of the column holding the Greek word
+GREEK_COL = 4       # Column index holding the Greek word (0-based)
 HAS_HEADER = True   # True if the TSV has a header row
 
 NEW_COLS = ["BSB Interlinear", "Inter PNC"]
@@ -26,9 +26,8 @@ W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 SKIP_STYLES = {"hdg", "foot"}
 
 # Matches innermost (...) and any punctuation directly following ')'
-# Also gracefully stops before the next Greek word if a ')' is missing (e.g., Matt 22:10)
 ENTRY_PATTERN = re.compile(
-    r'\(([^()]*?)(?:\)|(?=\s+[\u0370-\u03FF\u1F00-\u1FFF]))([.,;:!?–—\-”"’\']*)'
+    r'\(([^()]*?)(?:\)|(?=\s+[\u0370-\u03FF\u1F00-\u1FFF]))([.,;:!?—–\-”"’\']*)'
 )
 
 
@@ -42,7 +41,7 @@ def extract_english_text(docx_path):
     root = ET.fromstring(xml_content)
     in_body = False
     entries = []
-    # Iterate through paragraphs in document order
+
     for p in root.iter(f"{W_NS}p"):
         text = "".join(p.itertext())
         stripped = text.strip()
@@ -91,27 +90,27 @@ def main():
 
     wordlist = extract_english_text(DOCX_PATH)
 
-    # Walk the rows in order. Only rows that contain Greek consume the next
-    # English entry; spacer rows get empty cells.
-    greek_rows = sum(
-        1 for r in data if len(r) > GREEK_COL and r[GREEK_COL].strip()
-    )
-    if greek_rows != len(wordlist):
-        print(
-            f"WARNING: {greek_rows} Greek rows but {len(wordlist)} English entries "
-            f"in the .docx - alignment may be off.",
-            file=sys.stderr,
-        )
+    # Count how many rows actually contain a Greek word
+    greek_row_indices = [
+        i for i, r in enumerate(data)
+        if len(r) > GREEK_COL and r[GREEK_COL].strip() and not r[GREEK_COL].startswith("NaN")
+    ]
 
-    out_rows = []
+    print(f"Found {len(greek_row_indices)} Greek rows in TSV and {len(wordlist)} English entries in DOCX.")
+
+    out_rows = [list(r) for r in data]
+    
+    # Initialize new columns as empty strings for all rows
+    for r in out_rows:
+        r.extend(["", ""])
+
+    # Map English entries strictly to rows containing Greek words in order
     pos = 0
-    for row in data:
-        has_greek = len(row) > GREEK_COL and row[GREEK_COL].strip()
-        if has_greek and pos < len(wordlist):
-            out_rows.append(row + wordlist[pos])
+    for idx in greek_row_indices:
+        if pos < len(wordlist):
+            out_rows[idx][-2] = wordlist[pos][0]  # BSB Interlinear
+            out_rows[idx][-1] = wordlist[pos][1]  # Inter PNC
             pos += 1
-        else:
-            out_rows.append(row + ["", ""])
 
     with open(OUTPUT_TSV, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(
@@ -127,7 +126,7 @@ def main():
 
     print(
         f"Successfully wrote {len(out_rows)} rows to {OUTPUT_TSV} "
-        f"({pos} English entries placed, {len(wordlist) - pos} unused)"
+        f"({pos} English entries aligned)."
     )
 
 
