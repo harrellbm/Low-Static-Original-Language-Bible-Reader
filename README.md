@@ -37,6 +37,7 @@ Source: **BSB_Interlinear** - Source Site: [berean.bible/downloads.htm](https://
   * *Script:* **bsb-interlinear-columns.py** (input: processed tsv table and interlinear.docx)
 * **Alignment discrepences** (cells left empty in output tsv interlinear column):
 
+  * TODO: Manually merge regular BSB english into the following columns
   * Mark 1:1: in TSV only (cell left empty): τοῦ
   * Mark 2:12: different word (cell left empty): TSV ἐναντίον / docx ἔμπροσθεν
   * Luke 11:3: in docx only: τὸ
