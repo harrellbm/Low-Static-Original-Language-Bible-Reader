@@ -334,9 +334,10 @@ def cmd_merge(args):
     out_path = Path(args.output) if args.output else tsv.with_name(tsv.stem + "_with_english.tsv")
 
     with open(tsv, encoding="utf-8", newline="") as f:
-        lines = f.read().split("\n")
-    if lines and lines[-1] == "":
-        lines.pop()
+        lines = f.read().splitlines()
+    if not lines:
+        sys.exit("TSV file is empty.")
+    
     header, body = lines[0], [l.split("\t") for l in lines[1:]]
     ncols = header.count("\t") + 1
     bad = [n for n, r in enumerate(body, start=2) if len(r) != ncols]
@@ -408,8 +409,8 @@ def main():
     m.add_argument("docx")
     m.add_argument("tsv")
     m.add_argument("-o", "--output", help="output .tsv (default: <tsv name>_with_english.tsv)")
-    m.add_argument("--header", default="BIB English", help="name of the English column")
-    m.add_argument("--punct-header", default="BIB Punctuation",
+    m.add_argument("--header", default="BSB Interlinear English", help="name of the English column")
+    m.add_argument("--punct-header", default="BSB Interlinear Punc",
                    help="name of the punctuation column (comma, period, ... after the word/gloss pair)")
     m.add_argument("--greek-col", type=int, default=4, help="0-based column holding the Greek word (default 4)")
     m.add_argument("--verse-col", type=int, default=10, help="0-based column holding the verse label (default 10)")
