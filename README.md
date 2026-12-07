@@ -10,45 +10,58 @@ The core principles of these readers are:
 
 # Data Preparation Steps
 
-Soure: **BSB_Translation Table** - Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
+Soure: **BSB_Translation Table** - Source Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
 
 * Download in TSV Format
-* Split Table by Book - *Script Needed*
-* Reorder by Original Language - *Script Needed*
-  * Reposition Verse Id to begining of verse with new order
-* Result: *Individual Book_BSB_Translation Table _Original Language Order.tsv*
+* Process the BSB translation table and split it into Old and New Testaments.
 
-Source: **BSB_Interlinear** - Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
+  * For the new testament: it removes the 'Heb Sort' column,
+  * Regularizes the 'Str Grk' numbers to match the lexicon format (e.g., G0976),
+  * Reorders the New Testament by Greek word order,
+  * Repositions Verse-Ids to the start of each verse's rows,
+  * Saves a complete NT file, as well as saving individual book files.
+  * *Script:* **bsb-table-base-prep.py** (input: tsv transaltion table)
+* **Results:** *Old Testement Translation Table.tsv* (no alterations just seperated);
+
+  * *Processed New Testament Translation Table.tsv* (with all of the alterations mentioned above);
+  * *Processed Individual Book Translation Table.tsv* (carries over the alterations from the full NT file);
+
+Source: **BSB_Interlinear** - Source Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
 
 * Dowload as .DOCX file
 * Save to .odt format - *Used Editor* - *Script Needed*
-* Split by Book - *Used Editor* - *Script Needed*
-* Result: *Individual Book_BSB_Interlinear.odt*
+* Merge the Interlinear.docx and the full New Testament Translation Table.tsv
 
-Source: **Individual Book_BSB_Interlinear**
+  * Accomplished by adding two new columns to the end of the tsv file. One for the Interlinear english, the other for puncuation,
+  * script matches word-for-word to the Greek in each row: the English gloss, and the punctuation (, . ; ? : ! quotes ...) that follows that Greek-English pair in the text.
+  * *Script:* **bsb-interlinear-columns.py** (input: processed tsv table and interlinear.docx)
+* **Alignment discrepences** (cells left empty in output tsv interlinear column):
 
-* Remove headings, footnotes, and all other nontextual elements - *Used Editor* - *Script Needed*
-* Result: *Individual Book_BSB_Interlinear_Cleaned.odt*
+  * Mark 1:1: in TSV only (cell left empty): τοῦ
+  * Mark 2:12: different word (cell left empty): TSV ἐναντίον / docx ἔμπροσθεν
+  * Luke 11:3: in docx only: τὸ
+  * John 5:2: different word (cell left empty): TSV Βηθεσδά / docx Βηθζαθά
+  * Acts 5:33: different word (cell left empty): TSV ἐβουλεύοντο / docx ἐβούλοντο
+  * Acts 18:7: different word (cell left empty): TSV Τίτου / docx Τιτίου
+  * Acts 20:21: in TSV only (cell left empty): Χριστόν
+  * Hebrews 11:13: different word (cell left empty): TSV λαμβάνω / docx κομισάμενοι
+  * 2 Peter 2:15: different word (cell left empty): TSV Βεώρ / docx Βοσὸρ*
+  * Revelation 17:5: different word (cell left empty): TSV Η / docx Ο*
+  * Revelation 17:5: different word (cell left empty): TSV Η / docx Ο*
+* **Results:** *Processed New Testament Translation Table with Aligned English Interlinear.tsv (with all of the alterations mentioned above);*
 
-Source: **Individual Book_BSB_Translation Table _Original Language Order**
+  * **Processed Individual Book Translation Table with Aligned English Interlinears.tsv* (carries over the alterations from the full NT file);*
 
-* Prune Uneeded Columns - *Script Needed*
-* Add Interlinear Translation Columns
-  * *Script: **bsb-interlinear-columns.py*** (input: Translation Table, and Interlinear) (output: New Translation Table)
+Source: **Processed_Individual_Book_BSB_Translation_Table_with_Aligned_English_Interlinear**
+
 * Split Morphology Codes into Individual Columns
-  * *Script: **greek-pasre-columns.py*** (input: Translation Table) (output: New Translation Table)
-* Result: *Individual Book_BSB_Translation Table _Original Language Order_Interlinear_Morphology.tsv*
+  * *Script: **greek-pasre-columns.py*** (input: Translation Table)
+* Result: *Processed_Individual_Book_BSB_Translation Table _with_Interlinear_Morphology.tsv*
 
-Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - Site:[github.com/STEPBible/STEPBible-Data/tree/master](https://github.com/STEPBible/STEPBible-Data/tree/master)
+
+Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - Source Site: [github.com/STEPBible/STEPBible-Data/tree/master](https://github.com/STEPBible/STEPBible-Data/tree/master)
 
 - Dowloaded in txt format
 - Convert from text file to TSV file
-  - Script: **TBESG-convert-tsv.py** (input: hardcoded)
+  - Script: **TBESG-convert-tsv.py** (input: text file)
 - Result: *TBESG_Greek_Lexicon.tsv*
-
-Source: **greek_core_list** - Site: [dcc.dickinson.edu/greek-core-list](https://dcc.dickinson.edu/greek-core-list)
-
-- Dowloaded in CSV format
-- Used *TBESG_Greek_Lexicon.tsv* to add strongs codes for all top 500 greek words by most frequent
-  - Script: **core-list-strongs-column.py** (input: hardcoded)
-- Result: *greek_core_list_strongs.csv*
