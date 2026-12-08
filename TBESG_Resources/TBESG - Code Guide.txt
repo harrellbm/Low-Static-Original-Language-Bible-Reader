@@ -1,0 +1,310 @@
+=====================================================================
+GUIDE TO THE CODES IN TBESG
+Translators Brief lexicon of Extended Strongs for Greek (STEPBible.org, CC BY)
+=====================================================================
+AI Generated 12.6.2026
+Not Human Verified
+
+Source file: TBESG_-_Translators_Brief_lexicon_of_Extended_Strongs_for_Greek_-_STEPBible_org_CC_BY.txt
+
+How to read this guide
+----------------------
+[F] = defined in the lexicon file's own header/legend.
+[O] = AI reading of the code, based on how it is used in the data
+      (example entries, counts). The file does not define it, so treat it
+      as well-supported but not official.
+
+Important: the file's legend describes the grammar "Type" using word-like
+names (Adv, Art, Cond, Conj, PerP, RelP...). The actual data uses different,
+shorter codes (ADV, T, COND, CONJ, P, R...). Section 3 maps the codes that
+really appear in the data.
+
+
+=====================================================================
+1. FILE LAYOUT
+=====================================================================
+
+The file is tab-separated text. About 90 lines of header come first, then
+about 11,000 lexicon rows (one per sense/variant), then three short
+"PERSON(s)" blocks near the top for the Herods (different layout, see 6).
+
+Lexicon row columns [F]:
+
+  Col  Name            Example (G0191)         Meaning
+  ---  --------------  ----------------------  ---------------------------
+  1    eStrong         G0191                   Extended Strong's number
+  2    dStrong         G0191 =                 Disambiguated Strong's, plus
+                                               a relationship phrase (see 4)
+  3    uStrong         G0191                   Unified Strong's number
+  4    Greek           ἀκούω                   Lexical form (LSJ-based, but
+                                               follows BDAG where LSJ would
+                                               confuse)
+  5    Transliteration akouō                   Romanization
+  6    Morph           G:V                     Grammar code (see 3)
+  7    Gloss           to hear                 Short meaning, one word or as
+                                               few as possible (Tyndale)
+  8    Meaning         <b>ἀκούω</b>, ...       Full Abbott-Smith (AS) entry,
+                                               in light HTML (see 5)
+
+Gloss conventions [O]:
+  "a/b"          alternative glosses            (e.g. "to come/go")
+  "word: sense"  a sub-sense; the part after the colon names the specific
+                 sense (e.g. "lord: God", "to see: appear"). These rows
+                 usually have "a Meaning of" in column 2.
+  "?"            interrogative sense             (e.g. "which?")
+  "( )"          context note                    (e.g. "(Field of) Blood")
+
+
+=====================================================================
+2. STRONG'S NUMBERS
+=====================================================================
+
+Three numbering systems are included. A tagging system normally uses only
+one of them [F].
+
+eStrong (column 1)  [F]
+  Standard Extended Strong's. Backward compatible with Strong's and NASB.
+  Always a plain number, no letter suffix.
+
+dStrong (column 2)  [F]
+  STEPBible's Disambiguated Strong's. Gives separate numbers when one name
+  covers different people/places, or one word has significantly different
+  sub-meanings. Letter suffixes distinguish them (G0032G, G0032H...).
+  Letters start at G because eStrong never uses a/b/c in Greek [F].
+  Suffixes seen in the data [O]: G, H, I, J, K, L, M, N, O.
+  Example: Herod the Great = G2264G, Herod Antipas = G2264H,
+  Herod Agrippa I = G2264I.
+
+uStrong (column 3)  [F]
+  STEPBible's Unified Strong's. One number per individual or word, however
+  its name is spelled, so a search finds every occurrence. Can start with
+  H (Hebrew equivalent, e.g. G0002 Ἀαρών -> H0175) [O: 233 rows].
+  Suffix letters seen [O]: A, B, G-N.
+  A few uStrongs are combinations, e.g. "G0575+G0737" or "G3361+G3756",
+  for words built from two Strong's words [O].
+
+Number ranges  [F] (as documented in the file header)
+
+  G0001 - G5624     Original Strong's numbers (G3203-G3302 unused)
+  G5627 - G5799     Greek morphology codes (not used in this lexicon)
+  G5800 - G5893     Greek synonyms (not used in this lexicon)
+  G6000 - G6090     Extra numbers from NASB, mainly for variants
+  G6100 - G9979     Extra Greek from the Apostolic Bible Project, mainly
+                    LXX words not in the NT
+  G6091-G6099 and
+  G9980 - G9999     Extra numbers for variants not in NASB or Apostolic Bible
+  G10000 - G19999   Greek equivalents of Strong's Hebrew numbers, for names
+                    and transliterated words (e.g. Abagtha H0005 = G10005)
+  G20000 - G20199   Words in Full LSJ that refer to the LXX but are not in
+                    the Apostolic Bible tagging (non-Protestant canons or
+                    manuscripts other than Vaticanus)
+
+What this particular file contains [O]: about 11,035 rows from G0001 up to
+G21502 (so it runs past the documented G20199), and none in the
+G10000-G19999 range. About 1,263 rows have a blank Morph code; they are
+almost all in the G6000+ and G20000+ extension ranges.
+
+
+=====================================================================
+3. MORPH CODES (column 6)
+=====================================================================
+
+Pattern [F]:   Language:Type-Gender-Extra
+
+  Language  [F]
+    G  Greek
+    H  Hebrew
+    A  Aramaic
+    N  Name (not language specific)
+
+  Type  - what the legend says [F]:
+    A=Adjective  Adv=Adverb  Art=Article  Cond=Conditional  Conj=Conjunction
+    Cor=Correlative  DemP=Demonstrative Pn  ImpP=Impersonal Pn
+    Intg=Interrogative  Intj=Interjection  N=Noun  Neg=Negative
+    Part=Particle  Prep=Preposition  PerP=Personal Pn  PosP=Possessive Pn
+    RefP=Reflexive Pn  RelP=Relative Pn  V=Verb
+
+  Type  - the codes that actually appear in the data [O]:
+    V        verb
+    N        noun
+    A        adjective
+    ADV      adverb
+    PREP     preposition
+    CONJ     conjunction
+    COND     conditional particle (εἰ, ἐάν, ἄν)
+    PRT      particle
+    INJ      interjection
+    T        article (ὁ)
+    P        personal pronoun (ἐγώ, σύ, αὐτός)
+    D        demonstrative pronoun (οὗτος, ἐκεῖνος, ὅδε)
+    R        relative pronoun (ὅς)
+    I        interrogative pronoun (τίς, ποῖος)
+    X        indefinite pronoun (τις)
+    F        reflexive pronoun (ἑαυτοῦ, ἐμαυτοῦ, σεαυτοῦ)
+    S        possessive pronoun (ἐμός, σός, ἡμέτερος)
+    C        reciprocal pronoun (ἀλλήλων) - appears as "G:C-"
+    K        correlative pronoun (οἷος, ὅσος, τοσοῦτος)
+    Q        correlative/quantitative pronoun (πόσος, ὁποῖος, ἡλίκος)
+
+  Number after P / F / S [O]: person.
+    P-1 ἐγώ (1st)   P-2 σύ (2nd)   F-3 αὑτοῦ (3rd)   S-1 ἐμός (1st)
+
+  Gender  [F]
+    F=Feminine  M=Masculine  N=Neuter  C=Common
+    P or S can optionally be added for Plural / Singular.
+    Two genders: M/F, M/N (e.g. G:N-M/F ἄγαμος "unmarried").
+    "--" means the gender slot is empty (e.g. N:N--L).
+
+  Extra  (for Names)  [F]
+    L=Location   P=Person   LG / PG=Gentilic (people of a place / people)
+    T=Title (any other capitalised noun: titles, months, gods, planets...)
+
+  Suffix codes seen in the data but not defined in the file [O]:
+    -C   comparative      G:A--C ἀνώτερος,  G:ADV-C ἀκριβέστερον
+    -S   superlative      G:A--S ἐλάχιστος, G:ADV-S μειζότερος
+    -N   negative         G:ADV-N ἵνα μή,   G:PRT-N μή, οὐ
+    -I   interrogative    G:PRT-I πῶς,      G:ADV-I ποῦ
+    -T   title-type       G:ADV-T Ἑβραϊστί (adverb built on a capitalised
+                          name; least certain code in this list)
+    -PRI indeclinable name/noun   G:N-PRI (LXX transliterations, Αδασαι)
+    -LI  indeclinable letter      G:N-LI  (Alpha, Omega, Aleph, Beth)
+    -NUI indeclinable numeral     G:A-NUI (δέκα, δύο, εἷς)
+
+Combined codes [O]
+    " / "  alternatives     G:A / G:ADV   adjective or adverb (ἀγαθός)
+                            G:N-F / G:V   noun or verb (περιοχή)
+    " + "  multi-word       G:COND + G:PRT-N   εἰ μή "except"
+           entry            G:PRT-N + G:PRT-N  οὐ μή "never"
+    Rare irregular entries exist, e.g. "G:" alone (ὑμᾶς) and one very long
+    code for a whole phrase (ὁ ὢν καὶ ὁ ἦν...).
+
+Most common codes (row counts in this file) [O]
+    G:V 3476      verb
+    G:N-F 1511    noun, feminine
+    G:A 1343      adjective
+    (blank) 1263  no code given
+    G:N-M 1029    noun, masculine
+    G:N-N 894     noun, neuter
+    N:N-M-P 371   name, masculine person
+    G:ADV 242     adverb
+    N:N 96        name, no further detail (Aramaic/Hebrew months, etc.)
+    N:N-F-L 92    name, feminine location
+    G:N-PRI 55    indeclinable noun/name
+    N:N--L 61     name, location
+    G:PREP 61     preposition
+    G:N 61        noun, gender not given
+    N:N-F-P 52    name, feminine person
+    G:CONJ 49     conjunction
+
+Non-Greek language codes [O]
+    H:N  Hebrew noun (κορβᾶν, ῥαββί, μάννα)    H:INJ Hebrew interjection
+    A:N  Aramaic noun (ῥακά, ῥαββονί)          A:V   Aramaic verb (ἐφφαθά)
+    A:PRT-I Aramaic interrogative particle (λαμά)
+
+
+=====================================================================
+4. RELATIONSHIP PHRASES IN COLUMN 2
+=====================================================================
+
+After the dStrong number, column 2 holds " =" and sometimes a phrase that
+says how this row relates to the number in column 3 (uStrong). The file
+does not define these phrases; the meanings below come from the examples
+[O]. Count of rows in parentheses.
+
+  (blank)             Row is its own main entry                      (10,451)
+  the Greek of        Greek form of a Hebrew-numbered word           (184)
+                      e.g. G0002 Ἀαρών = the Greek of H0175
+  a Form of           Inflected or variant form of another word      (90)
+                      e.g. G0033 ἄγε = a Form of G0071 (ἄγω)
+  a Spelling of       Alternative spelling of another word           (74)
+  a Meaning of        One sub-sense of the word in column 3          (72)
+                      e.g. G0032H = a Meaning of G0032G
+                      (ἄγγελος "angel: messenger")
+  a Name of           A name belonging to the word in column 3       (64)
+                      e.g. G0005 ἀββά = a Name of H3068G
+  a Combination of    Word built from two or more words              (55)
+  a Group member of   Belongs to a group/people of the number given  (37)
+                      e.g. Ἀθηναῖος Athenian -> Ἀθῆναι Athens
+  a Part of           Part of a larger entry                         (8)
+
+
+=====================================================================
+5. MARKUP IN THE MEANING COLUMN (column 8)
+=====================================================================
+
+Column 8 is the Abbott-Smith (AS) lexicon entry, with light HTML. [F] where
+noted; otherwise [O].
+
+  Attribution  [F]
+    (AS)   Abbott-Smith, from the translatable-exegetical-tools GitHub
+           project, with corrections by Tyndale scholars.
+    (ML)   Middle Liddell (from Perseus); used when AS has no entry.
+    Entries with no attribution were added by STEPBible.
+
+  Tags
+    <b>...</b>          bold: headword and key glosses
+    <i>...</i>          italic: grammatical notes, e.g. <i>adv.</i>
+    <BR /> / <br>       line break
+    <lb />              line break (rare)
+    <ref='Mat.5.43'>Mat.5:43</ref>
+                        Scripture reference; the attribute is a
+                        machine-readable form (Book.Chapter.Verse)
+    <re><i>SYN.</i>:...</re>
+                        synonym note (426 entries)
+    <note>...</note>    transcriber or editor note (8 entries), e.g.
+                        "Abbott-Smith omits this number"
+    &gt;                HTML for ">" ("derived from")
+    <author> <date> <a> <greek> <def> <corr>
+                        used in a small number of entries; not documented
+
+  Sense numbering
+    __1.  __2.          main senses
+    __(a)  __(b)        sub-senses
+    "__" is a leftover indent marker, not part of the text.
+
+  Abbreviations and symbols common in Abbott-Smith (not defined in this
+  file; standard usage as I understand it)
+    LXX        Septuagint
+    NT         New Testament
+    [in LXX ... for שׁמע]
+               which Hebrew word the Greek renders in the LXX
+    cl.        classical Greek
+    π.         papyri
+    MM, VGT    Moulton & Milligan, Vocabulary of the Greek Testament
+    Cremer     Cremer's Biblical-Theological Lexicon
+    SYN.       synonyms
+    † and *    citation markers (as I understand it, † means all NT
+               occurrences are cited, * all LXX occurrences). Check
+               Abbott-Smith's own introduction before relying on this.
+    Rec., T, WH
+               Received Text, Tischendorf, Westcott-Hort readings
+
+  The Full LSJ lexicon (a separate file) adds author dates and hover-text
+  coding; it is not part of this Brief file [F].
+
+
+=====================================================================
+6. THE "PERSON(s)" BLOCKS (near the top of the data)
+=====================================================================
+
+Three blocks introduced by a line starting "$========== PERSON(s)" appear
+before the main entries. They describe the New Testament Herods
+(G2264G, G2264H, G2264I) in a different layout [O]:
+
+  Herod@Mat.2.1=G2264G   ...  person ID, description, relatives
+  - Named   <name@ref>   <dStrong«eStrong=Greek>   English   link  references
+  - Group   same layout, for groups such as the Herodians (G2265)
+
+Here "«" joins the disambiguated number to the base Strong's number
+(G2264G«G2264 = the Herod-the-Great sense of G2264), and "@Mat.2.1" is the
+first verse where that person is mentioned.
+
+
+=====================================================================
+7. LICENCE AND ATTRIBUTION  [F]
+=====================================================================
+
+Data created by www.STEPBible.org, based on work at Tyndale House,
+Cambridge (CC BY 4.0). Attribute Tyndale House and STEPBible.org and link
+to STEPBible.github.io/STEPBible-Data. Send corrections to
+STEPBible@Gmail.com. Please do not repost the data file elsewhere.
