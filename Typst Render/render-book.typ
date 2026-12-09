@@ -1,15 +1,22 @@
 #set document(author: "Brenden Harrell", title: "Low-Static Greek Reader")
 
+#let title = "1 John"
+#let verseslice = 7
+
 #set page(paper: "us-letter", numbering: (..nums) => 
   box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)) 
   + " "  
   + nums.pos().map(str).join(" of ") 
   + " " 
   + box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)),
-margin: (top:3em, left:3.5em, right:3.5em, bottom: 3em))
+margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
+  header: context {
+    if counter(page).get().first() > 1 [ #align(center,title)]}
+)
   
 #show heading: set align(center)
 #show heading.where(level: 3): set align(left)
+
 // Local fonts
 //#set text(size: 16pt, font: ("gentium", "arial"))
 // Typst app fonts
@@ -38,7 +45,7 @@ margin: (top:3em, left:3.5em, right:3.5em, bottom: 3em))
 // Use to check header titles: Access row 0, column 1 
 //#data.at(0).at(10)
 
-#let title = "1 John"
+
 
 // Needed Columns from TSV file
 #let engCol = 21//24
@@ -283,6 +290,7 @@ text(size: 0.8em,
 #pagebreak()
 
 // Display as paragraphs and space for commas and periods
+#let lines = () 
 #for (engWord, greWord, speech, case, punc, verse) in pair {
   let word = engWord
   let under = true
@@ -375,22 +383,25 @@ text(size: 0.8em,
     under = false
   }
 
-
-  
   if word == "" or word == " "{
     //Don't print anything for empty rows
   } else if id != "" {
-    v(0.5em)
-    [=== #verse]
-    v(0.5em)
-    text_pair(word, speech, case, punc, under, help, id)
-    
-  } else if punc.contains("."){
+    lines.push([#v(0.5em)])
+    //lines.push([#v(0.5em)])
+    lines.push([#text(baseline: -1.6em)[*#verse.slice(verseslice)*]])
+    lines.push([#h(1em)])
+    lines.push(text_pair(word, speech, case, punc, under, help, id))
+  
+  } else if punc.contains(".") or punc.contains("—"){
+    //TODO: check to make sure these are all of the correct ending puctuations
     // Add new line at the end of a sentince
-    text_pair(word, speech, case, punc, under, help, id)
-    v(0.5em)
+    lines.push(text_pair(word, speech, case, punc, under, help, id))
+    lines.push([#v(0.25em)])
   } else {
     // Regular word spacing 
-    text_pair(word, speech, case, punc, under, help, id)
+    lines.push(text_pair(word, speech, case, punc, under, help, id))
   }
 }
+
+// Render the paragraphs
+#lines.join()
