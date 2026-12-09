@@ -260,7 +260,7 @@ text(size: 0.8em,
     helpWord = subword
   }
 
-  box(stroke: none, inset: (right:0em,left:0em, bottom:0.8em))[
+  box(stroke: none, inset: (right:0em,left:0em, bottom:0.2em))[
     #align(center)[#stack(
       dir: ttb,
       spacing: 0.4em,
@@ -388,7 +388,7 @@ text(size: 0.8em,
   } else if id != "" {
     lines.push([#v(0.5em)])
     //lines.push([#v(0.5em)])
-    lines.push([#text(baseline: -1.6em)[*#verse.slice(verseslice)*]])
+    lines.push([#text(baseline: -1em)[*#verse.slice(verseslice)*]])
     lines.push([#h(1em)])
     lines.push(text_pair(word, speech, case, punc, under, help, id))
   
