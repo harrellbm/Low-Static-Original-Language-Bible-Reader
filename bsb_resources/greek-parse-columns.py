@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Read a TSV file, take the parsing code and split each value into
-its own columns based on the parse structure.
+its own columns (part of speech, case, gender, number, person, aspect, mood,
+voice and degree).
 Saves the result as a new TSV file.
 
 Usage:
@@ -11,18 +12,68 @@ Usage:
 
 import argparse
 import csv
+import re
 import sys
+from collections import Counter
 
 # Column to parse (can be changed to a different column name or index)
 parse_column = "Parsing"
 
-# Map of leading parse characters to part of speech
+# The new columns, in the order they are added to the output
+NEW_COLUMNS = ["Part of Speech", "Case", "Gender", "Number", "Person",
+               "Aspect", "Mood", "Voice", "Degree"]
+
+# The first segment of a code (before the first "-") gives the part of speech
 POS_MAP = {
-    "V": "Verb",
+    # Helper Family (Uninflected) Parts of Speech
+    "Adv": "Adverb",
+    "Conj": "Conjunction",
+    "Prtcl": "Particle",
+    "Prep": "Preposition",
+    "I": "Interjection",
+    "IntPrtcl": "Interrogative Particle",
+    
+    # Noun Family (Case, Gender, Number) Parts of Speech
+    "Art": "Article",
+    "Adj": "Adjective",
+    "DPro": "Demonstrative Pronoun",
+    "IPro": "Interrogative/Indefinite Pronoun",
     "N": "Noun",
-    "C": "Conjunction",
-    "D": "Demonstrative Pronoun",
+    "RecPro": "Reciprocal Pronoun",
+    "RelPro": "Relative Pronoun",
+    
+    # Noun Family B (Case, Gender, Number, Person) Parts of Speech
+    "PPro": "Personal Pronoun",
+    "RefPro": "Reflexive Pronoun",
+
+    # Finite Verb Family (Aspect, Mood, Voice, Number, Person) Parts of Speech
+        # Infinite Verb Family (Aspect, Voice) Parts of Speech
+        # Participle Verb Family (Aspect, Voice, Case, Gender, Number) Parts of Speech
+    "V": "Verb",
+    # Miscellaneous Parts of Speech    
+    "Heb": "Hebrew Word",
+    "Aram": "Aramaic Word",
+    "Indec": "Indeclinable",
 }
+
+ASPECT = {"P": "Present", "I": "Imperfect", "F": "Future",
+          "A": "Aorist", "R": "Perfect", "L": "Pluperfect"}
+MOODS = {"I": "Indicative", "M": "Imperative", "S": "Subjunctive",
+         "O": "Optative", "N": "Infinitive", "P": "Participle"}
+VOICES = {"A": "Active", "M": "Middle", "P": "Passive", "M/P": "Middle or Passive"}
+CASES = {"N": "Nominative", "G": "Genitive", "D": "Dative",
+         "A": "Accusative", "V": "Vocative"}
+GENDERS = {"M": "Masculine", "F": "Feminine", "N": "Neuter"}
+PERSONS = {"1": "1st", "2": "2nd", "3": "3rd"}
+NUMBERS = {"S": "Singular", "P": "Plural"}
+DEGREES = {"C": "Comparative", "S": "Superlative"}
+
+# Aspect + mood + voice, e.g. "AIA", "PPM/P", "PI" (no voice), "M" (mood only)
+VERB_FORM = re.compile(r"([PIFARL])?([IMSONP])(M/P|[AMP])?")
+
+# Case, gender, person, number. Gender and person are not always present,
+# e.g. "NMS", "A1P", "GF3S", "3S"
+INFLECTION = re.compile(r"([NGDAV])?([MFN])?([123])?([SP])")
 
 # Find the index of the column to split, either by name or by number
 def resolve_column(header, column, has_header):
@@ -37,182 +88,54 @@ def resolve_column(header, column, has_header):
         sys.exit(f"Column index {idx} out of range (0-{len(header) - 1}).")
     return idx
 
-# Determine the part of speech based on the parse value, building a first column for the output TSV
-def part_of_speech(value):
-    """Column 1: part of speech from the leading parse character(s)."""
-    # Extract the first three characters of the parse value to determine part of speech
-    try:
-        first = value[0]
-    except IndexError:
-        first = ""
-    try:
-        second = value[1]
-    except IndexError:
-        second = ""
-    try:
-        third = value[2]
-    except IndexError:
-        third = ""
+# Split one morphology code into all of its elements
+def parse_code(code):
+    """Return a dict of {column name: value}, or None if the code is not recognised.
 
-    # Check if the first character is in the POS_MAP and return the corresponding part of speech
-    if first in POS_MAP:
-        return POS_MAP[first]
-    
-    # If the first character is not in the POS_MAP, check for specific combinations of characters to determine part of speech
-    if first == "A":
-        if second == "r":
-            return "Article"
-        if third == "j":
-            return "Adjective"
-        if third == "v":
-            return "Adverb"
-    elif first == "P":
-        if second == "P":
-            return "Personal Pronoun"
-        if second == "r":
-            if third == "e":
-                return "Preposition"
-            elif third == "t":
-                return "Particle"
-    elif first == "R":
-        if third == "l":
-            return "Relative Pronoun"
-        elif third == "c":
-            return "Reciprocal Pronoun"
-        elif third == "f":
-            return "Reflexive Pronoun"
-    elif first == "I":
-        if second == "P":
-            return "Interrogative Pronoun"
-        elif second == "" or second == " ":
-            return "Interjection"
-    elif first == "" or first == " ":
-        return ""
-    return "Undefined Part of Speech in speech function"  # fallback if no part of speech is determined
+    Elements that do not apply to a word are left as empty strings.
 
-# Determine the case of the word based on the parse value
-def choose_case(value):
-    # Note: This function can be expanded to handle more complex parsing logic
-    # If the value is empty or None, return a default message
-    if not value:
-        return "No value provided"
-    
-    # Check for specific characters in the value to determine the case of the word
-    if "N" in value:
-        return "Nominative"
-    elif "A" in value:
-        return "Accusative"
-    elif "G" in value:
-        return "Genitive"
-    elif "D" in value:
-        return "Dative"
-    elif "V" in value:
-        return "Vocative"
-    return "Undefined Case"  # fallback if no case is determined
-
-# Determine the case of the word based on the parse value and part of speech building a second column for the output TSV
-def case(value):
-    """Column 2: Cases
-    - "N": Nominative
-    - "A": Accusative
-    - "G": Genitive
-    - "D": Dative
-    - "V": Vocative
+    Examples:
+        N-NFS      noun, nominative feminine singular
+        V-AIA-3S   verb, aorist indicative active, 3rd singular
+        V-PPM/P-GMP  verb, present participle middle/passive, genitive masculine plural
+        Adj-NMS-C  adjective, nominative masculine singular, comparative
     """
-    # "V-": "Verb", no case
-    # "V-*N*": "Infinitive", no case
-    # "V-*P*-" or "V-*P*/*-": "Participle", yes case 
-    
-    # "Adv": "Adverb", no case
-    # "Conj": "Conjunction" no case
-    # "Prep": "Preposition", no case
-    # "Prtcl": "Particle", no case
-            
-    # "N-": "Noun", yes case
-    # "Art-": "Article", yes case
-    # "Adj-": "Adjective", yes case# "DPro-": "Demonstrative Pronoun", yes case
-    # "PPro-": "PersonalPronoun", yes case
-    # "RelPro-": "Relative Pronoun", yes case
-    # "RecPro-": "Reciprocal Pronoun", yes case
-    # "RefPro-": "Reflexive Pronoun", yes case 
-    # "IPro-": "Interrogative Pronoun", yes case
-    # "DPro-": "Demonstrative Pronoun", yes case
-    # "I": "Interjection", no case - Note none in 1john
-    # "TODO" "Heb": "Hebrew Word", yes case - Note none in 1john
-    # "TODO" "Aram": "Aramaic Word", yes case - Note none in 1john
-   
-    # Extract necessary characters from the parse value to determine part of speech and case
-    try:
-        firstTwo = value[0:2]
-    except IndexError:
-        firstTwo = ""
-    try:
-        third = value[2]
-    except IndexError:
-        third = ""
-    try:
-        forth = value[3]
-    except IndexError:
-        forth = ""
-    try:
-        fifth = value[4]
-    except IndexError:
-        fifth = ""
-    try:
-        sixth = value[5]
-    except IndexError:
-        sixth = ""
-    try:
-        seventh = value[6]
-    except IndexError:
-        seventh = ""
-    try:
-        eighth = value[7]
-    except IndexError:
-        eighth = ""
-    try:
-        ninth = value[8]
-    except IndexError:
-        ninth = ""
-    
-    # Note: Interjection has no case and will not be processed by first two since morph tag is a single "I"
-    # if word is a conjunction, preposition, or particle, return empty string (no case)
-    if firstTwo == "Co" or firstTwo == "Pr":
-        return ""
-    # if word is a verb, check if it is a participle that has case and return the case
-    elif firstTwo == "V-":
-        if forth == "P":
-            if sixth == "-":
-                return choose_case(seventh)
-            else:
-                return choose_case(ninth)
-        else:
-            return ""
-    elif firstTwo == "Ad":
-        # if word is an adverb, return empty string (no case)
-        if third == "v":
-            return "" 
-        # if word is an adjective, return the case (yes case)  
-        elif third == "j":
-            return choose_case(fifth)
-    # if word is a noun, return the case (yes case)
-    elif firstTwo == "N-":
-        return choose_case(third)
-    # if word is an article, return the case (yes case)
-    elif firstTwo == "Ar":
-        return choose_case(fifth)
-    # if word is a demonstrative pronoun, relative pronoun, personal pronoun, or interrogative pronoun, return the case (yes case)
-    elif firstTwo == "DP":
-        return choose_case(sixth)
-    elif firstTwo == "Re":
-        return choose_case(eighth)
-    elif firstTwo == "PP":
-        return choose_case(sixth)
-    elif firstTwo == "IP":
-        return choose_case(sixth)
-    elif firstTwo == "" or firstTwo == "  ":
-        return ""
-    return "Undefined Part of Speech in Case function"  # fallback so a value is ALWAYS returned
+    result = dict.fromkeys(NEW_COLUMNS, "")
+    code = code.strip()
+    if not code:
+        return result
+
+    pos, *parts = code.split("-")
+    if pos not in POS_MAP:
+        return None
+    result["Part of Speech"] = POS_MAP[pos]
+
+    # Verbs have an extra segment for aspect, mood and voice
+    if pos == "V":
+        match = VERB_FORM.fullmatch(parts.pop(0)) if parts else None
+        if not match:
+            return None
+        aspect, mood, voice = match.groups()
+        result["Aspect"] = ASPECT.get(aspect, "")
+        result["Mood"] = MOODS[mood]
+        result["Voice"] = VOICES.get(voice, "")
+
+    # Adjectives and adverbs can end with a degree: -C or -S
+    if pos in ("Adj", "Adv") and parts and parts[-1] in DEGREES:
+        result["Degree"] = DEGREES[parts.pop()]
+
+    # Whatever is left is the case / gender / person / number segment
+    if parts:
+        match = INFLECTION.fullmatch(parts.pop(0))
+        if not match or parts:
+            return None
+        case, gender, person, number = match.groups()
+        result["Case"] = CASES.get(case, "")
+        result["Gender"] = GENDERS.get(gender, "")
+        result["Person"] = PERSONS.get(person, "")
+        result["Number"] = NUMBERS[number]
+
+    return result
 
 # Main function to parse arguments, read input TSV, process data, and write output TSV
 def main():
@@ -220,9 +143,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("input", help="Path to input TSV file")
-    parser.add_argument("-o", "--output", help="Output path (default: <input>_split.tsv)")
+    parser.add_argument("-o", "--output", help="Output path (default: <input>_new.tsv)")
     parser.add_argument("--no-header", action="store_true",
                         help="Input file has no header row")
+    parser.add_argument("-c", "--column", default=parse_column,
+                        help="Name or zero-based index of the column holding "
+                             "the codes (default: %(default)s)")
     args = parser.parse_args()
 
     # Determine output file path
@@ -245,20 +171,25 @@ def main():
     data = rows[1:] if has_header else rows
     
     # Resolve the index of the column to parse based on the header and column name 
-    col_idx = resolve_column(header, parse_column, has_header)
+    col_idx = resolve_column(header, args.column, has_header)
     
-    # Process each row to generate new columns based on the specified functions
+    # Process each row, splitting its code into the new columns
     new_cols = []
-    for row in data:
-        # Get the content from the chosen column and pass it to the new column functions 
-        try:  
+    unknown = Counter()  # codes that could not be parsed, with how often each occurs
+    for line_number, row in enumerate(data, start=2 if has_header else 1):
+        try:
             value = row[col_idx]
         except IndexError:
-            print(f"Warning: Row {row} does not have column index {col_idx}. Using empty string.")
+            print(f"Warning: line {line_number} has no column {col_idx}. Using empty string.",
+                  file=sys.stderr)
             value = ""
-            
-        # Add two new columns: part of speech and Place holder second by calling the respective functions
-        new_cols.append([part_of_speech(value), case(value)])
+
+        parsed = parse_code(value)
+        if parsed is None:
+            unknown[value] += 1
+            parsed = dict.fromkeys(NEW_COLUMNS, "")
+            parsed["Part of Speech"] = "UNKNOWN"
+        new_cols.append([parsed[name] for name in NEW_COLUMNS])
 
     # Write the output TSV with the new columns added to each row
     with open(output, "w", newline="", encoding="utf-8") as f:
@@ -267,15 +198,16 @@ def main():
 
         # Write header row with new column names if input has a header
         if has_header:
-            writer.writerow(header + ["Part of Speech", "Case"])
+            writer.writerow(header + NEW_COLUMNS)
 
         # Write each row with its new columns
         for row, new in zip(data, new_cols):
             writer.writerow(row + new)
 
-    print(f"Wrote {len(data)} rows with {len(new_cols[0]) if new_cols else 0} new columns to {output}")  
+    print(f"Wrote {len(data)} rows with {len(NEW_COLUMNS)} new columns to {output}")
+    for code, count in unknown.most_common():
+        print(f"Warning: unrecognised code {code!r} on {count} row(s)", file=sys.stderr)
 
 # Run the main function if this script is executed directly
 if __name__ == "__main__":
     main()
- 
