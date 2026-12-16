@@ -24,53 +24,91 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 
 #let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
 
+//TODO: Finish adding in full parts of speech codes
+//TODO: Add in display for infinitives and participals and finite verbs (mood based)
 //TODO: figure out specific vocab add in
-// build simple vocab table with greek word, and lexicon code. use the code to know if we should display it or not
-/*1. Auto gen glosses and wordlist filter for Greek
+//TODO: build simple vocab table with greek word, and lexicon code. use the code to know if we should display it or not
+//TODO: figure out greek puncuation
+//TODO: figure out verb stuff
+//TODO: figure auto gen glossary for vocab lists
+/*
 - make a basic list using lexicon and 1john 50 
 - load and filter in words from list 
 - regularize Greek ids in bsb table 
 - start cleaning script for bsb table to do it 
+3. rebuild display logic to use regex so that things are as consistent as possible
 
-2. Format chapters and verses 
-- move ids in bsb table using the clean up script
-- also make sure in Greek order 
-- read verse ids in typst and display 
+Case Colors 
+Orange nectarine 🍑 - nominative - orange #FF9030
+Red apple 🍎 - accusative - red #FF4136
+Green grass 🌱- genitive - dark green #3E9971
+Dark Blue 🌊 - dative - dark blue #2D8CDF
+Violet Purple 🪻 - vocative - light purple - #B925CE
+
+Aspect Colors 
+Yellow/golden - e8b904
+Dark Brown - 74482a
+Light brown/tan - a17e61
+Light blue - 8bcef7
+Dark Grey 
+Pink 
+Dark Purple - 540CB8
+Dark green 
 */
-//TODO: figureout display verse numbering
-//TODO: figure out greek puncuation
-//TODO: figure out verb stuff
-//TODO: figure auto glossary for vocab lists
 
 // Use to check header titles: Access row 0, column 1 
-//#data.at(0).at(10)
-
-
+//#data.at(0).at(31)
 
 // Needed Columns from TSV file
-#let engCol = 21//24
-#let greCol = 4
-#let speechCol = 23//26
-#let caseCol = 24//27
-#let engPuncCol = 22//25
 #let verseid = 10
+#let greCol = 4
+
+#let engCol = 21
+#let engPuncCol = 22
+
+#let speechCol = 23
+#let caseCol = 24
+#let gendCol = 25
+#let numCol = 26
+#let persCol = 27
+#let aspectCol = 28
+#let moodCol = 29
+#let voiceCol = 30
+#let degCol = 31 
+
+
 
 // Toggle parts of speech "Greek" or "English"
-#let conj = "Greek"
-#let adve = "English"
-#let prep = "Greek"
-#let arti = "Greek"
-#let adje = "English"
-#let PPro = "Greek"
-#let DPro = "English"
-#let IPro = "English"
-#let RelPro = "English"
-#let RecPro = "English"
-#let RefPro = "English"
-#let part = "Greek"
-#let inte = "English"
+  // Helper Family (Uninflected) Parts of Speech
+#let adve = "English" // Adverb
+#let conj = "Greek" // Conjuction
+#let part = "Greek" // Particle
+#let prep = "Greek" // Preposition
+#let inte = "English" // Interjection
+// #let intPart = "Greek" // Interrogative Particle
+    
+  // Noun Family (Case, Gender, Number) Parts of Speech
+#let arti = "Greek" // Article
+#let adje = "English" // Adjective
+#let DPro = "English" // Demonstrative Pronoun
+#let IPro = "English" // Interrogative/Indefinite Pronoun
+#let noun = "English" // Noun
+#let RecPro = "English" // Reciprocal Pronoun
+#let RelPro = "English" // Relative Pronoun
+    
+  // Noun Family B (Case, Gender, Number, Person) Parts of Speech
+#let PPro = "Greek" //Personal Pronoun
+#let RefPro = "English" //Reflexive Pronoun
+
+  // Finite Verb Family (Aspect, Mood, Voice, Number, Person) Parts of Speech
+        // Infinite Verb Family (Aspect, Voice) Parts of Speech
+        // Participle Verb Family (Aspect, Voice, Case, Gender, Number) Parts of Speech
 #let verb = "English"
-#let noun = "English"
+  // Miscellaneous Parts of Speech    
+// #let heb = "Greek" // Hebrew Word
+// #let aram = "Greek" // Aramaic Word
+// #let indec = "Greek" // Indeclinable
+
 
 #let langSettings = (conj:conj, adve:adve, prep:prep, arti:arti, adje:adje, PPro:PPro, DPro:DPro, IPro:IPro, RelPro:RelPro, RecPro:RecPro, RefPro:RefPro, part:part, inte:inte, verb:verb, noun:noun)
 
