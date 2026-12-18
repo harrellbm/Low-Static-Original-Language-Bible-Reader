@@ -23,8 +23,12 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 #set text(size: 16pt, font: ("Noto Serif","Noto Sans", "PT Serif"))
 
 #let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
+#let vocab = csv("../TBESG_Resources/greek_top50.tsv", delimiter: "\t")
 
-//TODO: Finish adding in full parts of speech codes
+//TODO: add vocab toggle option from TSV
+// add aspect colors
+// use flexoki color palett
+//TODO: split out Help levels so that an individual part of speech gets more specific and harder going down the levels. Verb -> Main Verb Types -> Mood/Infinative/Participal  
 //TODO: Add in display for infinitives and participals and finite verbs (mood based)
 //TODO: figure out specific vocab add in
 //TODO: build simple vocab table with greek word, and lexicon code. use the code to know if we should display it or not
@@ -57,10 +61,12 @@ Dark green
 */
 
 // Use to check header titles: Access row 0, column 1 
-//#data.at(0).at(31)
+//#data.at(0).at(9)
+//#vocab.at(0).at(2)
 
-// Needed Columns from TSV file
+// Data Columns Needed from TSV file
 #let verseid = 10
+#let strongid = 9
 #let greCol = 4
 
 #let engCol = 21
@@ -77,102 +83,120 @@ Dark green
 #let degCol = 31 
 
 
+// Vocab Columns needed from TSV file
+#let vocabStrCol = 2
 
 // Toggle parts of speech "Greek" or "English"
+#let langSettings = (
   // Helper Family (Uninflected) Parts of Speech
-#let adve = "English" // Adverb
-#let conj = "Greek" // Conjuction
-#let part = "Greek" // Particle
-#let prep = "Greek" // Preposition
-#let inte = "English" // Interjection
-// #let intPart = "Greek" // Interrogative Particle
-    
+  "Adverb": "English", // Adverb
+  "Conjunction": "Greek", // Conjuction
+  "Particle": "Greek", // Particle
+  "Preposition": "Greek", // Preposition
+  "Interjection": "English", // Interjection
+  "Interrogative Particle": "English", // Interrogative Particle
+
   // Noun Family (Case, Gender, Number) Parts of Speech
-#let arti = "Greek" // Article
-#let adje = "English" // Adjective
-#let DPro = "English" // Demonstrative Pronoun
-#let IPro = "English" // Interrogative/Indefinite Pronoun
-#let noun = "English" // Noun
-#let RecPro = "English" // Reciprocal Pronoun
-#let RelPro = "English" // Relative Pronoun
-    
+  "Article": "Greek", // Article
+  "Adjective": "English", // Adjective
+  "Demonstrative Pronoun": "English", // Demonstrative Pronoun
+  "Interrogative/Indefinite Pronoun": "English", // Interrogative/Indefinite Pronoun
+  "Noun": "English", // Noun
+  "Reciprocal Pronoun": "English", // Reciprocal Pronoun
+  "Relative Pronoun": "English", // Relative Pronoun
+
   // Noun Family B (Case, Gender, Number, Person) Parts of Speech
-#let PPro = "Greek" //Personal Pronoun
-#let RefPro = "English" //Reflexive Pronoun
+  "Personal Pronoun": "English", //Personal Pronoun
+  "Reflexive Pronoun": "English", //Reflexive Pronoun
 
   // Finite Verb Family (Aspect, Mood, Voice, Number, Person) Parts of Speech
         // Infinite Verb Family (Aspect, Voice) Parts of Speech
         // Participle Verb Family (Aspect, Voice, Case, Gender, Number) Parts of Speech
-#let verb = "English"
+  "Verb": "English",
+  
   // Miscellaneous Parts of Speech    
-// #let heb = "Greek" // Hebrew Word
-// #let aram = "Greek" // Aramaic Word
-// #let indec = "Greek" // Indeclinable
-
-
-#let langSettings = (conj:conj, adve:adve, prep:prep, arti:arti, adje:adje, PPro:PPro, DPro:DPro, IPro:IPro, RelPro:RelPro, RecPro:RecPro, RefPro:RefPro, part:part, inte:inte, verb:verb, noun:noun)
+  "Hebrew Word": "English", // Hebrew Word
+  "Indeclinable": "English", // Indeclinable
+)
 
 // Toggle if help words are displayed or not
-#let conj = false
-#let adve = true
-#let prep = false
-#let arti = false
-#let adje = true
-#let PPro = false
-#let DPro = true
-#let IPro = true
-#let RelPro = true
-#let RecPro = true
-#let RefPro = true
-#let part = true
-#let inte = true
-#let verb = true
-#let noun = true
+#let helpSettings = (
+  // Helper Family (Uninflected) Parts of Speech
+  "Adverb": true, // Adverb
+  "Conjunction": false, // Conjuction
+  "Particle": true, // Particle
+  "Preposition": false, // Preposition
+  "Interjection": true, // Interjection
+  "Interrogative Particle": true, // Interrogative Particle
 
-#let helpSettings = (conj:conj, adve:adve, prep:prep, arti:arti, adje:adje, PPro:PPro, DPro:DPro, IPro:IPro, RelPro:RelPro, RecPro:RecPro, RefPro:RefPro, part:part, inte:inte, verb:verb, noun:noun)
+  // Noun Family (Case, Gender, Number) Parts of Speech
+   "Article": false, // Article
+  "Adjective": true, // Adjective
+  "Demonstrative Pronoun": true, // Demonstrative Pronoun
+  "Interrogative/Indefinite Pronoun": true, // Interrogative/Indefinite Pronoun
+  "Noun": true, // Noun
+  "Reciprocal Pronoun": true, // Reciprocal Pronoun
+  "Relative Pronoun": true, // Relative Pronoun
 
-/*
-## Legend
-NAV-DoG - Image of a sailor dog
-- Nominative - Red
-- Accusative - Blue
-- Vocative - Green
-- Dative - Orange
-- Genitive - Purple
+  // Noun Family B (Case, Gender, Number, Person) Parts of Speech
+   "Personal Pronoun": true, //Personal Pronoun
+  "Reflexive Pronoun": true, //Reflexive Pronoun
 
-- Underline all English words that group together
-- Only colors in the text to start working on memorizing which case goes with which color. We will build on that in the future.
-*/
-// Colors to help identify word cases
-#let case_colors = (
-  nomi:orange,
-  accu:red,
-  geni:olive,
-  dati:blue,
-  voca:purple,
-  regu:black
+  // Finite Verb Family (Aspect, Mood, Voice, Number, Person) Parts of Speech
+        // Infinite Verb Family (Aspect, Voice) Parts of Speech
+        // Participle Verb Family (Aspect, Voice, Case, Gender, Number) Parts of Speech
+   "Verb": true,
+  
+  // Miscellaneous Parts of Speech    
+  "Hebrew Word": true, // Hebrew Word
+  "Indeclinable": true, // Indeclinable
+)
+
+// Colors to help identify a word's case (nouns) or aspect (verbs)
+#let text_colors = (
+   "regular":rgb("100f0f"), // Regular Black - Flexoki black
+   
+  // Case Colors
+  "Nominative":rgb("#ec8b49"), // Nominative - Orange - Flexoki orange-300 ec8b49
+  "Accusative":rgb("#af3029"), // Accusative - Red - Flexoki red-600
+  "Genitive": rgb("#3f8c68"),//olive, // Genintive - Green - custom color #3f8c68
+  "Dative":rgb("#1a4f8c"), // Dative - Dark Blue - Flexoki blue-700
+  "Vocative":rgb("#790f8a"), // Vocative - Purple - custom color #790f8a
+
+
+  // Aspect/Tense Colors 
+  
 )
 
 // Printed legend on top of page
-#let colorLegend = [
-  Color Legend: #text(fill:case_colors.nomi)[Nominative] #text(fill:case_colors.accu)[Accusative] #text(fill:case_colors.geni)[Genitive] #text(fill:case_colors.dati)[Dative] #text(fill:case_colors.voca)[Vocative]
+#let caseColorLegend = [
+  Case Color Legend: 
+  #text(fill:text_colors.at("Nominative"))[Nominative] 
+  #text(fill:text_colors.at("Accusative"))[Accusative] 
+  #text(fill:text_colors.at("Genitive"))[Genitive] 
+  #text(fill:text_colors.at("Dative"))[Dative] 
+  #text(fill:text_colors.at("Vocative"))[Vocative]
 ]
 
+#let aspectColorLegend = [
+  Aspect Color Legend: 
+  #text(fill:text_colors.at("Nominative"))[] 
+  #text(fill:text_colors.at("Accusative"))[] 
+  #text(fill:text_colors.at("Genitive"))[] 
+  #text(fill:text_colors.at("Dative"))[] 
+  #text(fill:text_colors.at("Vocative"))[]
+]
+
+
+#let color_pick(color) = case-colors.at(color, default: text_colors.regu)
 //Choose the color for word by Case
-#let case_color_pick(color) = {
+#let color_pick(color) = {
   let tint
-  if color == "Nominative" {
-    tint = case_colors.nomi
-  } else if color == "Accusative" {
-    tint = case_colors.accu
-  } else if color == "Genitive" {
-    tint = case_colors.geni
-  } else if color == "Dative" {
-    tint = case_colors.dati
-  } else if color == "Vocative" {
-    tint = case_colors.voca
-  } else {
-    tint = case_colors.regu
+  if color != "" {
+    tint = text_colors.at(color)
+  }
+  if tint == none {
+    tint = text_colors.at("regular")
   }
   return tint
 }
@@ -193,74 +217,83 @@ text(size: 0.8em,
     grid.cell([*Help*]),
     
         grid.cell([Adverbs]),
-    grid.cell(langSettings.adve), 
-    grid.cell(if helpSettings.adve [Yes] else [No]),
+    grid.cell(langSettings.at("Adverb")), 
+    grid.cell(if helpSettings.at("Adverb") [Yes] else [No]),
     
       grid.cell([Conjunctions]),
-    grid.cell(langSettings.conj),
-    grid.cell(if helpSettings.conj [Yes] else [No]),
+    grid.cell(langSettings.at("Conjunction")),
+    grid.cell(if helpSettings.at("Conjunction") [Yes] else [No]),
+
+          grid.cell([Particle]),
+    grid.cell(langSettings.at("Particle")),
+    grid.cell(if helpSettings.at("Particle") [Yes] else [No]),
+          grid.cell([Prepositions]),
+    grid.cell(langSettings.at("Preposition")),
+    grid.cell(if helpSettings.at("Preposition") [Yes] else [No]),
     
       grid.cell([Interjections]),
-    grid.cell(langSettings.inte),
-    grid.cell(if helpSettings.inte [Yes] else [No]),
+    grid.cell(langSettings.at("Interjection")),
+    grid.cell(if helpSettings.at("Interjection") [Yes] else [No]),
   
-        grid.cell([Particles]),
-    grid.cell(langSettings.part),
-    grid.cell(if helpSettings.part [Yes] else [No]),
-    
-      grid.cell([Prepositions]),
-    grid.cell(langSettings.prep),
-    grid.cell(if helpSettings.prep [Yes] else [No]),
+        grid.cell([Interrogative Particle]),
+    grid.cell(langSettings.at("Interrogative Particle")),
+    grid.cell(if helpSettings.at("Interrogative Particle") [Yes] else [No]),
   )
-   #v(1em)
+  #v(0em)
   #grid(
     columns: (1fr, 1fr, 1fr),
     align: center,
     stroke: rgb(10,10,10),
-    rows: (1.4em),
+    rows: (),
     inset: 0.4em,
-    grid.cell(colspan: 3, [*Noun Family* (Case Based)]),
+    grid.cell(colspan: 3, [*Noun Family* (Case, Gender, Number Based)]),
     grid.cell([*Part of Speech*]),
     grid.cell([*Language*]),
     grid.cell([*Help*]),
     
       grid.cell([Article]),
-    grid.cell(langSettings.arti),
-    grid.cell(if helpSettings.arti [Yes] else [No]),
+    grid.cell(langSettings.at("Article")),
+    grid.cell(if helpSettings.at("Article") [Yes] else [No]),
     
-      grid.cell([Adjective]),
-    grid.cell(langSettings.adje),
-    grid.cell(if helpSettings.adje [Yes] else [No]),
-    
-      grid.cell([Personal Pronouns]),
-    grid.cell(langSettings.PPro),
-    grid.cell(if helpSettings.PPro [Yes] else [No]),
+      grid.cell([Adjectives]),
+    grid.cell(langSettings.at("Adjective")),
+    grid.cell(if helpSettings.at("Adjective") [Yes] else [No]),
     
       grid.cell([Demonstrative Pronouns]),
-    grid.cell(langSettings.DPro),
-    grid.cell(if helpSettings.DPro [Yes] else [No]),
+    grid.cell(langSettings.at("Demonstrative Pronoun")),
+    grid.cell(if helpSettings.at("Demonstrative Pronoun") [Yes] else [No]),
     
-      grid.cell([Interrogative Pronouns]),
-    grid.cell(langSettings.IPro),
-    grid.cell(if helpSettings.IPro [Yes] else [No]),
-  
+      grid.cell([Interrogative/Indefinite Pronouns]),
+    grid.cell(langSettings.at("Interrogative/Indefinite Pronoun")),
+    grid.cell(if helpSettings.at("Interrogative/Indefinite Pronoun") [Yes] else [No]),  
+
+      grid.cell([Nouns]),
+    grid.cell(langSettings.at("Noun")),
+    grid.cell(if helpSettings.at("Noun") [Yes] else [No]),
+      
         grid.cell([Reciprocal Pronouns]),
-    grid.cell(langSettings.RecPro),
-    grid.cell(if helpSettings.RecPro [Yes] else [No]),
+    grid.cell(langSettings.at("Reciprocal Pronoun")),
+    grid.cell(if helpSettings.at("Reciprocal Pronoun") [Yes] else [No]),
     
       grid.cell([Relative Pronouns]),
-    grid.cell(langSettings.RelPro),
-    grid.cell(if helpSettings.RelPro [Yes] else [No]),
+    grid.cell(langSettings.at("Relative Pronoun")),
+    grid.cell(if helpSettings.at("Relative Pronoun") [Yes] else [No]),
     
+    grid.cell(colspan: 3, [*Noun Family* (Case, Gender, Number, Person Based)]),
+    grid.cell([*Part of Speech*]),
+    grid.cell([*Language*]),
+    grid.cell([*Help*]),
+    
+      grid.cell([Personal Pronouns]),
+    grid.cell(langSettings.at("Personal Pronoun")),
+    grid.cell(if helpSettings.at("Personal Pronoun") [Yes] else [No]),
+
       grid.cell([Reflexive Pronouns]),
-    grid.cell(langSettings.RefPro),
-    grid.cell(if helpSettings.RefPro [Yes] else [No]),
-  
-        grid.cell([Noun]),
-    grid.cell(langSettings.noun),
-    grid.cell(if helpSettings.noun [Yes] else [No]),
+    grid.cell(langSettings.at("Reflexive Pronoun")),
+    grid.cell(if helpSettings.at("Reflexive Pronoun") [Yes] else [No]),
+
   )
-  #v(1em)
+  #v(0em)
   #grid(
     columns: (1fr, 1fr, 1fr),
     align: center,
@@ -272,21 +305,33 @@ text(size: 0.8em,
     grid.cell([*Language*]),
     grid.cell([*Help*]),
     
-        grid.cell([Verb]),
-    grid.cell(langSettings.verb),
-    grid.cell(if helpSettings.verb [Yes] else [No]),
+        grid.cell([Verbs]),
+    grid.cell(langSettings.at("Verb")),
+    grid.cell(if helpSettings.at("Verb") [Yes] else [No]),
     // Decide how to handle Participles and Infinatives later
+
+    grid.cell(colspan: 3, [*Miscellaneous*]),
+    grid.cell([*Part of Speech*]),
+    grid.cell([*Language*]),
+    grid.cell([*Help*]),
+    
+      grid.cell([Hebrew Word]),
+    grid.cell(langSettings.at("Hebrew Word")),
+    grid.cell(if helpSettings.at("Hebrew Word") [Yes] else [No]), 
+      grid.cell([Indeclinable]),
+    grid.cell(langSettings.at("Indeclinable")),
+    grid.cell(if helpSettings.at("Indeclinable") [Yes] else [No]),
     )
   ])
 }
 
 // format pairs of words staking main word on top of help word
 #let text_pair(word, subword, color, punc, under, help, verse) = {
-  let tint = case_color_pick(color)
+  let tint = color_pick(color)
   let styledWord 
   let helpWord = ""
 
-  // Check if word is english and underline if it is
+  // Check if word is english and underline if it is so that all english words that come from a single greek word stay together visually
   if under == true {
     styledWord = underline[#word#punc]
   } else {
@@ -315,115 +360,65 @@ text(size: 0.8em,
 #let case = data.slice(1).map(row=> row.at(caseCol))
 #let punc = data.slice(1).map(row=> row.at(engPuncCol)) 
 #let verse = data.slice(1).map(row=> row.at(verseid)) 
+#let strongs = data.slice(1).map(row=> row.at(strongid)) 
 
 // Pair English text, Greek text, Part of speech, Case, and English Puncuation columns
-#let pair = engWords.zip(greWords, speech, case, punc, verse)
+#let pair = engWords.zip(greWords, speech, case, punc, verse, strongs)
+
+// Load list of vocab words that can be toggled individually according to the TSV file
+#let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol)) 
+
 
 #align(center)[#text(size:2em, strong(sym.maltese + " " + sym.dash.wave + " " + title + " " + sym.dash.wave + " " + sym.maltese))]
-#v(-0em)
+#v(-1.5em)
 #layer_chart(langSettings)
+#v(0em)
+#caseColorLegend
 #v(0.5em)
-#colorLegend
+#aspectColorLegend
 #v(0.8em)
 #pagebreak()
 
 // Display as paragraphs and space for commas and periods
 #let lines = () 
-#for (engWord, greWord, speech, case, punc, verse) in pair {
+#for (engWord, greWord, speech, case, punc, verse, strongs) in pair {
   let word = engWord
   let under = true
-  let help = true
+  let help = false
   let id = ""
 
+  //Don't print anything for empty r
+  if word == "" or word == " "{
+    continue
+  } 
+  
   // Check to see if we have a verse id at this word or not
   if verse != "" {
     id = verse
   }
 
-  // Check if we displaying the help word or not
-  if speech == "Conjunction" {
-    help = helpSettings.conj
-  } else if speech == "Adverb" {
-    help = helpSettings.adve
-  } else if speech == "Preposition" { 
-    help = helpSettings.prep
-  } else if speech == "Article" {
-    help = helpSettings.arti
-  } else if speech == "Adjective" {
-    help = helpSettings.adje
-  } else if speech == "Personal Pronoun" {
-    help = helpSettings.PPro
-  } else if speech == "Demonstrative Pronoun" { 
-    help = helpSettings.DPro
-  } else if speech == "Interrogative Pronoun" {
-    help = helpSettings.IPro
-  } else if speech == "Relative Pronoun" {
-    help = helpSettings.RelPro
-  } else if speech == "Reciprocal Pronoun" {
-    help = helpSettings.RecPro
-  } else if speech == "Reflexive Pronoun" {
-    help = helpSettings.RefPro
-  } else if speech == "Verb" {
-    help = helpSettings.verb
-  }  else if speech == "Particle" {
-    help = helpSettings.part
-  } else if speech == "Interjection" {
-    help = helpSettings.inte
-  } else if speech == "Noun" {
-    help = helpSettings.noun
+  // Check if Part of Speech is defined
+  if speech != ""{
+    // Check if we displaying the help word or not
+    if helpSettings.at(speech) == true {
+      help = true
+    } 
+    // Check if we are using the greek word for this part of speech. If so do not underline it
+    if langSettings.at(speech) == "Greek"{
+      word = greWord
+      under = false
+    } 
   }
 
-  // Check if we are using the greek word and if so do not underline it
-  if speech == "Conjunction" and langSettings.conj == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Adverb" and langSettings.adve == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Preposition" and langSettings.prep == "Greek"{ 
-    word = greWord
-    under = false
-  } else if speech == "Article" and langSettings.arti == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Adjective" and langSettings.adje == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Personal Pronoun" and langSettings.PPro == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Demonstrative Pronoun" and langSettings.DPro == "Greek"{ 
-    word = greWord
-    under = false
-  } else if speech == "Interrogative Pronoun" and langSettings.IPro == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Relative Pronoun" and langSettings.RelPro == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Reciprocal Pronoun" and langSettings.RecPro == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Reflexive Pronoun" and langSettings.RefPro == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Verb" and langSettings.verb == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Particle" and langSettings.part == "Greek"{
-    word = greWord
-    under = false
-  } else if speech == "Interjection" and langSettings.inte == "Greek" {
-    word = greWord
-    under = false
-  } else if speech == "Noun" and langSettings.noun == "Greek" {
-    word = greWord
-    under = false
+  if strongs != "" {
+    if vocabList.contains(strongs) {
+      word = greWord
+      under = false
+    }
   }
-
-  if word == "" or word == " "{
-    //Don't print anything for empty rows
-  } else if id != "" {
+  
+  if id != "" {
+    // Display the start of a verse 
     lines.push([#v(0.5em)])
     //lines.push([#v(0.5em)])
     lines.push([#text(baseline: -1em)[*#verse.slice(verseslice)*]])
@@ -435,6 +430,7 @@ text(size: 0.8em,
     // Add new line at the end of a sentince
     lines.push(text_pair(word, speech, case, punc, under, help, id))
     lines.push([#v(0.25em)])
+    
   } else {
     // Regular word spacing 
     lines.push(text_pair(word, speech, case, punc, under, help, id))
