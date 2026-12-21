@@ -162,24 +162,23 @@ Dark green
 
 // Colors to help identify a word's case (nouns) or aspect (verbs)
 #let text_colors = (
-   "regular":rgb("100f0f"), // Regular Black - Flexoki black
+  "regular":rgb("100f0f"), // Regular Black - Flexoki black
    
   // Case Colors
   "Nominative":rgb("#ec8b49"), // Nominative - Orange - Flexoki orange-300 ec8b49
   "Accusative":rgb("#af3029"), // Accusative - Red - Flexoki red-600
   "Genitive": rgb("#3f8c68"), // Genintive - Green - custom color #3f8c68
   "Dative":rgb("#1a4f8c"), // Dative - Dark Blue - Flexoki blue-700
-  "Vocative":rgb("#790f8a"), // Vocative - Purple - custom color #790f8a
+  "Vocative":rgb("#650275"), // Vocative - Purple - custom color #790f8a
 
 
   // Aspect/Tense Colors 
-  "Present":rgb("#a02f6f"), // Present - Pink - Flexoki magenta-600
+  "Present":rgb("#bf3483"), // Present - Pink - Flexoki magenta-600
   "Imperfect":rgb("#2b78d1"), // Imperfect - Light Blue - custom light blue off flexoki blue-700
   "Future":rgb("#799c53"), // Future - Light Green 799c53
   "Aorist": rgb("#693501"),// Aorist - Brown custom color 693501
   "Perfect":rgb("#ad8301"), // Perfect - Gold - Flexoki yellow-600
   "Pluperfect":rgb("#61605c"), // Pluperfect - Silver - Flexoki base-600
-  
 )
 
 // Printed legend on top of page
