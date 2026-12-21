@@ -18,15 +18,15 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 #show heading.where(level: 3): set align(left)
 
 // Local fonts
-#set text(size: 16pt, font: ("gentium", "arial"))
+//#set text(size: 16pt, font: ("gentium", "arial"))
 // Typst app fonts
 #set text(size: 16pt, font: ("Noto Serif","Noto Sans", "PT Serif"))
 
-// #let data = csv("1_John_Morph.tsv", delimiter: "\t")
-// #let vocab = csv("brenden_gre_words.tsv", delimiter: "\t")
+//#let data = csv("1_John_Morph.tsv", delimiter: "\t")
+//#let vocab = csv("brenden_gre_words.tsv", delimiter: "\t")
+
 #let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
 #let vocab = csv("../TBESG_Resources/brenden_gre_words.tsv", delimiter: "\t")
-
 
 //TODO: add vocab toggle option from TSV
 // add aspect colors
@@ -387,24 +387,12 @@ text(size: 0.8em,
 #let filteredVocab = vocabPair.filter(((num, label)) => label != "false")
 
 
-#align(center)[#text(size:2em, strong(sym.maltese + " " + sym.dash.wave + " " + title + " " + sym.dash.wave + " " + sym.maltese))]
-#v(-1.5em)
-#layer_chart(langSettings)
-#v(0em)
-#if caseColor == true [
-  #caseColorLegend \
-]
-#if aspectTenseColor == true [
-  #aspectColorLegend \
-]
-#if vocabList.len() > 0 and vocabInclude == true [
-  Vocab Count: #filteredVocab.len()
-]
-#v(0.8em)
-#pagebreak()
+
 
 // Display as paragraphs and space for commas and periods
 #let lines = () 
+#let vocabCount = filteredVocab.len()
+#let extraVocab = ()
 #for (engWord, greWord, speech, case, aspectTense, punc, verse, strongs) in wordPair {
   let word = engWord
   let under = true
@@ -431,17 +419,22 @@ text(size: 0.8em,
     if langSettings.at(speech) == "Greek"{
       word = greWord
       under = false
-    } 
-  }
-  
-  // Check if we are including a vocab list override
-  if strongs != "" and vocabInclude == true {
+      // Count additional vocab that is not coming off of our vocabulary list
+      if filteredVocab.any(item => item.contains(strongs)) != true and  extraVocab.contains(strongs) != true {
+        vocabCount = vocabCount + 1
+        extraVocab.push(strongs)
+      }
+    }  else if vocabInclude == true {
+    // Check if we are including a vocab list override
     // if we are see if this word is on the list and override it to greek
     if filteredVocab.any(item => item.contains(strongs)) {
       word = greWord
       under = false
     }
   }
+  }
+  
+
   
   if id != "" {
     // Display the start of a verse 
@@ -461,7 +454,23 @@ text(size: 0.8em,
     // Regular word spacing 
     lines.push(text_pair(word, speech, case, aspectTense, punc, under, help, id))
   }
-}
+} 
+
+#align(center)[#text(size:2em, strong(sym.maltese + " " + sym.dash.wave + " " + title + " " + sym.dash.wave + " " + sym.maltese))]
+#v(-1.5em)
+#layer_chart(langSettings)
+#v(0em)
+#if caseColor == true [
+  #caseColorLegend \
+]
+#if aspectTenseColor == true [
+  #aspectColorLegend \
+]
+#if vocabList.len() > 0 and vocabInclude == true [
+  Vocab Count: #vocabCount
+]
+#v(0.8em)
+#pagebreak()
 
 // Render the paragraphs
 #lines.join()
