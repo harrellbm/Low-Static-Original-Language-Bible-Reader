@@ -18,12 +18,15 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 #show heading.where(level: 3): set align(left)
 
 // Local fonts
-//#set text(size: 16pt, font: ("gentium", "arial"))
+#set text(size: 16pt, font: ("gentium", "arial"))
 // Typst app fonts
 #set text(size: 16pt, font: ("Noto Serif","Noto Sans", "PT Serif"))
 
+// #let data = csv("1_John_Morph.tsv", delimiter: "\t")
+// #let vocab = csv("brenden_gre_words.tsv", delimiter: "\t")
 #let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
-#let vocab = csv("../TBESG_Resources/greek_top50.tsv", delimiter: "\t")
+#let vocab = csv("../TBESG_Resources/brenden_gre_words.tsv", delimiter: "\t")
+
 
 //TODO: add vocab toggle option from TSV
 // add aspect colors
@@ -61,8 +64,8 @@ Dark green
 */
 
 // Use to check header titles: Access row 0, column 1 
-//#data.at(0).at(9)
-//#vocab.at(0).at(2)
+//#data.at(0).at(28)
+//#vocab.at(0).at(6)
 
 // Data Columns Needed from TSV file
 #let verseid = 10
@@ -77,7 +80,7 @@ Dark green
 #let gendCol = 25
 #let numCol = 26
 #let persCol = 27
-#let aspectCol = 28
+#let aspectTenseCol = 28
 #let moodCol = 29
 #let voiceCol = 30
 #let degCol = 31 
@@ -85,6 +88,11 @@ Dark green
 
 // Vocab Columns needed from TSV file
 #let vocabStrCol = 2
+#let vocabIncludeCol = 6
+
+#let caseColor = true 
+#let aspectTenseColor = true 
+#let vocabInclude = true
 
 // Toggle parts of speech "Greek" or "English"
 #let langSettings = (
@@ -159,47 +167,43 @@ Dark green
   // Case Colors
   "Nominative":rgb("#ec8b49"), // Nominative - Orange - Flexoki orange-300 ec8b49
   "Accusative":rgb("#af3029"), // Accusative - Red - Flexoki red-600
-  "Genitive": rgb("#3f8c68"),//olive, // Genintive - Green - custom color #3f8c68
+  "Genitive": rgb("#3f8c68"), // Genintive - Green - custom color #3f8c68
   "Dative":rgb("#1a4f8c"), // Dative - Dark Blue - Flexoki blue-700
   "Vocative":rgb("#790f8a"), // Vocative - Purple - custom color #790f8a
 
 
   // Aspect/Tense Colors 
+  "Present":rgb("#a02f6f"), // Present - Pink - Flexoki magenta-600
+  "Imperfect":rgb("#2b78d1"), // Imperfect - Light Blue - custom light blue off flexoki blue-700
+  "Future":rgb("#799c53"), // Future - Light Green 799c53
+  "Aorist": rgb("#693501"),// Aorist - Brown custom color 693501
+  "Perfect":rgb("#ad8301"), // Perfect - Gold - Flexoki yellow-600
+  "Pluperfect":rgb("#61605c"), // Pluperfect - Silver - Flexoki base-600
   
 )
 
 // Printed legend on top of page
 #let caseColorLegend = [
   Case Color Legend: 
-  #text(fill:text_colors.at("Nominative"))[Nominative] 
-  #text(fill:text_colors.at("Accusative"))[Accusative] 
-  #text(fill:text_colors.at("Genitive"))[Genitive] 
-  #text(fill:text_colors.at("Dative"))[Dative] 
-  #text(fill:text_colors.at("Vocative"))[Vocative]
+  #text(size:0.9em, fill:text_colors.at("Nominative"))[Nominative] 
+  #text(size:0.9em, fill:text_colors.at("Accusative"))[Accusative] 
+  #text(size:0.9em, fill:text_colors.at("Genitive"))[Genitive] 
+  #text(size:0.9em, fill:text_colors.at("Dative"))[Dative] 
+  #text(size:0.9em, fill:text_colors.at("Vocative"))[Vocative]
 ]
 
 #let aspectColorLegend = [
-  Aspect Color Legend: 
-  #text(fill:text_colors.at("Nominative"))[] 
-  #text(fill:text_colors.at("Accusative"))[] 
-  #text(fill:text_colors.at("Genitive"))[] 
-  #text(fill:text_colors.at("Dative"))[] 
-  #text(fill:text_colors.at("Vocative"))[]
+  Aspect Legend: 
+  #text(size:0.9em, fill:text_colors.at("Present"))[Present]
+  #text(size:0.9em, fill:text_colors.at("Imperfect"))[Imperfect]
+  #text(size:0.9em, fill:text_colors.at("Future"))[Future] 
+  #text(size:0.9em, 
+  fill:text_colors.at("Aorist"))[Aorist] 
+  #text(size:0.9em, fill:text_colors.at("Perfect"))[Perfect] 
+  #text(size:0.9em, fill:text_colors.at("Pluperfect"))[Pluperfect] 
 ]
 
 
-#let color_pick(color) = case-colors.at(color, default: text_colors.regu)
-//Choose the color for word by Case
-#let color_pick(color) = {
-  let tint
-  if color != "" {
-    tint = text_colors.at(color)
-  }
-  if tint == none {
-    tint = text_colors.at("regular")
-  }
-  return tint
-}
 
 // Tables to display how each part of speech is rendered in the following reader
 #let layer_chart(settings) = {
@@ -326,8 +330,16 @@ text(size: 0.8em,
 }
 
 // format pairs of words staking main word on top of help word
-#let text_pair(word, subword, color, punc, under, help, verse) = {
-  let tint = color_pick(color)
+#let text_pair(word, subword, case, aspectTense, punc, under, help, verse) = {
+  let tint
+  if case != "" and caseColor == true {
+    tint = text_colors.at(case)
+  } else if aspectTense != "" and aspectTenseColor == true {
+    tint = text_colors.at(aspectTense)
+  } else {
+    tint = text_colors.at("regular") 
+  }
+   
   let styledWord 
   let helpWord = ""
 
@@ -361,27 +373,39 @@ text(size: 0.8em,
 #let punc = data.slice(1).map(row=> row.at(engPuncCol)) 
 #let verse = data.slice(1).map(row=> row.at(verseid)) 
 #let strongs = data.slice(1).map(row=> row.at(strongid)) 
+#let aspectTense = data.slice(1).map(row=> row.at(aspectTenseCol)) 
 
 // Pair English text, Greek text, Part of speech, Case, and English Puncuation columns
-#let pair = engWords.zip(greWords, speech, case, punc, verse, strongs)
+#let wordPair = engWords.zip(greWords, speech, case, aspectTense, punc, verse, strongs)
 
 // Load list of vocab words that can be toggled individually according to the TSV file
-#let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol)) 
+#let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol))
+#let vocabIncYesNo = vocab.slice(1).map(row=> row.at(vocabIncludeCol))
+
+// Pair the strongs code and the include value
+#let vocabPair = vocabList.zip(vocabIncYesNo)
+#let filteredVocab = vocabPair.filter(((num, label)) => label != "false")
 
 
 #align(center)[#text(size:2em, strong(sym.maltese + " " + sym.dash.wave + " " + title + " " + sym.dash.wave + " " + sym.maltese))]
 #v(-1.5em)
 #layer_chart(langSettings)
 #v(0em)
-#caseColorLegend
-#v(0.5em)
-#aspectColorLegend
+#if caseColor == true [
+  #caseColorLegend \
+]
+#if aspectTenseColor == true [
+  #aspectColorLegend \
+]
+#if vocabList.len() > 0 and vocabInclude == true [
+  Vocab Count: #filteredVocab.len()
+]
 #v(0.8em)
 #pagebreak()
 
 // Display as paragraphs and space for commas and periods
 #let lines = () 
-#for (engWord, greWord, speech, case, punc, verse, strongs) in pair {
+#for (engWord, greWord, speech, case, aspectTense, punc, verse, strongs) in wordPair {
   let word = engWord
   let under = true
   let help = false
@@ -409,9 +433,11 @@ text(size: 0.8em,
       under = false
     } 
   }
-
-  if strongs != "" {
-    if vocabList.contains(strongs) {
+  
+  // Check if we are including a vocab list override
+  if strongs != "" and vocabInclude == true {
+    // if we are see if this word is on the list and override it to greek
+    if filteredVocab.any(item => item.contains(strongs)) {
       word = greWord
       under = false
     }
@@ -423,17 +449,17 @@ text(size: 0.8em,
     //lines.push([#v(0.5em)])
     lines.push([#text(baseline: -1em)[*#verse.slice(verseslice)*]])
     lines.push([#h(1em)])
-    lines.push(text_pair(word, speech, case, punc, under, help, id))
+    lines.push(text_pair(word, speech, case, aspectTense, punc, under, help, id))
   
   } else if punc.contains(".") or punc.contains("—"){
     //TODO: check to make sure these are all of the correct ending puctuations
     // Add new line at the end of a sentince
-    lines.push(text_pair(word, speech, case, punc, under, help, id))
+    lines.push(text_pair(word, speech, case, aspectTense, punc, under, help, id))
     lines.push([#v(0.25em)])
     
   } else {
     // Regular word spacing 
-    lines.push(text_pair(word, speech, case, punc, under, help, id))
+    lines.push(text_pair(word, speech, case, aspectTense, punc, under, help, id))
   }
 }
 
