@@ -18,7 +18,7 @@ word	gloss	strongs	part_of_speech	lexicon_pos_code	Occurences in NT	include
 ἐν	in/on/among	G1722	preposition	G:PREP	2752	true
 ἐπί	upon/to/against	G1909	preposition	G:PREP	890	true
 ἔρχομαι	to come/go	G2064	verb	G:V	634	false
-ἔχω	to have/be	G2192	verb	G:V	708	false
+ἔχω	to have/be	G2192	verb	G:V	708	true
 ἡμέρα	day	G2250	noun (feminine)	G:N-F	389	true
 θεός	God	G2316	noun (masculine/feminine)	G:N-M/F	1317	true
 Ἰησοῦς	Jesus	G2424	proper noun (masculine, person)	N:N-M-P	917	true
@@ -31,7 +31,7 @@ word	gloss	strongs	part_of_speech	lexicon_pos_code	Occurences in NT	include
 μή	not	G3361	particle (negative)	G:PRT-N	1042	true
 ὁ	the/this/who	G3588	article	G:T	19889	true
 ὁράω	to see	G3708	verb	G:V	455	true
-ὅς	which	G3739	pronoun (relative)	G:R	1435	false
+ὅς	which	G3739	pronoun (relative)	G:R	1435	true
 ὅτι	that/since	G3754	conjunction	G:CONJ	1296	true
 οὐ	not, no	G3756	particle (negative)	G:PRT-N	1623	true
 οὖν	therefore/then	G3767	conjunction	G:CONJ	499	true
@@ -74,4 +74,4 @@ word	gloss	strongs	part_of_speech	lexicon_pos_code	Occurences in NT	include
 καρδία	heart	G2588	noun	G:N-F		true
 ὄνομα	name	G3686	noun	G:N-N		true
 ὕδωρ	water	G5204	noun	G:N-N		true
-						
+ἀγάπη	love	G0026	noun	G:N-F		true
