@@ -1,67 +1,13 @@
-#set document(author: "Brenden Harrell", title: "Low-Static Greek Reader")
+/* ----- Data Loading Settings ----- */
+// Load Translation Table
+//#let title = "1 John"
+//#let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
 
-#let title = "1 John"
-#let verseslice = 7
+#let title = "Revelation"
+#let data = csv("../bsb_resources/Revelation_Morph.tsv", delimiter: "\t")
 
-#set page(paper: "us-letter", numbering: (..nums) => 
-  box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)) 
-  + " "  
-  + nums.pos().map(str).join(" of ") 
-  + " " 
-  + box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)),
-margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
-  header: context {
-    if counter(page).get().first() > 1 [ #align(center,title)]}
-)
-  
-#show heading: set align(center)
-#show heading.where(level: 3): set align(left)
-
-// Local fonts
-//#set text(size: 16pt, font: ("gentium", "arial"))
-// Typst app fonts
-#set text(size: 16pt, font: ("Gentium Book Plus", "Arial"))
-
-//#let data = csv("1_John_Morph.tsv", delimiter: "\t")
-//#let vocab = csv("brenden_gre_words.tsv", delimiter: "\t")
-
-#let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
-#let vocab = csv("../TBESG_Resources/brenden_gre_words.tsv", delimiter: "\t")
-
-//TODO: add vocab toggle option from TSV
-// add aspect colors
-// use flexoki color palett
-//TODO: split out Help levels so that an individual part of speech gets more specific and harder going down the levels. Verb -> Main Verb Types -> Mood/Infinative/Participal  
-//TODO: Add in display for infinitives and participals and finite verbs (mood based)
-//TODO: figure out specific vocab add in
-//TODO: build simple vocab table with greek word, and lexicon code. use the code to know if we should display it or not
-//TODO: figure out greek puncuation
-//TODO: figure out verb stuff
-//TODO: figure auto gen glossary for vocab lists
-/*
-- make a basic list using lexicon and 1john 50 
-- load and filter in words from list 
-- regularize Greek ids in bsb table 
-- start cleaning script for bsb table to do it 
-3. rebuild display logic to use regex so that things are as consistent as possible
-
-Case Colors 
-Orange nectarine 🍑 - nominative - orange #FF9030
-Red apple 🍎 - accusative - red #FF4136
-Green grass 🌱- genitive - dark green #3E9971
-Dark Blue 🌊 - dative - dark blue #2D8CDF
-Violet Purple 🪻 - vocative - light purple - #B925CE
-
-Aspect Colors 
-Yellow/golden - e8b904
-Dark Brown - 74482a
-Light brown/tan - a17e61
-Light blue - 8bcef7
-Dark Grey 
-Pink 
-Dark Purple - 540CB8
-Dark green 
-*/
+// Load Vocab list table
+#let vocab = csv("../vocabulary_resources/brenden_gre_words.tsv", delimiter: "\t")
 
 // Use to check header titles: Access row 0, column 1 
 //#data.at(0).at(28)
@@ -85,15 +31,59 @@ Dark green
 #let voiceCol = 30
 #let degCol = 31 
 
-
 // Vocab Columns needed from TSV file
 #let vocabStrCol = 2
 #let vocabIncludeCol = 6
 
-#let caseColor = true 
-#let aspectTenseColor = true 
-#let vocabInclude = true
+// Collect all the data we need from the TSV file
+// Slice will take off the header. At() will chose the column
+#let engWords = data.slice(1).map(row => row.at(engCol))
+#let greWords = data.slice(1).map(row => row.at(greCol))
+#let speech = data.slice(1).map(row=> row.at(speechCol))
+#let case = data.slice(1).map(row=> row.at(caseCol))
+#let punc = data.slice(1).map(row=> row.at(engPuncCol)) 
+#let verse = data.slice(1).map(row=> row.at(verseid)) 
+#let strongs = data.slice(1).map(row=> row.at(strongid)) 
+#let aspectTense = data.slice(1).map(row=> row.at(aspectTenseCol)) 
+#let mood = data.slice(1).map(row=> row.at(moodCol)) 
 
+// Pair English text, Greek text, Part of speech, Case, aspect/tense, mood, English Puncuation, verse id, and strongs id columns
+#let wordPair = engWords.zip(greWords, speech, case, aspectTense, mood, punc, verse, strongs)
+
+// Load list of vocab words that can be toggled individually according to the TSV file
+#let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol))
+#let vocabIncYesNo = vocab.slice(1).map(row=> row.at(vocabIncludeCol))
+
+// Pair the strongs code and the include value
+#let vocabPair = vocabList.zip(vocabIncYesNo)
+// Filter out words marked as false
+#let filteredVocab = vocabPair.filter(((num, label)) => label != "false")
+
+/* ----- Inital Page Setup ----- */
+#set document(author: "Brenden Harrell", title: "Low-Static Greek Reader")
+#set page(paper: "us-letter", numbering: (..nums) => 
+  box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)) 
+  + " "  
+  + nums.pos().map(str).join(" of ") 
+  + " " 
+  + box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)),
+margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
+  header: context {
+    if counter(page).get().first() > 1 [ #align(center,title)]}
+) 
+#show heading: set align(center)
+#show heading.where(level: 3): set align(left)
+// Fonts
+#set text(size: 16pt, font: ("Gentium Book Plus","Noto Serif","Noto Sans", "PT Serif"))
+
+//TODO: figure out greek puncuation
+//TODO: figure out verb stuff
+//TODO: figure auto gen glossary for vocab lists
+//TODO: Find any places that display logic should use regex so that things are as consistent as possible
+// TODO: Add Auto generate glossary option for vocab words
+
+
+/* ----- Reader Settings ----- */
 // Toggle parts of speech "Greek" or "English"
 // Toggle help level by number
   // 0 help word turned off
@@ -101,11 +91,18 @@ Dark green
   // 2 detailed base category help words. Pronouns and Particle split into full base categories. Verbs split into three main types.
   // 3 detailed mood help words. Verbs split into full mood categories.
 
+// Turn Word colors on or off
+#let caseColor = true 
+#let aspectTenseColor = true 
+
+// Include custom Vocab or not
+#let vocabInclude = true
+
 #let langSettings = (
   // Helper Family (Uninflected) Parts of Speech
   "Adverb": ("English", 1), // Adverb
   "Conjunction": ("Greek", 0), // Conjuction
-  "Particle": ("Greek", 2), // Particle split from interrogative at level 2
+  "Particle": ("Greek", 1), // Particle split from interrogative at level 2
   "Preposition": ("Greek", 0), // Preposition
   "Interjection": ("English", 1), // Interjection
   "Interrogative Particle": ("English", 1), // Interrogative Particle split from other particles at level 2
@@ -115,7 +112,7 @@ Dark green
   "Adjective": ("English", 2), // Adjective
   "Demonstrative Pronoun": ("English", 2), // Demonstrative Pronoun split from other pronouns at level 2
   "Interrogative/Indefinite Pronoun": ("English", 2), // Interrogative/Indefinite Pronoun split from other pronouns at level 2
-  "Noun": ("English", 1), // Noun
+  "Noun": ("English", 2), // Noun
   "Reciprocal Pronoun": ("English", 2), // Reciprocal Pronoun split from other pronouns at level 2
   "Relative Pronoun": ("English", 2), // Relative Pronoun split from other pronouns at level 2
 
@@ -158,7 +155,8 @@ Dark green
   
 )
 
-// Printed legend on top of page
+/* ----- Lengends and Opening Chart ----- */
+// Printed legends on top of page
 #let caseColorLegend = [
   Case Color Legend: 
   #text(size:0.9em, fill:text_colors.at("Nominative"))[Nominative] 
@@ -178,31 +176,6 @@ Dark green
   #text(size:0.9em, fill:text_colors.at("Perfect"))[Perfect] 
   #text(size:0.9em, fill:text_colors.at("Pluperfect"))[Pluperfect] 
 ]
-
-// Collect all the data we need from the TSV file
-// Slice will take off the header. At() will chose the column
-#let engWords = data.slice(1).map(row => row.at(engCol))
-#let greWords = data.slice(1).map(row => row.at(greCol))
-#let speech = data.slice(1).map(row=> row.at(speechCol))
-#let case = data.slice(1).map(row=> row.at(caseCol))
-#let punc = data.slice(1).map(row=> row.at(engPuncCol)) 
-#let verse = data.slice(1).map(row=> row.at(verseid)) 
-#let strongs = data.slice(1).map(row=> row.at(strongid)) 
-#let aspectTense = data.slice(1).map(row=> row.at(aspectTenseCol)) 
-#let mood = data.slice(1).map(row=> row.at(moodCol)) 
-
-// Pair English text, Greek text, Part of speech, Case, and English Puncuation columns
-#let wordPair = engWords.zip(greWords, speech, case, aspectTense, mood, punc, verse, strongs)
-
-// Load list of vocab words that can be toggled individually according to the TSV file
-#let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol))
-#let vocabIncYesNo = vocab.slice(1).map(row=> row.at(vocabIncludeCol))
-
-// Pair the strongs code and the include value
-#let vocabPair = vocabList.zip(vocabIncYesNo)
-#let filteredVocab = vocabPair.filter(((num, label)) => label != "false")
-
-
 
 // Tables to display how each part of speech is rendered in the following reader
 #let layer_chart(settings) = {
@@ -352,6 +325,7 @@ text(size: 0.8em,
   ])
 }
 
+/* ----- Reader Functions ----- */
 // format pairs of words staking main word on top of help word
 #let text_pair(word, case, aspectTense, punc, under, help, verse) = {
   let tint
@@ -388,37 +362,39 @@ text(size: 0.8em,
 }
 
 
-
-
-
 // Display as paragraphs and space for commas and periods
 #let lines = () 
+#let wordCount = wordPair.len()
 #let vocabCount = filteredVocab.len()
+#let unTranslatedCount = 0
 #let extraVocab = ()
+
 #for (engWord, greWord, speech, case, aspectTense, mood, punc, verse, strongs) in wordPair {
   let word = engWord
   let under = true
   let help = ""
   let id = ""
 
-  //Don't print anything for empty r
+  //Don't print anything for empty row
   if word == "" or word == " "{
     continue
   } 
   
   // Check to see if we have a verse id at this word or not
   if verse != "" {
-    id = verse
+    // If we do we will start with and Verse Number
+    // Take of the book name and keep the chapter and verse number
+    id = verse.find(regex("\\d+:\\d+$"))
   }
 
   // Check if Part of Speech is defined
   if speech != ""{
-    // Check if we displaying the help word or not
+    // Check if it is we display the help word by level
     if langSettings.at(speech).at(1) == 0 {
-      //Empty Help Word for setting 0
+      //Empty Help Word for level 0
       help = ""
     } else if langSettings.at(speech).at(1) == 1 {
-      // Simplified help words for setting 1
+      // Simplified help words for level 1
       if speech == "Demonstrative Pronoun" or speech == "Interrogative/Indefinite Pronoun" or speech == "Reciprocal Pronoun" or speech == "Relative Pronoun" or speech == "Personal Pronoun" or speech == "Reflexive Pronoun"{
         help = "Pronoun"
       } else if speech == "Particle" or speech == "Interrogative Particle" { 
@@ -427,7 +403,7 @@ text(size: 0.8em,
         help = speech
       }
     } else if langSettings.at(speech).at(1) == 2 {
-      // introduce the main categories of verbs
+      // introduce the main categories of verbs for level 2
       if speech == "Verb"{
         if mood == "Participle"{
           help = mood
@@ -437,22 +413,25 @@ text(size: 0.8em,
          help = "Finite Verb"
        }
       } else {
-        // Detailed part of speech categories for all other parts
+        // Detailed part of speech categories for all other parts on level 2
         help = speech
       }
     } else if langSettings.at(speech).at(1) == 3 {
-       // introduce the main categories of verbs
+       // Detailed mood categories of verbs for level 3
       if speech == "Verb"{
         help = mood
       } else {
-        // no different from 2 for all other parts than verbs
+        // No difference from level 2 for all other parts than verbs
         help = speech
       }
     }
+
+    
     // Check if we are using the greek word for this part of speech. If so do not underline it
     if langSettings.at(speech).at(0) == "Greek"{
       word = greWord
       under = false
+      unTranslatedCount = unTranslatedCount + 1
       // Count additional vocab that is not coming off of our vocabulary list
       if filteredVocab.any(item => item.contains(strongs)) != true and  extraVocab.contains(strongs) != true {
         vocabCount = vocabCount + 1
@@ -464,23 +443,22 @@ text(size: 0.8em,
     if filteredVocab.any(item => item.contains(strongs)) {
       word = greWord
       under = false
+      unTranslatedCount = unTranslatedCount + 1
+      }
     }
-  }
   }
   
 
-  
   if id != "" {
     // Display the start of a verse 
     lines.push([#v(0.5em)])
-    //lines.push([#v(0.5em)])
-    lines.push([#text(baseline: -1em)[*#verse.slice(verseslice)*]])
+    lines.push([#text(baseline: -1em)[*#id*]])
     lines.push([#h(1em)])
     lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
   
   } else if punc.contains(".") or punc.contains("—"){
     //TODO: check to make sure these are all of the correct ending puctuations
-    // Add new line at the end of a sentince
+    // Add new line at the end of a sentence
     lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
     lines.push([#v(0.25em)])
     
@@ -490,6 +468,8 @@ text(size: 0.8em,
   }
 }
 
+/* ----- Final Page Setup ----- */
+// Front Page
 #align(center)[#text(size:2em, strong(sym.maltese + " " + sym.dash.wave + " " + title + " " + sym.dash.wave + " " + sym.maltese))]
 #v(-1.5em)
 #layer_chart(langSettings)
@@ -501,11 +481,12 @@ text(size: 0.8em,
   #aspectColorLegend \
 ]
 #if vocabList.len() > 0 and vocabInclude == true [
-  Vocab Count: #vocabCount
+  Vocab Count: #vocabCount #h(1em) 
+  Percentage in Greek: #calc.round((unTranslatedCount / wordCount) * 100, digits: 1)%
   //#extraVocab - list of extra words added in not on vocab list
 ]
 #v(0.8em)
 #pagebreak()
 
-// Render the paragraphs
+// The rest of the pages rendered by paragraph
 #lines.join()
