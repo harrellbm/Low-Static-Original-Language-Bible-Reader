@@ -30531,7 +30531,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 30530	567476	24273	Greek	τὸν	τὸν	ton	Art-AMS	Article - Accusative Masculine Singular	G3588							 [his] 					the		Article	Accusative	Masculine	Singular					
 30531	567477	24273	Greek	κράβαττον	κράβαττον	krabatton	N-AMS	Noun - Accusative Masculine Singular	G2895							 mat 	,				mat	,	Noun	Accusative	Masculine	Singular					
 30532	567478	24273	Greek	ἐξῆλθεν	ἐξῆλθεν	exēlthen	V-AIA-3S	Verb - Aorist Indicative Active - 3rd Person Singular	G1831							 [and] walked out 					he went forth		Verb			Singular	3rd	Aorist	Indicative	Active	
-30533	567479	24273	Greek	ἐναντίον	ἐναντίον	enantion	Prep	Preposition	G1726							 in front of 							Preposition								
+30533	567479	24273	Greek	ἐναντίον	ἐναντίον	enantion	Prep	Preposition	G1726							 in front of 					in front of		Preposition								
 30534	567480	24273	Greek	πάντων	πάντων	pantōn	Adj-GMP	Adjective - Genitive Masculine Plural	G3956							 them all 	.				all	,	Adjective	Genitive	Masculine	Plural					
 30535	567481	24273	Greek	ὥστε	ὥστε	hōste	Conj	Conjunction	G5620							 As a result 	,				so as for		Conjunction								
 30536	567483	24273	Greek	ἐξίστασθαι	ἐξίστασθαι	existasthai	V-PNM	Verb - Present Infinitive Middle	G1839							 astounded 					to be amazed		Verb					Present	Infinitive	Middle	
@@ -82714,7 +82714,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 82713	619662	26213	Greek	ἡ	ἡ	hē	Art-NFS	Article - Nominative Feminine Singular	G3588							 which 					-		Article	Nominative	Feminine	Singular					
 82714	619664	26213	Greek	ἐπιλεγομένη	ἐπιλεγομένη	epilegomenē	V-PPM/P-NFS	Verb - Present Participle Middle or Passive - Nominative Feminine Singular	G1951							 is called 					called		Verb	Nominative	Feminine	Singular		Present	Participle	Middle or Passive	
 82715	619663	26213	Greek	Ἑβραϊστὶ	Ἑβραϊστὶ	Hebraisti	Adv	Adverb	G1447							 in Hebrew 			Or <i>in Aramaic</i>		in Hebrew		Adverb								
-82716	619665	26213	Greek	Βηθεσδά	‹Βηθεσδά›	Bēthesda	N-NFS	Noun - Nominative Feminine Singular	G0964							 Bethesda 	.		NA, NE, and WH <i>Bethzatha</i>				Noun	Nominative	Feminine	Singular					
+82716	619665	26213	Greek	Βηθεσδά	‹Βηθεσδά›	Bēthesda	N-NFS	Noun - Nominative Feminine Singular	G0964							 Bethesda 	.		NA, NE, and WH <i>Bethzatha</i>		Bethesda		Noun	Nominative	Feminine	Singular					
 82717	619660	26213	Greek	πέντε	πέντε	pente	Adj-AFP	Adjective - Accusative Feminine Plural	G4002							 five 					five		Adjective	Accusative	Feminine	Plural					
 82718	619661	26213	Greek	στοὰς	στοὰς	stoas	N-AFP	Noun - Accusative Feminine Plural	G4745							 covered colonnades 	,				porches		Noun	Accusative	Feminine	Plural					
 82719	619659	26213	Greek	ἔχουσα	ἔχουσα	echousa	V-PPA-NFS	Verb - Present Participle Active - Nominative Feminine Singular	G2192							 with 					having	.	Verb	Nominative	Feminine	Singular		Present	Participle	Active	
@@ -107421,7 +107421,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 107420	644366	27093	Greek	ἀκούσαντες	ἀκούσαντες	akousantes	V-APA-NMP	Verb - Aorist Participle Active - Nominative Masculine Plural	G0191							 When [the Council members] heard this 	,				having heard	,	Verb	Nominative	Masculine	Plural		Aorist	Participle	Active	
 107421	644367	27093	Greek	διεπρίοντο	διεπρίοντο	dieprionto	V-IIM/P-3P	Verb - Imperfect Indicative Middle or Passive - 3rd Person Plural	G1282							 they were enraged 	,				they were cut to the heart		Verb			Plural	3rd	Imperfect	Indicative	Middle or Passive	
 107422	644368	27093	Greek	καὶ	καὶ	kai	Conj	Conjunction	G2532							 and 					and		Conjunction								
-107423	644369	27093	Greek	ἐβουλεύοντο	[[ἐβουλεύοντο]]	ebouleuonto	V-IIM/P-3P	Verb - Imperfect Indicative Middle or Passive - 3rd Person Plural	G1011							 they resolved 			ECM, BYZ, TR, and Tischendorf; or <i>they took counsel</i>; SBL, NE, and WH <i>they wanted</i>				Verb			Plural	3rd	Imperfect	Indicative	Middle or Passive	
+107423	644369	27093	Greek	ἐβουλεύοντο	[[ἐβουλεύοντο]]	ebouleuonto	V-IIM/P-3P	Verb - Imperfect Indicative Middle or Passive - 3rd Person Plural	G1011							 they resolved 			ECM, BYZ, TR, and Tischendorf; or <i>they took counsel</i>; SBL, NE, and WH <i>they wanted</i>		they resolved		Verb			Plural	3rd	Imperfect	Indicative	Middle or Passive	
 107424	644370	27093	Greek	ἀνελεῖν	ἀνελεῖν	anelein	V-ANA	Verb - Aorist Infinitive Active	G0337							 to put [the apostles] to death 					to put to death		Verb					Aorist	Infinitive	Active	
 107425	644371	27093	Greek	αὐτούς	αὐτούς	autous	PPro-AM3P	Personal / Possessive Pronoun - Accusative Masculine 3rd Person Plural	G0846							 . . . 	.				them	.	Personal Pronoun	Accusative	Masculine	Plural	3rd				
 107426	644372	27093	Greek																												
@@ -120692,7 +120692,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 120691	657641	27565	Greek	οἰκίαν	οἰκίαν	oikian	N-AFS	Noun - Accusative Feminine Singular	G3614							 [the] house 					house		Noun	Accusative	Feminine	Singular					
 120692	657642	27565	Greek	τινὸς	τινὸς	tinos	IPro-GMS	Interrogative / Indefinite Pronoun - Genitive Masculine Singular	G5100							 of 					of a certain one		Interrogative/Indefinite Pronoun	Genitive	Masculine	Singular					
 120693	657643	27565	Greek	ὀνόματι	ὀνόματι	onomati	N-DNS	Noun - Dative Neuter Singular	G3686							 - 					named		Noun	Dative	Neuter	Singular					
-120694	657644	27565	Greek	Τίτου	[[Τίτου]]	Titou	N-GMS	Noun - Genitive Masculine Singular	G5103							 Titus 							Noun	Genitive	Masculine	Singular					
+120694	657644	27565	Greek	Τίτου	[[Τίτου]]	Titou	N-GMS	Noun - Genitive Masculine Singular	G5103							 Titus 					Titus		Noun	Genitive	Masculine	Singular					
 120695	657645	27565	Greek	Ἰούστου	Ἰούστου	Ioustou	N-GMS	Noun - Genitive Masculine Singular	G2459							 Justus 	,		ECM; SBL, NE, and WH <i>Titius Justus</i>; BYZ and TR <i>Justus</i>		Justus	,	Noun	Genitive	Masculine	Singular					
 120696	657649	27565	Greek	σεβομένου	σεβομένου	sebomenou	V-PPM/P-GMS	Verb - Present Participle Middle or Passive - Genitive Masculine Singular	G4576							 a worshiper 					worshiping		Verb	Genitive	Masculine	Singular		Present	Participle	Middle or Passive	
 120697	657650	27565	Greek	τὸν	τὸν	ton	Art-AMS	Article - Accusative Masculine Singular	G3588							 - 					-		Article	Accusative	Masculine	Singular					
@@ -123039,8 +123039,8 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 123038	659985	27648	Greek	τὸν	τὸν	ton	Art-AMS	Article - Accusative Masculine Singular	G3588							 - 					the		Article	Accusative	Masculine	Singular					
 123039	659986	27648	Greek	Κύριον	Κύριον	Kyrion	N-AMS	Noun - Accusative Masculine Singular	G2962							 Lord 					Lord		Noun	Accusative	Masculine	Singular					
 123040	659984	27648	Greek	ἡμῶν	ἡμῶν	hēmōn	PPro-G1P	Personal / Possessive Pronoun - Genitive 1st Person Plural	G1473							 our 					of us	,	Personal Pronoun	Genitive		Plural	1st				
-123041	659987	27648	Greek	Ἰησοῦν	Ἰησοῦν	Iēsoun	N-AMS	Noun - Accusative Masculine Singular	G2424							 Jesus 					Jesus	.	Noun	Accusative	Masculine	Singular					
-123042	659988	27648	Greek	Χριστόν	[[ Χριστόν ]]	Christon	N-AMS	Noun - Accusative Masculine Singular	G5547							 Christ 	.		ECM, TR, and Tischendorf; SBL, NE, BYZ, and WH <i>our Lord Jesus</i>				Noun	Accusative	Masculine	Singular					
+123041	659987	27648	Greek	Ἰησοῦν	Ἰησοῦν	Iēsoun	N-AMS	Noun - Accusative Masculine Singular	G2424							 Jesus 					Jesus		Noun	Accusative	Masculine	Singular					
+123042	659988	27648	Greek	Χριστόν	[[ Χριστόν ]]	Christon	N-AMS	Noun - Accusative Masculine Singular	G5547							 Christ 	.		ECM, TR, and Tischendorf; SBL, NE, BYZ, and WH <i>our Lord Jesus</i>		Christ	.	Noun	Accusative	Masculine	Singular					
 123043	659989	27648	Greek																												
 123044	659990	27648	Greek																												
 123045	659991	27648	Greek																												
@@ -189824,7 +189824,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 189823	726767	30186	Greek	οὗτοι	οὗτοι	houtoi	DPro-NMP	Demonstrative Pronoun - Nominative Masculine Plural	G3778							 these [people] 					these		Demonstrative Pronoun	Nominative	Masculine	Plural					
 189824	726766	30186	Greek	πάντες	πάντες	pantes	Adj-NMP	Adjective - Nominative Masculine Plural	G3956				<p class=|reg|>			 All 					all	,	Adjective	Nominative	Masculine	Plural					
 189825	726771	30186	Greek	μὴ	μὴ	mē	Adv	Adverb	G3361							 without 					not		Adverb								
-189826	726772	30186	Greek	λαμβάνω	‹λαμβάνω›	lambanō	V-APM-NMP	Verb - Aorist Participle Middle - Nominative Masculine Plural	G2983							 having received 							Verb	Nominative	Masculine	Plural		Aorist	Participle	Middle	
+189826	726772	30186	Greek	λαμβάνω	‹λαμβάνω›	lambanō	V-APM-NMP	Verb - Aorist Participle Middle - Nominative Masculine Plural	G2983							 having received 					having received 		Verb	Nominative	Masculine	Plural		Aorist	Participle	Middle	
 189827	726773	30186	Greek	τὰς	τὰς	tas	Art-AFP	Article - Accusative Feminine Plural	G3588							 the things 					the		Article	Accusative	Feminine	Plural					
 189828	726774	30186	Greek	ἐπαγγελίας	ἐπαγγελίας	epangelias	N-AFP	Noun - Accusative Feminine Plural	G1860							 they were promised 	.				promises	,	Noun	Accusative	Feminine	Plural					
 189829	726775	30186	Greek	ἀλλὰ	ἀλλὰ	alla	Conj	Conjunction	G0235							 However 	,				but		Conjunction								
@@ -198435,7 +198435,7 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 198434	735380	30516	Greek	τοῦ	τοῦ	tou	Art-GMS	Article - Genitive Masculine Singular	G3588							 - 					-		Article	Genitive	Masculine	Singular					
 198435	735381	30516	Greek	Βαλαὰμ	Βαλαὰμ	Balaam	N-GMS	Noun - Genitive Masculine Singular	G0903							 of Balaam 					of Balaam		Noun	Genitive	Masculine	Singular					
 198436	735382	30516	Greek	τοῦ	τοῦ	tou	Art-GMS	Article - Genitive Masculine Singular	G3588							 - 					-		Article	Genitive	Masculine	Singular					
-198437	735383	30516	Greek	Βεώρ	Βεώρ	Beōr	N-GMS	Noun - Genitive Masculine Singular	G1007							 [son] of Beor 	,		NA, SBL, BYZ, and TR <i>Bosor</i>				Noun	Genitive	Masculine	Singular					
+198437	735383	30516	Greek	Βεώρ	Βεώρ	Beōr	N-GMS	Noun - Genitive Masculine Singular	G1007							 [son] of Beor 	,		NA, SBL, BYZ, and TR <i>Bosor</i>		of Beor		Noun	Genitive	Masculine	Singular					
 198438	735384	30516	Greek	ὃς	ὃς	hos	RelPro-NMS	Personal / Relative Pronoun - Nominative Masculine Singular	G3739							 who 					who		Relative Pronoun	Nominative	Masculine	Singular					
 198439	735386	30516	Greek	μισθὸν	μισθὸν	misthon	N-AMS	Noun - Accusative Masculine Singular	G3408							 [the] wages 					the wage		Noun	Accusative	Masculine	Singular					
 198440	735387	30516	Greek	ἀδικίας	ἀδικίας	adikias	N-GFS	Noun - Genitive Feminine Singular	G0093							 of wickedness 	.				of unrighteousness		Noun	Genitive	Feminine	Singular					
@@ -213527,9 +213527,9 @@ Greek Sort	BSB Sort	Verse	Language	WLC / Nestle Base TR RP WH NE NA SBL	WLC / Ne
 213526	750473	30981	Greek	γεγραμμένον	γεγραμμένον	gegrammenon	V-RPM/P-NNS	Verb - Perfect Participle Middle or Passive - Nominative Neuter Singular	G1125							 was written 	:				was written	,	Verb	Nominative	Neuter	Singular		Perfect	Participle	Middle or Passive	
 213527	750471	30981	Greek	μυστήριον	μυστήριον	mystērion	N-NNS	Noun - Nominative Neuter Singular	G3466							 a mysterious 					a mystery	:	Noun	Nominative	Neuter	Singular					
 213528	750474	30981	Greek	ΒΑΒΥΛΩΝ	ΒΑΒΥΛΩΝ	BABYLŌN	N-NFS	Noun - Nominative Feminine Singular	G0897				<p class=|reg|><div class=|inscrip|>			 BABYLON 					Babylon		Noun	Nominative	Feminine	Singular					
-213529	750475	30981	Greek	Η	Η	Ē	Art-NFS	Article - Nominative Feminine Singular	G3588							 THE 							Article	Nominative	Feminine	Singular					
+213529	750475	30981	Greek	Η	Η	Ē	Art-NFS	Article - Nominative Feminine Singular	G3588							 THE 					the		Article	Nominative	Feminine	Singular					
 213530	750476	30981	Greek	ΜΕΓΑΛΗ	ΜΕΓΑΛΗ	MEGALĒ	Adj-NFS	Adjective - Nominative Feminine Singular	G3173							 GREAT 	,				Great	,	Adjective	Nominative	Feminine	Singular					
-213531	750477	30981	Greek	Η	Η	Ē	Art-NFS	Article - Nominative Feminine Singular	G3588				<br />			 THE 							Article	Nominative	Feminine	Singular					
+213531	750477	30981	Greek	Η	Η	Ē	Art-NFS	Article - Nominative Feminine Singular	G3588				<br />			 THE 					the		Article	Nominative	Feminine	Singular					
 213532	750478	30981	Greek	ΜΗΤΗΡ	ΜΗΤΗΡ	MĒTĒR	N-NFS	Noun - Nominative Feminine Singular	G3384							 MOTHER 					mother		Noun	Nominative	Feminine	Singular					
 213533	750479	30981	Greek	ΤΩΝ	ΤΩΝ	TŌN	Art-GFP	Article - Genitive Feminine Plural	G3588							 - 					of the		Article	Genitive	Feminine	Plural					
 213534	750480	30981	Greek	ΠΟΡΝΩΝ	ΠΟΡΝΩΝ	PORNŌN	N-GFP	Noun - Genitive Feminine Plural	G4204							 OF PROSTITUTES 					prostitutes	,	Noun	Genitive	Feminine	Plural					

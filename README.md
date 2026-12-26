@@ -37,7 +37,7 @@ Source: **BSB_Interlinear** - Source Site: [berean.bible/downloads.htm](https://
   * *Script:* **bsb-interlinear-columns.py** (input: processed tsv table and interlinear.docx)
 * **Alignment discrepences** (cells left empty in output tsv interlinear column):
 
-  * TODO: Manually merge regular BSB english into the following columns
+  * TODO: Manually merge regular BSB english into the following columns. Note: Manually Merged in Revelation_Morph and bsb_nt_interlinear_morph.tsv. Still need to do bsb_interlinear itself
   * Mark 1:1: in TSV only (cell left empty): τοῦ
   * Mark 2:12: different word (cell left empty): TSV ἐναντίον / docx ἔμπροσθεν
   * Luke 11:3: in docx only: τὸ
@@ -49,6 +49,7 @@ Source: **BSB_Interlinear** - Source Site: [berean.bible/downloads.htm](https://
   * 2 Peter 2:15: different word (cell left empty): TSV Βεώρ / docx Βοσὸρ*
   * Revelation 17:5: different word (cell left empty): TSV Η / docx Ο*
   * Revelation 17:5: different word (cell left empty): TSV Η / docx Ο*
+  * 
 * **Results:** *Processed New Testament Translation Table with Aligned English Interlinear.tsv (with all of the alterations mentioned above);*
 
   * **Processed Individual Book Translation Table with Aligned English Interlinears.tsv* (carries over the alterations from the full NT file);*
@@ -58,7 +59,6 @@ Source: **Processed_Individual_Book_BSB_Translation_Table_with_Aligned_English_I
 * Split Morphology Codes into Individual Columns
   * *Script: **greek-pasre-columns.py*** (input: Translation Table)
 * Result: *Processed_Individual_Book_BSB_Translation Table _with_Interlinear_Morphology.tsv*
-
 
 Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - Source Site: [github.com/STEPBible/STEPBible-Data/tree/master](https://github.com/STEPBible/STEPBible-Data/tree/master)
 
