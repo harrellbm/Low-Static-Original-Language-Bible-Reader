@@ -10,6 +10,15 @@ The core principles of these readers are:
 
 # Data Preparation Steps
 
+There are four main sources for this project:
+
+1. Translation Table - Used as the base for organizing everything.
+2. Interlinear - Used to suppliment the translation table with a literal english translation.
+3. Lexicon - Used to auto generate a glossary for words not in a vocab list.
+4. Vocab Word Lists - Used to leave specific words untransalted that are being learned as well as auto generate a glossary for them.
+
+## Specific Source Processing
+
 Soure: **BSB_Translation Table** - Source Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
 
 * Download in TSV Format
@@ -29,15 +38,14 @@ Soure: **BSB_Translation Table** - Source Site: [berean.bible/downloads.htm](htt
 Source: **BSB_Interlinear** - Source Site: [berean.bible/downloads.htm](https://berean.bible/downloads.htm)
 
 * Dowload as .DOCX file
-* Save to .odt format - *Used Editor* - *Script Needed*
 * Merge the Interlinear.docx and the full New Testament Translation Table.tsv
 
   * Accomplished by adding two new columns to the end of the tsv file. One for the Interlinear english, the other for puncuation,
-  * script matches word-for-word to the Greek in each row: the English gloss, and the punctuation (, . ; ? : ! quotes ...) that follows that Greek-English pair in the text.
-  * *Script:* **bsb-interlinear-columns.py** (input: processed tsv table and interlinear.docx)
-* **Alignment discrepences** (cells left empty in output tsv interlinear column):
+  * Script matches word-for-word to the Greek in each row: the English gloss, and the punctuation (, . ; ? : ! quotes ...) that follows that Greek-English pair in the text.
+  * TODO: there is a small bug that does not grab opening quotatoin marks.
+  * *Script:* **bsb-interlinear-columns.py** (input: processed tsv translation table and interlinear.docx)
+* **Alignment discrepences** (cells left empty in output tsv interlinear column). Manually merged  regular BSB english into the following columns.
 
-  * TODO: Manually merge regular BSB english into the following columns. Note: Manually Merged in Revelation_Morph and bsb_nt_interlinear_morph.tsv. Still need to do bsb_interlinear itself
   * Mark 1:1: in TSV only (cell left empty): τοῦ
   * Mark 2:12: different word (cell left empty): TSV ἐναντίον / docx ἔμπροσθεν
   * Luke 11:3: in docx only: τὸ
@@ -49,16 +57,17 @@ Source: **BSB_Interlinear** - Source Site: [berean.bible/downloads.htm](https://
   * 2 Peter 2:15: different word (cell left empty): TSV Βεώρ / docx Βοσὸρ*
   * Revelation 17:5: different word (cell left empty): TSV Η / docx Ο*
   * Revelation 17:5: different word (cell left empty): TSV Η / docx Ο*
-  * 
 * **Results:** *Processed New Testament Translation Table with Aligned English Interlinear.tsv (with all of the alterations mentioned above);*
 
-  * **Processed Individual Book Translation Table with Aligned English Interlinears.tsv* (carries over the alterations from the full NT file);*
-
-Source: **Processed_Individual_Book_BSB_Translation_Table_with_Aligned_English_Interlinear**
+Source: **Processed_BSB_Translation_Table_with_Aligned_English_Interlinear**
 
 * Split Morphology Codes into Individual Columns
   * *Script: **greek-pasre-columns.py*** (input: Translation Table)
-* Result: *Processed_Individual_Book_BSB_Translation Table _with_Interlinear_Morphology.tsv*
+* Result: *Processed_BSB_Translation Table _with_Interlinear_Morphology.tsv*
+
+Source: P**rocessed_BSB_Translation Table _with_Interlinear_Morphology**
+
+- TODO: Strip out splitting logic from the other scripts and have a dedicated script that takes in a full testament translation table and splits it into books. Make it usable for NT and OT.
 
 Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - Source Site: [github.com/STEPBible/STEPBible-Data/tree/master](https://github.com/STEPBible/STEPBible-Data/tree/master)
 
@@ -66,3 +75,9 @@ Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - So
 - Convert from text file to TSV file
   - Script: **TBESG-convert-tsv.py** (input: text file)
 - Result: *TBESG_Greek_Lexicon.tsv*
+- Manually delete "Abbot-Smith" column since it is unused and makes up over two thirds of the original file size.
+- Result: *TBESG_Greek_Lexicon_small.tsv*
+
+Source: Various Vocab Lists
+
+- TODO: write out full steps used for making vocabulary lists.
