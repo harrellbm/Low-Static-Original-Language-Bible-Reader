@@ -78,6 +78,7 @@ Source: **TBESG - Translators Brief lexicon of Extended Strongs for Greek** - So
 - Manually delete "Abbot-Smith" column since it is unused and makes up over two thirds of the original file size.
 - Result: *TBESG_Greek_Lexicon_small.tsv*
 
-Source: Various Vocab Lists
+Source: **Various Vocab Lists**
 
 - TODO: write out full steps used for making vocabulary lists.
+- TODO: list all vocab lists and sources
