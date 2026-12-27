@@ -1,17 +1,22 @@
 /* ----- Data Loading Settings ----- */
+// Trim cells of any whitespace as we load them
+#let load(path) = csv(path, delimiter: "\t")  .map(row => row.map(cell => cell.trim()))
 // Load Translation Table
 //#let title = "1 John"
-//#let data = csv("../bsb_resources/1_John_Morph.tsv", delimiter: "\t")
-
+//#let data = load("1_John_Morph.tsv")
 #let title = "Revelation"
-#let data = csv("../bsb_resources/Revelation_Morph.tsv", delimiter: "\t")
+#let data = load("../bsb_resources/Revelation_Morph.tsv")
 
 // Load Vocab list table
-#let vocab = csv("../vocabulary_resources/brenden_gre_words.tsv", delimiter: "\t")
+#let vocab = load("../vocabulary_resources/brenden_gre_words.tsv")
+
+// Load Lexicon from table
+#let lexicon = load("../vocabulary_resources/TBESG_Greek_Lexicon_small.tsv")
 
 // Use to check header titles: Access row 0, column 1 
 //#data.at(0).at(28)
 //#vocab.at(0).at(6)
+//#lexicon.at(0).at(6)
 
 // Data Columns Needed from TSV file
 #let verseid = 10
@@ -32,10 +37,17 @@
 #let degCol = 31 
 
 // Vocab Columns needed from TSV file
+#let vocabWordCol = 0
+#let vocabGlossCol = 1
 #let vocabStrCol = 2
 #let vocabIncludeCol = 6
 
-// Collect all the data we need from the TSV file
+// Lexicon Columns needed from TSV file
+#let strongsLex = 0
+#let greekLex = 3
+#let glossLex = 6
+
+// Collect all the data we need from the TSV files
 // Slice will take off the header. At() will chose the column
 #let engWords = data.slice(1).map(row => row.at(engCol))
 #let greWords = data.slice(1).map(row => row.at(greCol))
@@ -52,24 +64,21 @@
 
 // Load list of vocab words that can be toggled individually according to the TSV file
 #let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol))
+#let vocabWord = vocab.slice(1).map(row=> row.at(vocabWordCol))
+#let vocabGloss = vocab.slice(1).map(row=> row.at(vocabGlossCol))
 #let vocabIncYesNo = vocab.slice(1).map(row=> row.at(vocabIncludeCol))
 
-// Pair the strongs code and the include value
-#let vocabPair = vocabList.zip(vocabIncYesNo)
+// Pair the strongs code, word, gloss, and the include value
+#let vocabPair = vocabList.zip(vocabWord, vocabGloss, vocabIncYesNo)
 // Filter out words marked as false
-#let filteredVocab = vocabPair.filter(((num, label)) => label != "false")
+#let filteredVocab = vocabPair.filter(((num, word, def, label)) => label != "false")
 
 /* ----- Inital Page Setup ----- */
 #set document(author: "Brenden Harrell", title: "Low-Static Greek Reader")
-#set page(paper: "us-letter", numbering: (..nums) => 
-  box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)) 
-  + " "  
-  + nums.pos().map(str).join(" of ") 
-  + " " 
-  + box(inset: -0.1em, text(size: 1em, baseline: -0.09em, sym.maltese)),
+#set page(paper: "us-letter", numbering:"1 of 1",
 margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
   header: context {
-    if counter(page).get().first() > 1 [ #align(center,title)]}
+    if counter(page).get().first() > 1 [ #align(left, strong(title))]}
 ) 
 #show heading: set align(center)
 #show heading.where(level: 3): set align(left)
@@ -78,10 +87,8 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 
 //TODO: figure out greek puncuation
 //TODO: figure out verb stuff
-//TODO: figure auto gen glossary for vocab lists
-//TODO: Find any places that display logic should use regex so that things are as consistent as possible
-// TODO: Add Auto generate glossary option for vocab words
-
+//TODO: chapter verse range for reader 
+//TODO: sepatate settings files 
 
 /* ----- Reader Settings ----- */
 // Toggle parts of speech "Greek" or "English"
@@ -97,6 +104,7 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 
 // Include custom Vocab or not
 #let vocabInclude = true
+#let addGlossary = true
 
 #let langSettings = (
   // Helper Family (Uninflected) Parts of Speech
@@ -364,9 +372,10 @@ text(size: 0.8em,
 
 // Display as paragraphs and space for commas and periods
 #let lines = () 
-#let wordCount = wordPair.len()
-#let vocabCount = filteredVocab.len()
+// filter out all empty rows 
+#let wordCount = wordPair.filter(w => w.at(0) != "" and w.at(0) != " ").len()
 #let unTranslatedCount = 0
+#let vocabInText = ()
 #let extraVocab = ()
 
 #for (engWord, greWord, speech, case, aspectTense, mood, punc, verse, strongs) in wordPair {
@@ -389,7 +398,7 @@ text(size: 0.8em,
 
   // Check if Part of Speech is defined
   if speech != ""{
-    // Check if it is we display the help word by level
+    // If it is we display the help word by level
     if langSettings.at(speech).at(1) == 0 {
       //Empty Help Word for level 0
       help = ""
@@ -427,66 +436,116 @@ text(size: 0.8em,
     }
 
     
-    // Check if we are using the greek word for this part of speech. If so do not underline it
-    if langSettings.at(speech).at(0) == "Greek"{
+    // Check if word is on our vocabulary list and if we are including vocabulary
+    let onList = vocabInclude and filteredVocab.any(((num, word, def, label)) => num == strongs)
+    
+    // Check if we are using the greek word for this part of speech.
+    let inGreek = langSettings.at(speech).at(0) == "Greek"
+
+    // If we are using the greek do not underline it and set the greek word
+    if inGreek or onList {
       word = greWord
       under = false
-      unTranslatedCount = unTranslatedCount + 1
-      // Count additional vocab that is not coming off of our vocabulary list
-      if filteredVocab.any(item => item.contains(strongs)) != true and  extraVocab.contains(strongs) != true {
-        vocabCount = vocabCount + 1
+
+      // Keep count of which greek words have been seen in the text
+      if onList {
+        if vocabInText.all(r => r.at(0) != strongs) {
+          vocabInText.push(filteredVocab.find(r => r.at(0) == strongs))
+        }
+      } else if strongs not in extraVocab {
         extraVocab.push(strongs)
-      }
-    }  else if vocabInclude == true {
-    // Check if we are including a vocab list override
-    // if we are see if this word is on the list and override it to greek
-    if filteredVocab.any(item => item.contains(strongs)) {
-      word = greWord
-      under = false
-      unTranslatedCount = unTranslatedCount + 1
       }
     }
   }
-  
+
+  if word == greWord {
+    unTranslatedCount = unTranslatedCount + 1
+  }
 
   if id != "" {
-    // Display the start of a verse 
     lines.push([#v(0.5em)])
     lines.push([#text(baseline: -1em)[*#id*]])
     lines.push([#h(1em)])
-    lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
+  }
   
-  } else if punc.contains(".") or punc.contains("—"){
-    //TODO: check to make sure these are all of the correct ending puctuations
-    // Add new line at the end of a sentence
-    lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
-    lines.push([#v(0.25em)])
-    
-  } else {
-    // Regular word spacing 
-    lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
+  lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
+  
+  if punc.contains(regex("[;;.!?—]")) {
+    lines.push([#h(0.3em)])
   }
 }
 
 /* ----- Final Page Setup ----- */
 // Front Page
-#align(center)[#text(size:2em, strong(sym.maltese + " " + sym.dash.wave + " " + title + " " + sym.dash.wave + " " + sym.maltese))]
+#align(center)[#text(size:2em, strong(sym.Alpha +  "  " + sym.eq.triple + "  " + title + "  " + sym.eq.triple + "  " + sym.Omega))]
 #v(-1.5em)
 #layer_chart(langSettings)
 #v(0em)
 #if caseColor == true [
   #caseColorLegend \
 ]
+
 #if aspectTenseColor == true [
   #aspectColorLegend \
 ]
-#if vocabList.len() > 0 and vocabInclude == true [
-  Vocab Count: #vocabCount #h(1em) 
+
+#if extraVocab.len() > 0 or vocabInText.len() > 0 [
+  // Running count of Greek vocabulary included
+  Vocab Count: 
+  #(extraVocab.len() + vocabInText.len()) 
+  #h(1em) 
+  // Total percentage of text in Greek
   Percentage in Greek: #calc.round((unTranslatedCount / wordCount) * 100, digits: 1)%
-  //#extraVocab - list of extra words added in not on vocab list
+
 ]
-#v(0.8em)
 #pagebreak()
+
+// Auto Generated Glossary
+#if addGlossary and (extraVocab.len() > 0 or vocabInText.len() > 0) [
+  
+#let vocabSort = vocabInText.sorted()
+#let extraVocabSort = extraVocab.sorted()
+
+#align(center)[#text(size:1.5em, weight:"bold", "Glossary")]
+#v(-1em)
+
+_Words from Vocabulary List:_
+#v(-0.5em)
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  gutter: 0.6em,
+  //stroke: black,
+  ..vocabSort.map(entry => [
+    #text(size: 0.9em, weight: "bold", entry.at(1))
+    \-
+    #text(size: 0.9em, weight: "regular", entry.at(2))
+  ]))
+
+#let extraLexRows = ()
+#let missing = ()
+
+#for strong in extraVocabSort {
+  let row = lexicon.find(r => r.at(strongsLex) == strong)
+  if row == none { missing.push(strong) } else { extraLexRows.push(row) }
+}
+
+_Words from Parts of Speech Settings:_
+#v(-0.5em)
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  gutter: 0.6em,
+  //stroke: black,
+  ..extraLexRows.map(entry => [
+    #text(size: 0.9em, weight: "bold",entry.at(greekLex))
+    \-
+    #text(size: 0.9em, weight: "regular",entry.at(glossLex))
+  ]))
+#if missing != () [
+   Words not found in lexicon: #missing 
+  ]
+#pagebreak()
+]
+
 
 // The rest of the pages rendered by paragraph
 #lines.join()
