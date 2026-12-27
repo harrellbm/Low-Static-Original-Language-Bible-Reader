@@ -11,15 +11,14 @@ Only the direct body (verse) text of the .docx is ever read. Left out on purpose
   * front matter and chapter / book titles ("Matthew 2", "Mark", ...)
 
 Subcommands
-  merge  Takes the .docx and the Greek .tsv and writes the finished .tsv with two new columns at
-         the end, matched word-for-word to the Greek in each row: the English gloss, and the
-         punctuation (, . ; ? : ! quotes ...) that follows that Greek-English pair in the text.
-  text   (optional) Body text of the .docx to a .txt file (Greek + English, or one layer).
+  merge  Takes the .docx and the Greek .tsv and writes the finished .tsv with three new columns at
+         the end, matched word-for-word to the Greek in each row: the opening quotation marks that
+         precede the word, the English gloss, and the punctuation (, . ; ? : ! closing quotes ...)
+         that follows that Greek-English pair in the text.
 
 Examples
   python bib_tools.py merge bib.docx bsb_nt_greek_sorted_interlinear.tsv
   python bib_tools.py merge bib.docx table.tsv -o finished.tsv --header "BIB English"
-  python bib_tools.py text  bib.docx --layer english --no-verse-numbers -o english.txt
 """
 import argparse
 import re
@@ -119,66 +118,6 @@ def split_glosses(raw):
 
 
 # --------------------------------------------------------------------------------------
-# text
-# --------------------------------------------------------------------------------------
-def make_groups(runs):
-    """Merge consecutive runs of the same kind: V = verse number, G = Greek text/punctuation,
-    E = English gloss ("(...)", possibly followed by a footnote call-out letter)."""
-    groups = []
-    for s, t in runs:
-        kind = "V" if s in VERSE_NUM else ("E" if s in GLOSS else "G")
-        if groups and groups[-1][0] == kind:
-            groups[-1][1] += t
-        else:
-            groups.append([kind, t])
-    return groups
-
-
-def extract_paragraph(p, layer, verse_numbers):
-    """Return the cleaned body text of a paragraph, or None if it is not body text."""
-    runs = body_runs(p)
-    if runs is None:
-        return None
-
-    parts, gloss_items = [], []
-    for kind, text in make_groups(runs):
-        if kind == "V":
-            if verse_numbers:
-                parts.append(text)
-        elif kind == "E":
-            # Rebuild each "(...)"; anything else in a gloss-styled run is a footnote call-out
-            # letter (the "c" in "(heavens)c"), which is not body text.
-            items = split_glosses(text)
-            gloss_items += items
-            if layer == "all":
-                parts.append("".join(f"({g})" for g in items))
-        elif layer in ("all", "greek"):
-            parts.append(text)
-
-    if layer == "english":
-        # Drop the "(-)" placeholder used for words with no English equivalent.
-        parts.append(" " + " ".join(g for g in gloss_items if g != "-"))
-
-    text = "".join(parts).replace("\u00a0", " ")
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r" ([,.;:!?\u00b7\u0387])", r"\1", text)  # no space before punctuation
-    text = text.strip()
-    return text or None
-
-
-def cmd_text(args):
-    out_path = Path(args.output) if args.output else Path(args.docx).with_name(Path(args.docx).stem + "_body.txt")
-    n = 0
-    with open(out_path, "w", encoding="utf-8") as out:
-        for p in iter_body_paragraphs(args.docx):
-            text = extract_paragraph(p, args.layer, not args.no_verse_numbers)
-            if text:
-                out.write(text + "\n")
-                n += 1
-    print(f"Wrote {n} paragraphs to {out_path}", file=sys.stderr)
-
-
-# --------------------------------------------------------------------------------------
 # merge: add the English gloss as the last column of the Greek TSV
 #   * Greek word + English gloss pairs are read from the docx, in order.
 #   * The Greek word of every TSV row that has one is compared with them in order
@@ -233,8 +172,15 @@ def punct_after(text, next_word_follows):
     return "".join(ch for t in toks for ch in t if is_punct(ch))
 
 
+def opening_quotes(token):
+    """Opening quotation marks in front of a Greek word (before its first letter). Editorial
+    brackets and the word-order markers « » are not quotation marks and are left out."""
+    return "".join(ch for ch in leading_region(token) if ch in "\u201c\u2018\"'")
+
+
 def docx_words(path):
-    """Return ([(greek_word, english_gloss, punctuation_after), ...] in document order, odd_count)."""
+    """Return ([(greek_word, english_gloss, punctuation_after, opening_quotes), ...]
+    in document order, odd_count)."""
     words, odd = [], 0
     for p in iter_body_paragraphs(path):
         runs = body_runs(p)
@@ -272,12 +218,12 @@ def docx_words(path):
             follows = k + 2 < len(groups)       # another gloss (= another word) comes after
             punct = punct_after(nxt, follows)
             if len(glosses) == 1 and len(toks) == 1:
-                words.append((toks[0], glosses[0], punct))
+                words.append((toks[0], glosses[0], punct, opening_quotes(toks[0])))
             else:                    # not seen in this file; pair from the right as a best effort
                 odd += 1
                 pairs_ = list(zip(glosses[::-1], toks[::-1]))[::-1]
                 for n, (g, tk) in enumerate(pairs_):
-                    words.append((tk, g, punct if n == len(pairs_) - 1 else ""))
+                    words.append((tk, g, punct if n == len(pairs_) - 1 else "", opening_quotes(tk)))
             greek = ""
     return words, odd
 
@@ -360,14 +306,16 @@ def cmd_merge(args):
 
     cells = [""] * len(body)
     puncts = [""] * len(body)
+    quotes = [""] * len(body)
     for j, i in pairs:
         cells[t_rows[j]] = words[i][1].replace("\t", " ")
         puncts[t_rows[j]] = words[i][2].replace("\t", " ")
+        quotes[t_rows[j]] = words[i][3]
 
-    new_header = header + "\t" + args.header + "\t" + args.punct_header
+    new_header = "\t".join([header, args.quote_header, args.header, args.punct_header])
     new_rows = []
-    for r, c, pn in zip(body, cells, puncts):
-        new_rows.append(r + [c, pn])
+    for r, q, c, pn in zip(body, quotes, cells, puncts):
+        new_rows.append(r + [q, c, pn])
 
     # Write the complete New Testament TSV file
     with open(out_path, "w", encoding="utf-8", newline="\n") as out:
@@ -381,6 +329,7 @@ def cmd_merge(args):
           f"Filled: {len(pairs)} cells | untranslated '-': {sum(1 for c in cells if c == '-')} | "
           f"Greek rows left empty: {len(keys) - len(pairs)} | docx words not placed: {len(D) - len(pairs)}",
           file=sys.stderr)
+    print(f"Opening quotes before {sum(1 for x in quotes if x)} words", file=sys.stderr)
     if odd:
         print(f"Warning: {odd} docx spots had an unexpected word/gloss layout", file=sys.stderr)
     for kind, i, j, n in events:
@@ -403,18 +352,12 @@ def main():
     ap = argparse.ArgumentParser(description="Tools for the Berean Interlinear Bible .docx")
     sub = ap.add_subparsers(dest="command", required=True)
 
-    t = sub.add_parser("text", help="extract the body text to a .txt file")
-    t.add_argument("docx")
-    t.add_argument("-o", "--output", help="output .txt (default: <docx name>_body.txt)")
-    t.add_argument("--layer", choices=["all", "greek", "english"], default="all",
-                   help="which interlinear layer to keep (default: all = Greek + English gloss)")
-    t.add_argument("--no-verse-numbers", action="store_true", help="drop verse numbers")
-    t.set_defaults(func=cmd_text)
-
-    m = sub.add_parser("merge", help="add the English gloss and punctuation as columns to the Greek TSV")
+    m = sub.add_parser("merge", help="add the opening quotes, English gloss and punctuation as columns to the Greek TSV")
     m.add_argument("docx")
     m.add_argument("tsv")
     m.add_argument("-o", "--output", help="output .tsv (default: <tsv name>_interlinear_eng.tsv)")
+    m.add_argument("--quote-header", default="BSB Interlinear BegQ",
+                   help="name of the opening quotation mark column (placed before the English)")
     m.add_argument("--header", default="BSB Interlinear English", help="name of the English column")
     m.add_argument("--punct-header", default="BSB Interlinear Punc",
                    help="name of the punctuation column (comma, period, ... after the word/gloss pair)")
