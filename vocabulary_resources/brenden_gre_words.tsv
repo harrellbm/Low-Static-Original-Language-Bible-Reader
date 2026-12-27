@@ -1,87 +1,86 @@
 word	gloss	strongs	part_of_speech	lexicon_pos_code	Occurences in NT	include
+ἀγάπη	love	G0026	noun	G:N-F		true
+ἄγγελος	angel/messenger	G0032	noun	G:N-M		true
+ἀδελφός	brother	G0080	noun	G:N-M		true
+αἷμα	blood	G0129	noun	G:N-N		true
+αἰώνιος	eternal	G0166	adjective	G:A		true
 ἀκούω	to hear	G0191	verb	G:V	428	true
+ἀλήθεια	truth	G0225	noun	G:N-F		true
 ἀλλά	but	G0235	conjunction	G:CONJ	638	true
+ἁμαρτία	sin	G0266	noun	G:N-F		true
+ἀμήν	amen	G0281	interjection	H:INJ		true
 ἄνθρωπος	a human	G0444	noun (masculine)	G:N-M	550	true
+ἀντίχριστος	antichrist	G0500	noun	G:N-M		true
 ἀπό	away from	G0575	preposition	G:PREP	646	true
+ἀρχή	beginning	G0746	noun	G:N-F		true
 αὐτός	it/s/he	G0846	pronoun (personal, 3rd person)	G:P	5445	true
+βασιλεία	kingdom	G0932	noun	G:N-F		true
 γάρ	for	G1063	conjunction	G:CONJ	1041	true
 γίνομαι	to be	G1096	verb	G:V	669	true
+γλῶσσα	tongue	G1100	noun	G:N-F		true
 δέ	but, and	G1161	conjunction	G:CONJ	2792	true
 διά	through/on account of	G1223	preposition	G:PREP	667	true
+διάβολος	devilish/the Devil	G1228	adjective	G:A		true
 δίδωμι	to give	G1325	verb	G:V	417	false
+δίκαιος	just/righteous	G1342	adjective	G:A		true
+δόξα	glory	G1391	noun	G:N-F		true
+δοῦλος	slave	G1401	noun	G:N		true
 ἐγώ	I/we	G1473	pronoun (personal, 1st person)	G:P-1	2584	true
 εἰ	if	G1487	conditional particle	G:COND	502	true
 εἰμί	to be	G1510	verb	G:V	2462	true
 εἰς	toward	G1519	preposition	G:PREP	1767	true
-εἷς	one	G1520	adjective (numeral)	G:A-NUI	353	false
+εἷς	one	G1520	adjective (numeral)	G:A-NUI	353	true
 ἐκ	out from	G1537	preposition	G:PREP	914	true
 ἐν	in/on/among	G1722	preposition	G:PREP	2752	true
+ἐντολή	commandment	G1785	noun	G:N-F		true
 ἐπί	upon/to/against	G1909	preposition	G:PREP	890	true
 ἔρχομαι	to come/go	G2064	verb	G:V	634	false
 ἔχω	to have/be	G2192	verb	G:V	708	true
+ζωή	life	G2222	noun	G:N-F		true
 ἡμέρα	day	G2250	noun (feminine)	G:N-F	389	true
+θάνατος	death	G2288	noun	G:N-M		true
+θέλημα	will/desire	G2307	noun	G:N-N		true
 θεός	God	G2316	noun (masculine/feminine)	G:N-M/F	1317	true
+θρόνος	throne	G2362	noun	G:N-M		true
 Ἰησοῦς	Jesus	G2424	proper noun (masculine, person)	N:N-M-P	917	true
 ἵνα	in order that/to	G2443	conjunction	G:CONJ	663	true
 καί	and	G2532	conjunction	G:CONJ	9158	true
+καρδία	heart	G2588	noun	G:N-F		true
 κατά	according to	G2596	preposition	G:PREP	473	true
+κοινωνία	participation/fellowship	G2842	noun	G:N-F		true
+κόσμος	world	G2889	noun	G:N-M		true
 κύριος	lord	G2962	noun (masculine)	G:N-M	717	true
 λέγω	to say	G3004	verb	G:V	2357	true
+λόγος	word	G3056	noun	G:N-M		true
 μετά	with/after	G3326	preposition	G:PREP	469	true
 μή	not	G3361	particle (negative)	G:PRT-N	1042	true
 ὁ	the/this/who	G3588	article	G:T	19889	true
+ὄνομα	name	G3686	noun	G:N-N		true
 ὁράω	to see	G3708	verb	G:V	455	true
 ὅς	which	G3739	pronoun (relative)	G:R	1435	true
 ὅτι	that/since	G3754	conjunction	G:CONJ	1296	true
 οὐ	not, no	G3756	particle (negative)	G:PRT-N	1623	true
 οὖν	therefore/then	G3767	conjunction	G:CONJ	499	true
 οὗτος	this/he/she/it	G3778	pronoun (demonstrative)	G:D	1403	true
+ὀφθαλμός	eye	G3788	noun	G:N-M		true
 πᾶς	all	G3956	adjective	G:A	1283	true
 πατήρ	father	G3962	noun (masculine)	G:N-M	413	true
 πνεῦμα	spirit/breath	G4151	noun (neuter)	G:N-N	381	true
 ποιέω	to do/make	G4160	verb	G:V	572	true
 πολύς	much	G4183	adjective / adverb	G:A / G:ADV	418	true
+πονηρός	evil/bad	G4190	adjective	G:A		true
 πρός	to/with	G4314	preposition	G:PREP	700	true
+σάρξ	flesh	G4561	noun	G:N-F		true
+σκοτία	darkness	G4653	noun	G:N-F		true
 σύ	you	G4771	pronoun (personal, 2nd person)	G:P-2	2908	true
+τεκνίον	children	G5040	noun	G:N-N		true
+τέκνον	child	G5043	noun	G:N-N		true
 τις, τι	someone	G5100	pronoun (indefinite)	G:X	538	false
 τίς	which?	G5101	pronoun (interrogative)	G:I	579	false
 τί	what? why?	G5101	pronoun (interrogative)	G:I		false
+ὕδωρ	water	G5204	noun	G:N-N		true
 υἱός	son	G5207	noun (masculine)	G:N-M	377	true
+φῶς	light	G5457	noun	G:N-N		true
+χείρ	hand	G5495	noun	G:N-F		true
 Χριστός	Christ	G5547	proper noun (title)	N:N--T	529	true
 ὡς	as/when	G5613	preposition	G:PREP	504	true
-λόγος	word	G3056	noun	G:N-M		true
-χείρ	hand	G5495	noun	G:N-F		true
-ζωή	life	G2222	noun	G:N-F		true
-αἰώνιος	eternal	G0166	adjective	G:A		true
-φῶς	light	G5457	noun	G:N-N		true
-σκοτία	darkness	G4653	noun	G:N-F		true
-ἀλήθεια	truth	G0225	noun	G:N-F		true
-αἷμα	blood	G0129	noun	G:N-N		true
-ἁμαρτία	sin	G0266	noun	G:N-F		true
-κόσμος	world	G2889	noun	G:N-M		true
-ἐντολή	commandment	G1785	noun	G:N-F		true
-ἀδελφός	brother	G0080	noun	G:N-M		true
-ὀφθαλμός	eye	G3788	noun	G:N-M		true
-πονηρός	evil/bad	G4190	adjective	G:A		true
-σάρξ	flesh	G4561	noun	G:N-F		true
-θέλημα	will/desire	G2307	noun	G:N-N		true
-ἀντίχριστος	antichrist	G0500	noun	G:N-M		true
-δίκαιος	just/righteous	G1342	adjective	G:A		true
-διάβολος	devilish/the Devil	G1228	adjective	G:A		true
-ἀρχή	beginning	G0746	noun	G:N-F		true
-θάνατος	death	G2288	noun	G:N-M		true
-γλῶσσα	tongue	G1100	noun	G:N-F		true
-καρδία	heart	G2588	noun	G:N-F		true
-ὄνομα	name	G3686	noun	G:N-N		true
-ὕδωρ	water	G5204	noun	G:N-N		true
-ἀγάπη	love	G0026	noun	G:N-F		true
-δοῦλος	slave	G1401	noun	G:N		true
-βασιλεία	kingdom	G0932	noun	G:N-F		true
-θέλημα	will/desire	G2307	noun	G:N-N		true
-θρόνος	throne	G2362	noun	G:N-M		true
-ἄγγελος	angel/messenger	G0032	noun	G:N-M		true
-δόξα	glory	G1391	noun	G:N-F		true
-κοινωνία	participation/fellowship	G2842	noun	G:N-F		true
-τέκνον	child	G5043	noun	G:N-N		true
-τεκνίον	children	G5040	noun	G:N-N		true
-ἀμήν	amen	G0281	interjection	H:INJ		true
