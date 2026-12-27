@@ -1,15 +1,13 @@
 """Script to process the BSB translation table and split it into Old and New Testaments. 
   For the new testament, it removes the 'Heb Sort' column, regularizes the 'Str Grk' numbers to match the lexicon format (e.g., G0976), 
   reorders the New Testament by Greek word order, repositions VerseIds to the start of each verse's rows, 
-  saves a complete NT file, as well as save individual book files."""
+  and saves a complete NT file."""
 import csv
-import os
 
 # --- HARDCODED FILE PATHS ---
 input_file = 'bsb_tables_Unaltered.tsv'
 ot_output = 'bsb_old_testament.tsv'
 nt_output = 'bsb_new_testament_greek_sorted.tsv'
-books_dir = 'nt_books_greek_sorted'
 
 def process_and_split_bsb_bible(input_filepath):
     """
@@ -17,7 +15,7 @@ def process_and_split_bsb_bible(input_filepath):
     For the New Testament, removes the 'Heb Sort' column,
     regularizes 'Str Grk' numbers to the lexicon format (e.g., G0976),
     reorders the New Testament by Greek word order, repositions VerseIds, 
-    saves complete files, and splits the New Testament into individual files per books.
+    and saves complete files.
     """
     print(f"Loading data from {input_filepath}...")
     
@@ -101,9 +99,6 @@ def process_and_split_bsb_bible(input_filepath):
 
     nt_rows_clean = strip_heb_sort(nt_rows)
     
-    # Recalculate index for 'VerseId' in the new stripped header structure
-    new_verse_id_idx = new_header.index('VerseId')
-    
     with open(ot_output, mode='w', encoding='utf-8', newline='') as f:
         writer = csv.writer(f, delimiter='\t')
         writer.writerow(header)
@@ -116,39 +111,6 @@ def process_and_split_bsb_bible(input_filepath):
         
     print(f"\n[Saved] Old Testament -> {ot_output}")
     print(f"[Saved] Complete New Testament (Str Grk regularized & Heb columns removed) -> {nt_output}")
-    
-    # 6. Split the New Testament by book
-    os.makedirs(books_dir, exist_ok=True)
-    
-    books_data = {}
-    current_book = "Unknown"
-    
-    for row in nt_rows_clean:
-        v_id = row[new_verse_id_idx]
-        # Determine the current book based on the VerseId; if it has a value, extract the book name from it
-        if v_id and v_id.strip():
-            parts = v_id.strip().split()
-            if len(parts) > 1:
-                current_book = " ".join(parts[:-1])
-            else:
-                current_book = parts[0]
-                
-        if current_book not in books_data:
-            books_data[current_book] = []
-        books_data[current_book].append(row)
-        
-    # Export each book to its own TSV file
-    for book_name, rows in books_data.items():
-        safe_book_name = book_name.replace(' ', '_').replace('/', '_')
-        book_filename = os.path.join(books_dir, f"{safe_book_name}.tsv")
-        
-        with open(book_filename, mode='w', encoding='utf-8', newline='') as f:
-            writer = csv.writer(f, delimiter='\t')
-            writer.writerow(new_header)
-            writer.writerows(rows)
-        print(f"  -> Exported book: {book_name} ({len(rows)} rows) to {book_filename}")
-
-    print(f"\nAll New Testament books successfully processed and saved in: '{books_dir}/'")
 
 if __name__ == '__main__':
     process_and_split_bsb_bible(input_file)

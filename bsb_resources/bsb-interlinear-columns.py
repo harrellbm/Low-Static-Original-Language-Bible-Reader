@@ -14,7 +14,6 @@ Subcommands
   merge  Takes the .docx and the Greek .tsv and writes the finished .tsv with two new columns at
          the end, matched word-for-word to the Greek in each row: the English gloss, and the
          punctuation (, . ; ? : ! quotes ...) that follows that Greek-English pair in the text.
-         Also outputs individual book TSV files into a designated directory.
   text   (optional) Body text of the .docx to a .txt file (Greek + English, or one layer).
 
 Examples
@@ -376,40 +375,6 @@ def cmd_merge(args):
         for r in new_rows:
             out.write("\t".join(r) + "\n")
 
-    # ---- Export individual book TSVs ----
-    if not args.no_split_books:
-        books_dir = Path(args.books_dir)
-        books_dir.mkdir(parents=True, exist_ok=True)
-        
-        header_cols = header.split("\t")
-        verse_id_idx = header_cols.index("VerseId") if "VerseId" in header_cols else 9
-        
-        books_data = {}
-        current_book = "Unknown"
-        
-        for row in new_rows:
-            v_id = row[verse_id_idx].strip() if verse_id_idx < len(row) else ""
-            if v_id:
-                parts = v_id.split()
-                if len(parts) > 1:
-                    current_book = " ".join(parts[:-1])
-                else:
-                    current_book = parts[0]
-                    
-            if current_book not in books_data:
-                books_data[current_book] = []
-            books_data[current_book].append(row)
-            
-        print(f"\nExporting individual book files to '{books_dir}/'...", file=sys.stderr)
-        for book_name, rows in books_data.items():
-            safe_book_name = book_name.replace(' ', '_').replace('/', '_')
-            book_filename = books_dir / f"{safe_book_name}.tsv"
-            with open(book_filename, mode="w", encoding="utf-8", newline="\n") as bf:
-                bf.write(new_header + "\n")
-                for row in rows:
-                    bf.write("\t".join(row) + "\n")
-            print(f"  -> Exported book: {book_name} ({len(rows)} rows) to {book_filename}", file=sys.stderr)
-
     # ---- report ----
     print(f"\nTSV rows: {len(body)} | rows with a Greek word: {len(keys)} | docx words: {len(D)}", file=sys.stderr)
     print(f"Punctuation after {sum(1 for x in puncts if x)} words | "
@@ -446,12 +411,10 @@ def main():
     t.add_argument("--no-verse-numbers", action="store_true", help="drop verse numbers")
     t.set_defaults(func=cmd_text)
 
-    m = sub.add_parser("merge", help="add the English gloss and punctuation as columns to the Greek TSV and split by book")
+    m = sub.add_parser("merge", help="add the English gloss and punctuation as columns to the Greek TSV")
     m.add_argument("docx")
     m.add_argument("tsv")
     m.add_argument("-o", "--output", help="output .tsv (default: <tsv name>_interlinear_eng.tsv)")
-    m.add_argument("--books-dir", default="nt_books_interlinear_english", help="directory to output individual book TSV files (default: nt_books_interlinear_english)")
-    m.add_argument("--no-split-books", action="store_true", help="skip exporting individual book TSV files")
     m.add_argument("--header", default="BSB Interlinear English", help="name of the English column")
     m.add_argument("--punct-header", default="BSB Interlinear Punc",
                    help="name of the punctuation column (comma, period, ... after the word/gloss pair)")
