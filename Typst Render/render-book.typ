@@ -7,6 +7,14 @@
 #let title = "Revelation"
 #let data = load("../bsb_resources/Revelation_Morph.tsv")
 
+// Chapter/verse range to load into the reader. Leave as "" to load the whole book
+//   "2"          all of chapter 2
+//   "2-3"        chapters 2 through 3
+//   "2:5"        a single verse
+//   "2:1-17"     verses within one chapter
+//   "2:18-3:6"   across chapters
+#let verseRange = ""
+
 // Load Vocab list table
 #let vocab = load("../vocabulary_resources/brenden_gre_words.tsv")
 
@@ -46,6 +54,57 @@
 #let strongsLex = 0
 #let greekLex = 3
 #let glossLex = 6
+
+// Turn a range string into a (start, end) pair of sortable verse numbers
+#let parseRange(range) = {
+  let clean = range.replace(regex("\\s"), "").replace("–", "-")
+  let found = clean.match(regex("^(\\d+)(:(\\d+))?(-(\\d+)(:(\\d+))?)?$"))
+  assert(found != none, message: "Could not read verseRange \"" + range + "\". Try something like \"2\", \"2-3\", or \"2:18-3:6\"")
+
+  let (ch1, _, v1, dash, num2, _, v2) = found.captures
+  let key(ch, v) = int(ch) * 1000 + int(v)
+
+  let start = key(ch1, if v1 == none { 0 } else { v1 })
+  let end = if dash == none {
+    // Single chapter or single verse
+    key(ch1, if v1 == none { 999 } else { v1 })
+  } else if v2 != none {
+    key(num2, v2)
+  } else if v1 != none {
+    // "2:1-17": the last number is a verse in the same chapter
+    key(ch1, num2)
+  } else {
+    // "2-3": the last number is a chapter
+    key(num2, 999)
+  }
+  assert(start <= end, message: "verseRange \"" + range + "\" ends before it starts")
+  (start, end)
+}
+
+// Keep the header row plus every row that falls inside the range
+#let filterByRange(rows, range) = {
+  if range.trim() == "" { return rows }
+
+  let (start, end) = parseRange(range)
+  let current = 0
+  let kept = (rows.first(),)
+
+  for row in rows.slice(1) {
+    // Only the first word of a verse has a verse id, so remember the last one seen
+    let ref = row.at(verseid).match(regex("(\\d+):(\\d+)$"))
+    if ref != none {
+      current = int(ref.captures.at(0)) * 1000 + int(ref.captures.at(1))
+    }
+    if current >= start and current <= end {
+      kept.push(row)
+    }
+  }
+
+  assert(kept.len() > 1, message: "No verses found for verseRange \"" + range + "\"")
+  kept
+}
+
+#let data = filterByRange(data, verseRange)
 
 // Collect all the data we need from the TSV files
 // Slice will take off the header. At() will chose the column
@@ -87,7 +146,6 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 
 //TODO: figure out greek puncuation
 //TODO: figure out verb stuff
-//TODO: chapter verse range for reader 
 //TODO: sepatate settings files 
 
 /* ----- Reader Settings ----- */
