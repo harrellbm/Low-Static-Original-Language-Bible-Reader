@@ -5,7 +5,7 @@
 //#let title = "1 John"
 //#let data = load("1_John_Morph.tsv")
 #let title = "Revelation"
-#let data = load("../bsb_resources/Revelation_Morph.tsv")
+#let data = load("../bsb_resources/bsb_nt_interlinear_morph_books/Revelation.tsv")
 
 // Chapter/verse range to load into the reader. Leave as "" to load the whole book
 //   "2"          all of chapter 2
@@ -31,18 +31,19 @@
 #let strongid = 9
 #let greCol = 4
 
-#let engCol = 21
-#let engPuncCol = 22
+#let begQuoteCol = 21
+#let engCol = 22
+#let engPuncCol = 23
 
-#let speechCol = 23
-#let caseCol = 24
-#let gendCol = 25
-#let numCol = 26
-#let persCol = 27
-#let aspectTenseCol = 28
-#let moodCol = 29
-#let voiceCol = 30
-#let degCol = 31 
+#let speechCol = 24
+#let caseCol = 25
+#let gendCol = 26
+#let numCol = 27
+#let persCol = 28
+#let aspectTenseCol = 29
+#let moodCol = 30
+#let voiceCol = 31
+#let degCol = 32 
 
 // Vocab Columns needed from TSV file
 #let vocabWordCol = 0
@@ -117,9 +118,10 @@
 #let strongs = data.slice(1).map(row=> row.at(strongid)) 
 #let aspectTense = data.slice(1).map(row=> row.at(aspectTenseCol)) 
 #let mood = data.slice(1).map(row=> row.at(moodCol)) 
+#let begQuote = data.slice(1).map(row=> row.at(begQuoteCol)) 
 
-// Pair English text, Greek text, Part of speech, Case, aspect/tense, mood, English Puncuation, verse id, and strongs id columns
-#let wordPair = engWords.zip(greWords, speech, case, aspectTense, mood, punc, verse, strongs)
+// Pair English text, Greek text, Part of speech, Case, aspect/tense, mood, English Puncuation, verse id, strongs id, and opening quote columns
+#let wordPair = engWords.zip(greWords, speech, case, aspectTense, mood, punc, verse, strongs, begQuote)
 
 // Load list of vocab words that can be toggled individually according to the TSV file
 #let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol))
@@ -393,7 +395,7 @@ text(size: 0.8em,
 
 /* ----- Reader Functions ----- */
 // format pairs of words staking main word on top of help word
-#let text_pair(word, case, aspectTense, punc, under, help, verse) = {
+#let text_pair(word, case, aspectTense, punc, under, help, verse, begQuote) = {
   let tint
   if case != "" and caseColor == true {
     tint = text_colors.at(case)
@@ -408,9 +410,9 @@ text(size: 0.8em,
 
   // Check if word is english and underline if it is so that all english words that come from a single greek word stay together visually
   if under == true {
-    styledWord = underline[#word#punc]
+    styledWord = underline[#begQuote#word#punc]
   } else {
-    styledWord = [#word#punc]
+    styledWord = [#begQuote#word#punc]
   }
 
   // Check if we should display help word
@@ -436,7 +438,7 @@ text(size: 0.8em,
 #let vocabInText = ()
 #let extraVocab = ()
 
-#for (engWord, greWord, speech, case, aspectTense, mood, punc, verse, strongs) in wordPair {
+#for (engWord, greWord, speech, case, aspectTense, mood, punc, verse, strongs, begQuote) in wordPair {
   let word = engWord
   let under = true
   let help = ""
@@ -526,7 +528,7 @@ text(size: 0.8em,
     lines.push([#h(1em)])
   }
   
-  lines.push(text_pair(word, case, aspectTense, punc, under, help, id))
+  lines.push(text_pair(word, case, aspectTense, punc, under, help, id, begQuote))
   
   if punc.contains(regex("[;;.!?—]")) {
     lines.push([#h(0.3em)])
