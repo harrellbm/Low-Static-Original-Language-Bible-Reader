@@ -185,8 +185,8 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
   "Relative Pronoun": ("English", 2), // Relative Pronoun split from other pronouns at level 2
 
   // Noun Family B (Case, Gender, Number, Person) Parts of Speech
-  "Personal Pronoun": ("English", 2), //Personal Pronoun split from other pronouns at level 2
-  "Reflexive Pronoun": ("English", 2), //Reflexive Pronoun split from other pronouns at level 2
+  "Personal Pronoun": ("English", 1), //Personal Pronoun split from other pronouns at level 2
+  "Reflexive Pronoun": ("English", 1), //Reflexive Pronoun split from other pronouns at level 2
 
   // Finite Verb Family (Aspect, Mood, Voice, Number, Person) Parts of Speech
         // Infinite Verb Family (Aspect, Voice) Parts of Speech
