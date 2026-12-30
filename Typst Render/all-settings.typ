@@ -9,7 +9,7 @@
 
 /* ----- Required ----- */
 #let title = "Revelation Level A"
-#let data = csv("../bsb_resources/bsb_nt_interlinear_morph_books/Revelation.tsv", delimiter: "\t")
+#let dataPath = "../bsb_resources/bsb_nt_interlinear_morph_books/Revelation.tsv"
 
 /* ----- Content ----- */
 // ""          whole book
@@ -21,8 +21,8 @@
 #let verseRange = ""
 
 // Use auto for the shared files, or load your own as shown
-#let vocab = csv("../vocabulary_resources/brenden_gre_words.tsv", delimiter: "\t")
-#let lexicon = csv("../vocabulary_resources/TBESG_Greek_Lexicon_small.tsv", delimiter: "\t")
+#let vocabPath = "../vocabulary_resources/brenden_gre_words.tsv"
+#let lexiconPath = "../vocabulary_resources/TBESG_Greek_Lexicon_small.tsv"
 
 /* ----- Reader Settings ----- */
 #let caseColor = true          // color words by case
