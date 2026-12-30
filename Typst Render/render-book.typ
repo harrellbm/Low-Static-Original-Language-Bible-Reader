@@ -1,30 +1,16 @@
-/* ----- Data Loading Settings ----- */
-// Trim cells of any whitespace as we load them
-#let load(path) = csv(path, delimiter: "\t")  .map(row => row.map(cell => cell.trim()))
-// Load Translation Table
-//#let title = "1 John"
-//#let data = load("1_John_Morph.tsv")
-#let title = "Revelation"
-#let data = load("../bsb_resources/bsb_nt_interlinear_morph_books/Revelation.tsv")
+// render-book.typ: the core file. This is the one you compile.
+// Change the import line below to build a different reader.
+#import "all-settings.typ" as settings
 
-// Chapter/verse range to load into the reader. Leave as "" to load the whole book
-//   "2"          all of chapter 2
-//   "2-3"        chapters 2 through 3
-//   "2:5"        a single verse
-//   "2:1-17"     verses within one chapter
-//   "2:18-3:6"   across chapters
-#let verseRange = ""
+// Any setting the file leaves out keeps its default (see defaultSettings below).
+// File paths inside a settings file are relative to that settings file.
 
-// Load Vocab list table
-#let vocab = load("../vocabulary_resources/brenden_gre_words.tsv")
-
-// Load Lexicon from table
-#let lexicon = load("../vocabulary_resources/TBESG_Greek_Lexicon_small.tsv")
-
-// Use to check header titles: Access row 0, column 1 
-//#data.at(0).at(28)
-//#vocab.at(0).at(6)
-//#lexicon.at(0).at(6)
+/* ============================================================
+   Constants
+   ============================================================ */
+// Shared files used when a settings file doesn't supply its own
+#let defaultVocabPath = "../vocabulary_resources/greek_top50.tsv"
+#let defaultLexiconPath = "../vocabulary_resources/TBESG_Greek_Lexicon_small.tsv"
 
 // Data Columns Needed from TSV file
 #let verseid = 10
@@ -56,117 +42,7 @@
 #let greekLex = 3
 #let glossLex = 6
 
-// Turn a range string into a (start, end) pair of sortable verse numbers
-#let parseRange(range) = {
-  let clean = range.replace(regex("\\s"), "").replace("–", "-")
-  let found = clean.match(regex("^(\\d+)(:(\\d+))?(-(\\d+)(:(\\d+))?)?$"))
-  assert(found != none, message: "Could not read verseRange \"" + range + "\". Try something like \"2\", \"2-3\", or \"2:18-3:6\"")
-
-  let (ch1, _, v1, dash, num2, _, v2) = found.captures
-  let key(ch, v) = int(ch) * 1000 + int(v)
-
-  let start = key(ch1, if v1 == none { 0 } else { v1 })
-  let end = if dash == none {
-    // Single chapter or single verse
-    key(ch1, if v1 == none { 999 } else { v1 })
-  } else if v2 != none {
-    key(num2, v2)
-  } else if v1 != none {
-    // "2:1-17": the last number is a verse in the same chapter
-    key(ch1, num2)
-  } else {
-    // "2-3": the last number is a chapter
-    key(num2, 999)
-  }
-  assert(start <= end, message: "verseRange \"" + range + "\" ends before it starts")
-  (start, end)
-}
-
-// Keep the header row plus every row that falls inside the range
-#let filterByRange(rows, range) = {
-  if range.trim() == "" { return rows }
-
-  let (start, end) = parseRange(range)
-  let current = 0
-  let kept = (rows.first(),)
-
-  for row in rows.slice(1) {
-    // Only the first word of a verse has a verse id, so remember the last one seen
-    let ref = row.at(verseid).match(regex("(\\d+):(\\d+)$"))
-    if ref != none {
-      current = int(ref.captures.at(0)) * 1000 + int(ref.captures.at(1))
-    }
-    if current >= start and current <= end {
-      kept.push(row)
-    }
-  }
-
-  assert(kept.len() > 1, message: "No verses found for verseRange \"" + range + "\"")
-  kept
-}
-
-#let data = filterByRange(data, verseRange)
-
-// Collect all the data we need from the TSV files
-// Slice will take off the header. At() will chose the column
-#let engWords = data.slice(1).map(row => row.at(engCol))
-#let greWords = data.slice(1).map(row => row.at(greCol))
-#let speech = data.slice(1).map(row=> row.at(speechCol))
-#let case = data.slice(1).map(row=> row.at(caseCol))
-#let punc = data.slice(1).map(row=> row.at(engPuncCol)) 
-#let verse = data.slice(1).map(row=> row.at(verseid)) 
-#let strongs = data.slice(1).map(row=> row.at(strongid)) 
-#let aspectTense = data.slice(1).map(row=> row.at(aspectTenseCol)) 
-#let mood = data.slice(1).map(row=> row.at(moodCol)) 
-#let begQuote = data.slice(1).map(row=> row.at(begQuoteCol)) 
-
-// Pair English text, Greek text, Part of speech, Case, aspect/tense, mood, English Puncuation, verse id, strongs id, and opening quote columns
-#let wordPair = engWords.zip(greWords, speech, case, aspectTense, mood, punc, verse, strongs, begQuote)
-
-// Load list of vocab words that can be toggled individually according to the TSV file
-#let vocabList = vocab.slice(1).map(row=> row.at(vocabStrCol))
-#let vocabWord = vocab.slice(1).map(row=> row.at(vocabWordCol))
-#let vocabGloss = vocab.slice(1).map(row=> row.at(vocabGlossCol))
-#let vocabIncYesNo = vocab.slice(1).map(row=> row.at(vocabIncludeCol))
-
-// Pair the strongs code, word, gloss, and the include value
-#let vocabPair = vocabList.zip(vocabWord, vocabGloss, vocabIncYesNo)
-// Filter out words marked as false
-#let filteredVocab = vocabPair.filter(((num, word, def, label)) => label != "false")
-
-/* ----- Inital Page Setup ----- */
-#set document(author: "Brenden Harrell", title: "Low-Static Greek Reader")
-#set page(paper: "us-letter", numbering:"1 of 1",
-margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
-  header: context {
-    if counter(page).get().first() > 1 [ #align(left, strong(title))]}
-) 
-#show heading: set align(center)
-#show heading.where(level: 3): set align(left)
-// Fonts
-#set text(size: 16pt, font: ("Gentium Book Plus","Noto Serif","Noto Sans", "PT Serif"))
-
-//TODO: figure out greek puncuation
-//TODO: figure out verb stuff
-//TODO: sepatate settings files 
-
-/* ----- Reader Settings ----- */
-// Toggle parts of speech "Greek" or "English"
-// Toggle help level by number
-  // 0 help word turned off
-  // 1 simplified help words. All types of Pronouns, Particles, and Verbs grouped together.
-  // 2 detailed base category help words. Pronouns and Particle split into full base categories. Verbs split into three main types.
-  // 3 detailed mood help words. Verbs split into full mood categories.
-
-// Turn Word colors on or off
-#let caseColor = true 
-#let aspectTenseColor = true 
-
-// Include custom Vocab or not
-#let vocabInclude = true
-#let addGlossary = true
-
-#let langSettings = (
+#let defaultLangSettings = (
   // Helper Family (Uninflected) Parts of Speech
   "Adverb": ("English", 1), // Adverb
   "Conjunction": ("Greek", 0), // Conjuction
@@ -202,7 +78,7 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
 )
 
 // Colors to help identify a word's case (nouns) or aspect (verbs)
-#let text_colors = (
+#let defaultTextColors = (
    "regular":rgb("100f0f"), // Regular Black - Flexoki black
    
   // Case Colors
@@ -220,396 +96,494 @@ margin: (top:3em, left:3.5em, right:2.5em, bottom: 3em),
   "Aorist": rgb("#693501"),// Aorist - Brown custom color 693501
   "Perfect":rgb("#ad8301"), // Perfect - Gold - Flexoki yellow-600
   "Pluperfect":rgb("#61605c"), // Pluperfect - Silver - Flexoki base-600
-  
 )
 
-/* ----- Lengends and Opening Chart ----- */
-// Printed legends on top of page
-#let caseColorLegend = [
-  Case Color Legend: 
-  #text(size:0.9em, fill:text_colors.at("Nominative"))[Nominative] 
-  #text(size:0.9em, fill:text_colors.at("Accusative"))[Accusative] 
-  #text(size:0.9em, fill:text_colors.at("Genitive"))[Genitive] 
-  #text(size:0.9em, fill:text_colors.at("Dative"))[Dative] 
-  #text(size:0.9em, fill:text_colors.at("Vocative"))[Vocative]
-]
+#let pronouns = (
+  "Demonstrative Pronoun", "Interrogative/Indefinite Pronoun", "Reciprocal Pronoun",
+  "Relative Pronoun", "Personal Pronoun", "Reflexive Pronoun",
+)
+#let particles = ("Particle", "Interrogative Particle")
 
-#let aspectColorLegend = [
-  Aspect Legend: 
-  #text(size:0.9em, fill:text_colors.at("Present"))[Present]
-  #text(size:0.9em, fill:text_colors.at("Imperfect"))[Imperfect]
-  #text(size:0.9em, fill:text_colors.at("Future"))[Future] 
-  #text(size:0.9em, 
-  fill:text_colors.at("Aorist"))[Aorist] 
-  #text(size:0.9em, fill:text_colors.at("Perfect"))[Perfect] 
-  #text(size:0.9em, fill:text_colors.at("Pluperfect"))[Pluperfect] 
-]
+/* ============================================================
+   Settings
+   ============================================================ */
+#let defaultSettings = (
+  // Content
+  title: "Default Title",
+  data: none,              // required: rows from csv(..., delimiter: "\t")
+  verseRange: "",          // "2", "2-3", "2:5", "2:1-17", "2:18-3:6"
+  vocab: auto,             // rows, or auto for the shared list
+  lexicon: auto,           // rows, or auto for the shared lexicon
+  // Reader
+  caseColor: true,
+  aspectTenseColor: true,
+  vocabInclude: true,
+  addGlossary: true,
+  lang: (:),               // only the parts of speech you want to change
+  colors: (:),             // only the colors you want to change
+  // Page
+  author: "Brenden Harrell",
+  documentTitle: "Low-Static Greek Reader",
+  paper: "us-letter",
+  fontSize: 16pt,
+  fonts: ("Gentium Book Plus", "Noto Serif", "Noto Sans", "PT Serif"),
+)
 
-// Tables to display how each part of speech is rendered in the following reader
-#let layer_chart(settings) = {
-// Show what layer is which language and if help word is displayed   
-text(size: 0.8em,
-  [#grid(
-    columns: (1fr, 1fr, 1fr, 1fr),
-    align: center,
-    stroke: rgb(10,10,10),
-    rows: (1.4em),
-    inset: 0.4em,
-    grid.cell(colspan: 4, [*Helper Family* (Uninflected)]),
-    grid.cell([*Part of Speech*]  ),
-    grid.cell([*Language*]),
-    grid.cell([*Help Level*]),
-    grid.cell([*In Text*]),
-    
-        grid.cell([Adverbs]),
-    grid.cell(langSettings.at("Adverb").at(0)),
-    grid.cell([#langSettings.at("Adverb").at(1)]),
-    grid.cell(if speech.contains("Adverb"){"Yes"} else {"No"}),
-    
-      grid.cell([Conjunctions]),
-    grid.cell(langSettings.at("Conjunction").at(0)),
-    grid.cell([#langSettings.at("Conjunction").at(1)]),
-    grid.cell(if speech.contains("Conjunction"){"Yes"} else {"No"}),
-    
-          grid.cell([Particle]),
-    grid.cell(langSettings.at("Particle").at(0)),
-    grid.cell([#langSettings.at("Particle").at(1)]),
-    grid.cell(if speech.contains("Particle"){"Yes"} else {"No"}),
-        
-          grid.cell([Prepositions]),
-    grid.cell(langSettings.at("Preposition").at(0)),
-    grid.cell([#langSettings.at("Preposition").at(1)]),
-    grid.cell(if speech.contains("Preposition"){"Yes"} else {"No"}),
-    
-      grid.cell([Interjections]),
-    grid.cell(langSettings.at("Interjection").at(0)),
-    grid.cell([#langSettings.at("Interjection").at(1)]),
-    grid.cell(if speech.contains("Interjection"){"Yes"} else {"No"}),
-  
-        grid.cell([Interrogative Particle]),
-    grid.cell(langSettings.at("Interrogative Particle").at(0)),
-    grid.cell([#langSettings.at("Interrogative Particle").at(1)]),
-    grid.cell(if speech.contains("Interrogative Particle"){"Yes"} else {"No"}),
-  )
-  #v(0em)
-  #grid(
-    columns: (1fr, 1fr, 1fr, 1fr),
-    align: center,
-    stroke: rgb(10,10,10),
-    rows: (),
-    inset: 0.4em,
-    grid.cell(colspan: 4, [*Noun Family* (Case, Gender, Number Based)]),
-    grid.cell([*Part of Speech*]),
-    grid.cell([*Language*]),
-    grid.cell([*Help Level*]),
-    grid.cell([*In Text*]),
-    
-      grid.cell([Article]),
-    grid.cell(langSettings.at("Article").at(0)),
-    grid.cell([#langSettings.at("Article").at(1)]),
-    grid.cell(if speech.contains("Article"){"Yes"} else {"No"}),
-    
-      grid.cell([Adjectives]),
-    grid.cell(langSettings.at("Adjective").at(0)),
-    grid.cell([#langSettings.at("Adjective").at(1)]),
-    grid.cell(if speech.contains("Adjective"){"Yes"} else {"No"}),
-    
-      grid.cell([Demonstrative Pronouns]),
-    grid.cell(langSettings.at("Demonstrative Pronoun").at(0)),
-    grid.cell([#langSettings.at("Demonstrative Pronoun").at(1)]),
-    grid.cell(if speech.contains("Demonstrative Pronoun"){"Yes"} else {"No"}),
-    
-      grid.cell([Interrogative/Indefinite Pronouns]),
-    grid.cell(langSettings.at("Interrogative/Indefinite Pronoun").at(0)),
-    grid.cell([#langSettings.at("Interrogative/Indefinite Pronoun").at(1)]),  
-    grid.cell(if speech.contains("Interrogative/Indefinite Pronoun"){"Yes"} else {"No"}),
-
-      grid.cell([Nouns]),
-    grid.cell(langSettings.at("Noun").at(0)),
-    grid.cell([#langSettings.at("Noun").at(1)]),
-    grid.cell(if speech.contains("Noun"){"Yes"} else {"No"}),
-      
-        grid.cell([Reciprocal Pronouns]),
-    grid.cell(langSettings.at("Reciprocal Pronoun").at(0)),
-    grid.cell([#langSettings.at("Reciprocal Pronoun").at(1)]),
-    grid.cell(if speech.contains("Reciprocal Pronoun"){"Yes"} else {"No"}),
-    
-      grid.cell([Relative Pronouns]),
-    grid.cell(langSettings.at("Relative Pronoun").at(0)),
-    grid.cell([#langSettings.at("Relative Pronoun").at(1)]),
-    grid.cell(if speech.contains("Relative Pronoun"){"Yes"} else {"No"}),
-    
-    grid.cell(colspan: 4, [*Noun Family* (Case, Gender, Number, Person Based)]),
-    grid.cell([*Part of Speech*]),
-    grid.cell([*Language*]),
-    grid.cell([*Help Level*]),
-    grid.cell([*In Text*]),
-    
-      grid.cell([Personal Pronouns]),
-    grid.cell(langSettings.at("Personal Pronoun").at(0)),
-    grid.cell([#langSettings.at("Personal Pronoun").at(1)]),
-    grid.cell(if speech.contains("Personal Pronoun"){"Yes"} else {"No"}),
-
-      grid.cell([Reflexive Pronouns]),
-    grid.cell(langSettings.at("Reflexive Pronoun").at(0)),
-    grid.cell([#langSettings.at("Reflexive Pronoun").at(1)]),
-    grid.cell(if speech.contains("Reflexive Pronoun"){"Yes"} else {"No"}),
-
-  )
-  #v(0em)
-  #grid(
-    columns: (1fr, 1fr, 1fr, 1fr),
-    align: center,
-    stroke: rgb(10,10,10),
-    rows: (1.4em),
-    inset: 0.4em,
-    grid.cell(colspan: 4, [*Verb Family* (Aspect/Tense Based + Finite Verbs are Mood Based)]),
-    grid.cell([*Part of Speech*]),
-    grid.cell([*Language*]),
-    grid.cell([*Help Level*]),
-    grid.cell([*In Text*]),
-    
-        grid.cell([Verbs]),
-    grid.cell(langSettings.at("Verb").at(0)),
-    grid.cell([#langSettings.at("Verb").at(1)]),
-    grid.cell(if speech.contains("Verb"){"Yes"} else {"No"}),
-
-    grid.cell(colspan: 4, [*Miscellaneous*]),
-    grid.cell([*Part of Speech*]),
-    grid.cell([*Language*]),
-    grid.cell([*Help*]),
-    grid.cell([*In Text*]),
-    
-      grid.cell([Hebrew Word]),
-    grid.cell(langSettings.at("Hebrew Word").at(0)),
-    grid.cell([#langSettings.at("Hebrew Word").at(1)]), 
-    grid.cell(if speech.contains("Hebrew Word"){"Yes"} else {"No"}),
-        
-      grid.cell([Indeclinable]),
-    grid.cell(langSettings.at("Indeclinable").at(0)),
-    grid.cell([#langSettings.at("Indeclinable").at(1)]),
-    grid.cell(if speech.contains("Indeclinable"){"Yes"} else {"No"}),
-    )
-  ])
+// Stop on misspelled names, which would otherwise be silently ignored
+#let checkNames(given, allowed, label) = {
+  for name in given.keys() {
+    assert(name in allowed, message: "Unknown " + label + ": " + name)
+  }
 }
 
-/* ----- Reader Functions ----- */
-// format pairs of words staking main word on top of help word
-#let text_pair(word, case, aspectTense, punc, under, help, verse, begQuote) = {
-  let tint
-  if case != "" and caseColor == true {
-    tint = text_colors.at(case)
-  } else if aspectTense != "" and aspectTenseColor == true {
-    tint = text_colors.at(aspectTense)
-  } else {
-    tint = text_colors.at("regular") 
-  }
-   
-  let styledWord 
-  let helpWord = ""
-
-  // Check if word is english and underline if it is so that all english words that come from a single greek word stay together visually
-  if under == true {
-    styledWord = underline[#begQuote#word#punc]
-  } else {
-    styledWord = [#begQuote#word#punc]
-  }
-
-  // Check if we should display help word
-  if help != "" {
-    helpWord = help
-  }
-
-  box(stroke: none, inset: (right:0em,left:0em, bottom:0.2em))[
-    #align(center)[#stack(
-      dir: ttb,
-      spacing: 0.4em,
-      text(fill: tint, styledWord),
-      text(size: 0.7em, emph[#helpWord]),)]]
-  h(0.5em)
+// Fill in every setting the file didn't define
+#let loadSettings(overrides) = {
+  checkNames(overrides, defaultSettings, "setting")
+  let config = defaultSettings + overrides
+  checkNames(config.lang, defaultLangSettings, "part of speech in lang")
+  checkNames(config.colors, defaultTextColors, "name in colors")
+  assert(config.data != none, message: "The settings file needs to define data")
+  // These two merge entry by entry instead of being replaced
+  config.lang = defaultLangSettings + config.lang
+  config.colors = defaultTextColors + config.colors
+  config
 }
 
+/* ============================================================
+   Data Loading
+   ============================================================ */
+// Trim cells of any whitespace
+#let trimCells(rows) = rows.map(row => row.map(cell => cell.trim()))
 
-// Display as paragraphs and space for commas and periods
-#let lines = () 
-// filter out all empty rows 
-#let wordCount = wordPair.filter(w => w.at(0) != "" and w.at(0) != " ").len()
-#let unTranslatedCount = 0
-#let vocabInText = ()
-#let extraVocab = ()
+// Use the settings file's rows, or load the shared file
+#let loadTable(rows, defaultPath) = trimCells(
+  if rows == auto { csv(defaultPath, delimiter: "\t") } else { rows }
+)
 
-#for (engWord, greWord, speech, case, aspectTense, mood, punc, verse, strongs, begQuote) in wordPair {
-  let word = engWord
-  let under = true
-  let help = ""
-  let id = ""
+// Turn a range string into a (start, end) pair of sortable verse numbers
+#let parseRange(range) = {
+  let clean = range.replace(regex("\\s"), "").replace("–", "-")
+  let found = clean.match(regex("^(\\d+)(:(\\d+))?(-(\\d+)(:(\\d+))?)?$"))
+  assert(found != none, message: "Could not read verseRange \"" + range + "\". Try something like \"2\", \"2-3\", or \"2:18-3:6\"")
 
-  //Don't print anything for empty row
-  if word == "" or word == " "{
-    continue
-  } 
-  
-  // Check to see if we have a verse id at this word or not
-  if verse != "" {
-    // If we do we will start with and Verse Number
-    // Take of the book name and keep the chapter and verse number
-    id = verse.find(regex("\\d+:\\d+$"))
+  let (ch1, _, v1, dash, num2, _, v2) = found.captures
+  let key(ch, v) = int(ch) * 1000 + int(v)
+
+  let start = key(ch1, if v1 == none { 0 } else { v1 })
+  let end = if dash == none {
+    // Single chapter or single verse
+    key(ch1, if v1 == none { 999 } else { v1 })
+  } else if v2 != none {
+    key(num2, v2)
+  } else if v1 != none {
+    // "2:1-17": the last number is a verse in the same chapter
+    key(ch1, num2)
+  } else {
+    // "2-3": the last number is a chapter
+    key(num2, 999)
   }
+  assert(start <= end, message: "verseRange \"" + range + "\" ends before it starts")
+  (start, end)
+}
 
-  // Check if Part of Speech is defined
-  if speech != ""{
-    // If it is we display the help word by level
-    if langSettings.at(speech).at(1) == 0 {
-      //Empty Help Word for level 0
-      help = ""
-    } else if langSettings.at(speech).at(1) == 1 {
-      // Simplified help words for level 1
-      if speech == "Demonstrative Pronoun" or speech == "Interrogative/Indefinite Pronoun" or speech == "Reciprocal Pronoun" or speech == "Relative Pronoun" or speech == "Personal Pronoun" or speech == "Reflexive Pronoun"{
-        help = "Pronoun"
-      } else if speech == "Particle" or speech == "Interrogative Particle" { 
-        help = "Particle"
-      } else {
-        help = speech
-      }
-    } else if langSettings.at(speech).at(1) == 2 {
-      // introduce the main categories of verbs for level 2
-      if speech == "Verb"{
-        if mood == "Participle"{
-          help = mood
-        } else if mood == "Infinitive"{
-         help = mood
-       } else {
-         help = "Finite Verb"
-       }
-      } else {
-        // Detailed part of speech categories for all other parts on level 2
-        help = speech
-      }
-    } else if langSettings.at(speech).at(1) == 3 {
-       // Detailed mood categories of verbs for level 3
-      if speech == "Verb"{
-        help = mood
-      } else {
-        // No difference from level 2 for all other parts than verbs
-        help = speech
-      }
+// Keep the header row plus every row that falls inside the range
+#let filterByRange(rows, range) = {
+  // If the range is empty, return all rows unfiltered
+  if range.trim() == "" { return rows }
+
+  let (start, end) = parseRange(range)
+  let current = 0
+  let kept = (rows.first(),)
+
+  for row in rows.slice(1) {
+    // Only the first word of a verse has a verse id, so remember the last one seen
+    let ref = row.at(verseid).match(regex("(\\d+):(\\d+)$"))
+    if ref != none {
+      current = int(ref.captures.at(0)) * 1000 + int(ref.captures.at(1))
     }
-
-    
-    // Check if word is on our vocabulary list and if we are including vocabulary
-    let onList = vocabInclude and filteredVocab.any(((num, word, def, label)) => num == strongs)
-    
-    // Check if we are using the greek word for this part of speech.
-    let inGreek = langSettings.at(speech).at(0) == "Greek"
-
-    // If we are using the greek do not underline it and set the greek word
-    if inGreek or onList {
-      word = greWord
-      under = false
-
-      // Keep count of which greek words have been seen in the text
-      if onList {
-        if vocabInText.all(r => r.at(0) != strongs) {
-          vocabInText.push(filteredVocab.find(r => r.at(0) == strongs))
-        }
-      } else if strongs not in extraVocab {
-        extraVocab.push(strongs)
-      }
+    if current >= start and current <= end {
+      kept.push(row)
     }
   }
 
-  if word == greWord {
-    unTranslatedCount = unTranslatedCount + 1
-  }
-
-  if id != "" {
-    lines.push([#v(0.5em)])
-    lines.push([#text(baseline: -1em)[*#id*]])
-    lines.push([#h(1em)])
-  }
-  
-  lines.push(text_pair(word, case, aspectTense, punc, under, help, id, begQuote))
-  
-  if punc.contains(regex("[;;.!?—]")) {
-    lines.push([#h(0.3em)])
-  }
+  assert(kept.len() > 1, message: "No verses found for verseRange \"" + range + "\"")
+  kept
 }
 
-/* ----- Final Page Setup ----- */
-// Front Page
-#v(-1em)
-#align(center)[#text(size:2em, strong(title))]
-#v(-1em)
-#layer_chart(langSettings)
-#v(0em)
-#if caseColor == true [
-  #caseColorLegend \
-]
+// Turn a text row into a named record
+#let toWord(row) = (
+  english: row.at(engCol),
+  greek: row.at(greCol),
+  speech: row.at(speechCol),
+  case: row.at(caseCol),
+  aspectTense: row.at(aspectTenseCol),
+  mood: row.at(moodCol),
+  punc: row.at(engPuncCol),
+  verse: row.at(verseid),
+  strongs: row.at(strongid),
+  begQuote: row.at(begQuoteCol),
+)
 
-#if aspectTenseColor == true [
-  #aspectColorLegend \
-]
+#let toVocab(row) = (
+  strongs: row.at(vocabStrCol),
+  word: row.at(vocabWordCol),
+  gloss: row.at(vocabGlossCol),
+  included: row.at(vocabIncludeCol),
+)
 
-#if extraVocab.len() > 0 or vocabInText.len() > 0 [
-  // Running count of Greek vocabulary included
-  Vocab Count: 
-  #(extraVocab.len() + vocabInText.len()) 
-  #h(1em) 
-  // Total percentage of text in Greek
-  Percentage in Greek: #calc.round((unTranslatedCount / wordCount) * 100, digits: 1)%
-
-]
-#pagebreak()
-
-// Auto Generated Glossary
-#if addGlossary and vocabInText.len() > 0 [
-  
-#let vocabSort = vocabInText.sorted()
-#let extraVocabSort = extraVocab.sorted()
-
-#align(center)[#text(size:1.5em, weight:"bold", "Glossary")]
-#v(-1em)
-
-_Words from Vocabulary List:_
-#v(-0.5em)
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.6em,
-  //stroke: black,
-  ..vocabSort.map(entry => [
-    #text(size: 0.9em, weight: "bold", entry.at(1))
-    \-
-    #text(size: 0.9em, weight: "regular", entry.at(2))
-  ]))
-
-#let extraLexRows = ()
-#let missing = ()
-
-#for strong in extraVocabSort {
-  let row = lexicon.find(r => r.at(strongsLex) == strong)
-  if row == none { missing.push(strong) } else { extraLexRows.push(row) }
+// Every word in the chosen verses (slice drops the header row)
+#let loadWords(config) = {
+  let rows = filterByRange(trimCells(config.data), config.verseRange)
+  rows.slice(1).map(toWord)
 }
 
+// Vocabulary entries, minus the ones switched off in the file
+#let loadVocab(config) = {
+  if not config.vocabInclude { return () }
+  let rows = loadTable(config.vocab, defaultVocabPath)
+  rows.slice(1).map(toVocab).filter(entry => entry.included != "false")
+}
 
-#if addGlossary and extraVocab.len() > 0 [
-_Words from Parts of Speech Settings:_
-#v(-0.5em)
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.6em,
-  //stroke: black,
-  ..extraLexRows.map(entry => [
-    #text(size: 0.9em, weight: "bold",entry.at(greekLex))
-    \-
-    #text(size: 0.9em, weight: "regular",entry.at(glossLex))
-  ]))
-#if missing != () [
-   Words not found in lexicon: #missing 
+/* ============================================================
+   Word Processing
+   ============================================================ */
+// Level 1: simplified help words
+#let simpleHelp(speech) = {
+  if speech in pronouns { "Pronoun" }
+  else if speech in particles { "Particle" }
+  else { speech }
+}
+
+// Level 2: verbs split into finite, infinitive, and participle
+#let categoryHelp(speech, mood) = {
+  if speech != "Verb" { speech }
+  else if mood in ("Participle", "Infinitive") { mood }
+  else { "Finite Verb" }
+}
+
+// Level 3: verbs split by mood
+#let moodHelp(speech, mood) = if speech == "Verb" { mood } else { speech }
+
+#let helpWord(speech, mood, level) = {
+  if level == 1 { simpleHelp(speech) }
+  else if level == 2 { categoryHelp(speech, mood) }
+  else if level == 3 { moodHelp(speech, mood) }
+  else { "" }
+}
+
+// Decide how one word appears. Adds these fields to the word:
+//   shown       the text to print
+//   isEnglish   underline it
+//   help        the small word underneath
+//   vocabEntry  its vocabulary list entry, or none
+//   needsGloss  Greek because of the lang settings, so look it up in the lexicon
+#let resolveWord(word, config, vocab) = {
+  let result = word + (
+    shown: word.english, isEnglish: true, help: "", vocabEntry: none, needsGloss: false,
+  )
+  if word.speech == "" { return result }
+
+  let (language, level) = config.lang.at(word.speech)
+  let entry = vocab.find(e => e.strongs == word.strongs)
+  result.help = helpWord(word.speech, word.mood, level)
+  result.vocabEntry = entry
+
+  if language == "Greek" or entry != none {
+    result.shown = word.greek
+    result.isEnglish = false
+    result.needsGloss = entry == none
+  }
+  result
+}
+
+// Resolve every word, skipping empty rows
+#let resolveWords(words, config, vocab) = {
+  words
+    .filter(word => word.english != "")
+    .map(word => resolveWord(word, config, vocab))
+}
+
+/* ============================================================
+   Statistics
+   ============================================================ */
+// Vocabulary list entries that appear in the text
+#let usedVocab(resolved) = {
+  resolved
+    .map(word => word.vocabEntry)
+    .filter(entry => entry != none)
+    .dedup(key: entry => entry.strongs)
+    .sorted(key: entry => entry.strongs)
+}
+
+// Strong's numbers of the other words shown in Greek
+#let extraStrongs(resolved) = {
+  resolved
+    .filter(word => word.needsGloss)
+    .map(word => word.strongs)
+    .dedup()
+    .sorted()
+}
+
+#let percentGreek(resolved) = {
+  let greekCount = resolved.filter(word => word.shown == word.greek).len()
+  calc.round(greekCount / resolved.len() * 100, digits: 1)
+}
+
+/* ============================================================
+   Page Setup
+   ============================================================ */
+#let pageSetup(config, body) = {
+  set document(author: config.author, title: config.documentTitle)
+  set page(
+    paper: config.paper,
+    numbering: "1 of 1",
+    margin: (top: 3em, left: 3.5em, right: 2.5em, bottom: 3em),
+    header: context {
+      if counter(page).get().first() > 1 { align(left, strong(config.title)) }
+    },
+  )
+  show heading: set align(center)
+  show heading.where(level: 3): set align(left)
+  set text(size: config.fontSize, font: config.fonts)
+  body
+}
+
+/* ============================================================
+   Opening Chart
+   ============================================================ */
+// One row: part of speech, language, help level, and whether it occurs
+#let chartRow((label, speech), lang, present) = (
+  [#label],
+  [#lang.at(speech).at(0)],
+  [#lang.at(speech).at(1)],
+  if speech in present [Yes] else [No],
+)
+
+// A heading, the column names, and one row per part of speech
+#let chartSection(heading, parts, lang, present, helpLabel: "Help Level") = (
+  grid.cell(colspan: 4, heading),
+  [*Part of Speech*], [*Language*], strong(helpLabel), [*In Text*],
+  ..parts.map(part => chartRow(part, lang, present)).flatten(),
+)
+
+#let chartGrid(cells, rows: (1.4em,)) = grid(
+  columns: (1fr, 1fr, 1fr, 1fr),
+  align: center,
+  stroke: rgb(10, 10, 10),
+  rows: rows,
+  inset: 0.4em,
+  ..cells,
+)
+
+#let helperChart(lang, present) = chartGrid(chartSection(
+  [*Helper Family* (Uninflected)],
+  (
+    ("Adverbs", "Adverb"),
+    ("Conjunctions", "Conjunction"),
+    ("Particle", "Particle"),
+    ("Prepositions", "Preposition"),
+    ("Interjections", "Interjection"),
+    ("Interrogative Particle", "Interrogative Particle"),
+  ),
+  lang, present,
+))
+
+#let nounChart(lang, present) = chartGrid(rows: (), {
+  chartSection(
+    [*Noun Family* (Case, Gender, Number Based)],
+    (
+      ("Article", "Article"),
+      ("Adjectives", "Adjective"),
+      ("Demonstrative Pronouns", "Demonstrative Pronoun"),
+      ("Interrogative/Indefinite Pronouns", "Interrogative/Indefinite Pronoun"),
+      ("Nouns", "Noun"),
+      ("Reciprocal Pronouns", "Reciprocal Pronoun"),
+      ("Relative Pronouns", "Relative Pronoun"),
+    ),
+    lang, present,
+  )
+  chartSection(
+    [*Noun Family* (Case, Gender, Number, Person Based)],
+    (
+      ("Personal Pronouns", "Personal Pronoun"),
+      ("Reflexive Pronouns", "Reflexive Pronoun"),
+    ),
+    lang, present,
+  )
+})
+
+#let verbChart(lang, present) = chartGrid({
+  chartSection(
+    [*Verb Family* (Aspect/Tense Based + Finite Verbs are Mood Based)],
+    (("Verbs", "Verb"),),
+    lang, present,
+  )
+  chartSection(
+    [*Miscellaneous*],
+    (("Hebrew Word", "Hebrew Word"), ("Indeclinable", "Indeclinable")),
+    lang, present,
+    helpLabel: "Help",
+  )
+})
+
+#let layerChart(lang, present) = text(size: 0.8em, {
+  [ ]
+  helperChart(lang, present)
+  [ ]
+  v(0em)
+  [ ]
+  nounChart(lang, present)
+  [ ]
+  v(0em)
+  [ ]
+  verbChart(lang, present)
+  [ ]
+})
+
+/* ============================================================
+   Front Page
+   ============================================================ */
+#let colorLegend(label, names, colors) = {
+  [#label: ]
+  names.map(name => text(size: 0.9em, fill: colors.at(name), name)).join([ ])
+}
+
+#let legends(config) = [
+  #if config.caseColor [
+    #colorLegend("Case Color Legend", ("Nominative", "Accusative", "Genitive", "Dative", "Vocative"), config.colors) \
+  ]
+
+  #if config.aspectTenseColor [
+    #colorLegend("Aspect Legend", ("Present", "Imperfect", "Future", "Aorist", "Perfect", "Pluperfect"), config.colors) \
   ]
 ]
-#pagebreak()
+
+// Running count of Greek vocabulary and share of the text in Greek
+#let summary(resolved) = {
+  let count = usedVocab(resolved).len() + extraStrongs(resolved).len()
+  if count > 0 [
+    Vocab Count: #count #h(1em) Percentage in Greek: #percentGreek(resolved)%
+
+  ]
+}
+
+#let frontPage(config, words, resolved) = [
+  #v(-1em)
+  #align(center)[#text(size: 2em, strong(config.title))]
+  #v(-1em)
+  #layerChart(config.lang, words.map(word => word.speech))
+  #v(0em)
+  #legends(config)
+
+  #summary(resolved)
+  #pagebreak()
 ]
 
+/* ============================================================
+   Glossary
+   ============================================================ */
+#let glossEntry(word, gloss) = [
+  #text(size: 0.9em, weight: "bold", word)
+  \-
+  #text(size: 0.9em, weight: "regular", gloss)
+]
 
-// The rest of the pages rendered by paragraph
-#lines.join()
+#let glossGrid(label, entries) = [
+  #emph(label)
+  #v(-0.5em)
+  #grid(columns: (1fr, 1fr, 1fr), gutter: 0.6em, ..entries)
+]
+
+// Words from the vocabulary list
+#let vocabGlossary(entries) = {
+  if entries.len() == 0 { return }
+  glossGrid(
+    "Words from Vocabulary List:",
+    entries.map(entry => glossEntry(entry.word, entry.gloss)),
+  )
+}
+
+// Other Greek words, looked up in the lexicon
+#let lexiconGlossary(strongsList, lexiconRows) = {
+  if strongsList.len() == 0 { return }
+  let lexicon = loadTable(lexiconRows, defaultLexiconPath)
+  let found = strongsList.map(number => lexicon.find(row => row.at(strongsLex) == number))
+  let missing = strongsList.filter(number => lexicon.all(row => row.at(strongsLex) != number))
+
+  glossGrid(
+    "Words from Parts of Speech Settings:",
+    found.filter(row => row != none).map(row => glossEntry(row.at(greekLex), row.at(glossLex))),
+  )
+  if missing.len() > 0 [
+    Words not found in lexicon: #missing
+  ]
+}
+
+#let glossary(config, resolved) = {
+  if not config.addGlossary { return }
+  align(center, text(size: 1.5em, weight: "bold", "Glossary"))
+  v(-1em)
+  parbreak()
+  vocabGlossary(usedVocab(resolved))
+  parbreak()
+  lexiconGlossary(extraStrongs(resolved), config.lexicon)
+  pagebreak()
+}
+
+/* ============================================================
+   Reading Text
+   ============================================================ */
+#let wordColor(word, config) = {
+  if word.case != "" and config.caseColor { config.colors.at(word.case) }
+  else if word.aspectTense != "" and config.aspectTenseColor { config.colors.at(word.aspectTense) }
+  else { config.colors.regular }
+}
+
+// The main word stacked on top of its help word
+#let wordBox(word, tint) = {
+  let main = [#word.begQuote#word.shown#word.punc]
+  // Underlining keeps English words from one Greek word visually together
+  if word.isEnglish { main = underline(main) }
+
+  box(inset: (bottom: 0.2em), align(center, stack(
+    dir: ttb,
+    spacing: 0.4em,
+    text(fill: tint, main),
+    text(size: 0.7em, emph(word.help)),
+  )))
+}
+
+// Chapter and verse number, without the book name
+#let verseMarker(verse) = {
+  if verse == "" { return }
+  let number = verse.find(regex("\\d+:\\d+$"))
+  if number == none { return }
+  v(0.5em)
+  text(baseline: -1em, strong(number))
+  h(1em)
+}
+
+// Extra space after the end of a sentence
+#let sentenceGap(punc) = if punc.contains(regex("[;;.!?—]")) { h(0.3em) }
+
+#let renderWord(word, config) = {
+  verseMarker(word.verse)
+  wordBox(word, wordColor(word, config))
+  h(0.5em)
+  sentenceGap(word.punc)
+}
+
+#let readingText(config, resolved) = resolved.map(word => renderWord(word, config)).join()
+
+/* ============================================================
+   Build the Reader
+   ============================================================ */
+#let config = loadSettings(dictionary(settings))
+#let words = loadWords(config)
+#let resolved = resolveWords(words, config, loadVocab(config))
+
+#show: pageSetup.with(config)
+
+#frontPage(config, words, resolved)
+#glossary(config, resolved)
+#readingText(config, resolved)
