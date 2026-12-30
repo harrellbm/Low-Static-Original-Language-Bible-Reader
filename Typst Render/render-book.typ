@@ -537,8 +537,9 @@ text(size: 0.8em,
 
 /* ----- Final Page Setup ----- */
 // Front Page
-#align(center)[#text(size:2em, strong(sym.Alpha +  "  " + sym.eq.triple + "  " + title + "  " + sym.eq.triple + "  " + sym.Omega))]
-#v(-1.5em)
+#v(-1em)
+#align(center)[#text(size:2em, strong(title))]
+#v(-1em)
 #layer_chart(langSettings)
 #v(0em)
 #if caseColor == true [
@@ -561,7 +562,7 @@ text(size: 0.8em,
 #pagebreak()
 
 // Auto Generated Glossary
-#if addGlossary and (extraVocab.len() > 0 or vocabInText.len() > 0) [
+#if addGlossary and vocabInText.len() > 0 [
   
 #let vocabSort = vocabInText.sorted()
 #let extraVocabSort = extraVocab.sorted()
@@ -589,6 +590,8 @@ _Words from Vocabulary List:_
   if row == none { missing.push(strong) } else { extraLexRows.push(row) }
 }
 
+
+#if addGlossary and extraVocab.len() > 0 [
 _Words from Parts of Speech Settings:_
 #v(-0.5em)
 #grid(
@@ -603,6 +606,7 @@ _Words from Parts of Speech Settings:_
 #if missing != () [
    Words not found in lexicon: #missing 
   ]
+]
 #pagebreak()
 ]
 
